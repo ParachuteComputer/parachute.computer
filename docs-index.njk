@@ -1,0 +1,18 @@
+---
+layout: docs-base.njk
+title: Docs
+permalink: /docs/
+mdTwin: /llms.txt
+description: How to use Parachute, build on it with your AI, and run your own. Every page is also plain markdown.
+---
+{# The docs page answers "where do I start?" in a few choices. The complete list is under each door ("All N pages"),
+   on each door's own page, and in /llms.txt for an AI. #}
+<main class="contents arrive">
+    <header class="contents-head">
+        <h1>Docs</h1>
+        <p class="lede">Start in five minutes, or find the page you need.</p>
+        <p class="contents-actions"><a class="btn btn-primary" href="/docs/use/start/">Start here</a> <a class="link-arrow" href="/docs/use/connect-your-ai/">Connect your AI</a></p>
+    </header>
+    {% include "doors.njk" %}
+    <p class="for-your-ai"><b>For your AI:</b> every page is also plain markdown. Add <code>.md</code> to its address, or start at <a href="/llms.txt">/llms.txt</a>.</p>
+</main>

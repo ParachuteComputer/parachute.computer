@@ -1,0 +1,23 @@
+{# The docs page's four doors (use, build, run, fix): what each is for, its first pages, and the rest folded under
+   "All N pages". Titles only: a page's summary is on its door's page and at its own top. #}
+<div class="doors">
+    {% for dp in doorPages %}
+    {% set all = collections.docs | door(dp.door) %}
+    {% set guides = all | guides %}
+    <section class="door-card">
+        <h2><a href="/docs/{{ dp.door }}/">{{ dp.name }}</a></h2>
+        <p class="who">{{ dp.card }}</p>
+        <ol>
+            {% for p in guides %}{% if loop.index <= 3 %}<li><a href="{{ p.url }}">{{ p.data.nav or p.data.title }}</a></li>
+            {% endif %}{% endfor %}
+        </ol>
+        {% if all.length > 3 %}<details>
+            <summary>All {{ all.length }} pages</summary>
+            <ol>
+                {% for p in all %}<li><a href="{{ p.url }}">{{ (p.data.nav or p.data.title) | refName }}</a></li>
+                {% endfor %}
+            </ol>
+        </details>{% endif %}
+    </section>
+    {% endfor %}
+</div>

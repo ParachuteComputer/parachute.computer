@@ -1,4 +1,146 @@
+const fs = require("node:fs");
+
+const ORIGIN = require("./_data/site.js").origin;
+const VERSIONS = require("./_data/versions.json");
+
+/** A docs page's markdown without its front matter (read once per page). */
+const bodies = new Map();
+const bodyOf = (doc) => {
+  if (!bodies.has(doc.inputPath)) bodies.set(doc.inputPath, fs.readFileSync(doc.inputPath, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ""));
+  return bodies.get(doc.inputPath);
+};
+
+/** A docs page as an agent reads it: the page's own markdown, its title and summary on top, no front matter.
+ *  With a version (a /docs/v/<version>/ copy), links stay in that version and one line on top says which it is. */
+function mdTwin(doc, version) {
+  const base = version ? `${ORIGIN}/docs/v/${version.version}` : `${ORIGIN}/docs`;
+  const raw = bodyOf(doc).trim()
+    // a fold on the page (<details>) is plain text to an agent: its summary as a bold line, everything in it kept
+    // (written as `<details>`, then `<summary>…</summary>` on its own line; `npm run check` fails on any other shape)
+    .replace(/^<details[^>]*>[ \t]*\n<summary>(.*?)<\/summary>[ \t]*$/gm, "**$1**").replace(/^<\/details>[ \t]*(\n\n?|$)/gm, "")
+    // links to other docs pages point at their markdown, with the host, so an agent can follow them (or ask the docs
+    // tool for the same name); other site links get the host
+    // (a page is a door and a name, `build/make-a-type`; a door alone, `/docs/build/`, has no twin and stays a page)
+    .replace(/\]\(\/docs\/([a-z0-9-]+\/[a-z0-9/-]+?)\/?(#[^)]*)?\)/g, (_m, p, h = "") => `](${base}/${p}.md${h})`)
+    .replace(/\]\(\/(?!\/)([^)]*)\)/g, `](${ORIGIN}/$1)`);
+  const d = doc.data;
+  const head = [`# ${d.title}`, "", `> ${d.summary}`, ""];
+  if (version) head.push(`**Parachute ${version.version}${version.status === "current" ? " (current)" : ""}:** ${version.note} Latest: ${ORIGIN}/docs/${d.slug}.md`, "");
+  if (d.status && d.status !== "current") head.push(`**${d.status === "next" ? "Next release" : "Coming"}:** ${d.status_note || ""}`, "");
+  const foot = ["", "---", "", `For people: ${ORIGIN}/docs/${d.slug}/ · All pages: ${ORIGIN}/llms.txt · Search: ${ORIGIN}/docs/index.json`];
+  if (d.checked) foot.push(`Checked against the code: ${d.checked}`);
+  return [...head, raw, ...foot].join("\n") + "\n";
+}
+
+/** A docs page's headings (## and ###) from its markdown, for the index an AI searches. */
+function headingsOf(doc) {
+  const raw = bodyOf(doc).replace(/```[\s\S]*?```/g, "");
+  return [...raw.matchAll(/^#{2,3} +(.+?) *$/gm)].map((m) => m[1].replace(/`/g, ""));
+}
+
+/** docs/index.json: every page, the versions, and which page fixes which refusal (a page's `errors` front matter). */
+function docsIndex(docs) {
+  const errors = {};
+  const pages = docs.map((doc) => {
+    const d = doc.data;
+    for (const [type, anchor] of Object.entries(d.errors || {})) {
+      if (errors[type]) throw new Error(`error_type ${type} is on two pages: ${errors[type]} and ${d.slug}`);
+      errors[type] = `${d.slug}${anchor ? "#" + anchor : ""}`;
+    }
+    return {
+      topic: d.slug, title: d.title, summary: d.summary, door: d.door,
+      md: `${ORIGIN}/docs/${d.slug}.md`, html: `${ORIGIN}/docs/${d.slug}/`,
+      headings: headingsOf(doc), errors: Object.keys(d.errors || {}),
+    };
+  });
+  return {
+    about: "Parachute's docs, for an AI. Fetch a page's `md`; for a version, " + `${ORIGIN}/docs/v/<version>/<topic>.md` + " (major.minor, from `versions`). `errors` maps a refusal's error_type to the page (and section) with its fix.",
+    origin: ORIGIN, current: VERSIONS.current,
+    versions: VERSIONS.versions.map(({ version, status, note }) => ({ version, status, note, md: `${ORIGIN}/docs/v/${version}/<topic>.md` })),
+    latest: `${ORIGIN}/latest.json`,
+    pages, errors,
+  };
+}
+
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addFilter("mdTwin", mdTwin);
+  eleventyConfig.addFilter("docsIndex", docsIndex);
+  // Every docs page under every version that isn't frozen: its markdown (frozen ones are copied from
+  // docs-versions/<version>/ instead).
+  eleventyConfig.addCollection("versionedDocs", (api) => {
+    const docs = api.getFilteredByGlob("docs/**/*.md");
+    return VERSIONS.versions.filter((v) => !v.frozen).flatMap((version) => docs.map((doc) => ({ version, doc })));
+  });
+  // Every version's address for a person, frozen or not (/docs/v/<version>/<page>/ is what a refusal's `docs` names):
+  // a page that sends them to today's page.
+  eleventyConfig.addCollection("versionedPages", (api) => {
+    const docs = api.getFilteredByGlob("docs/**/*.md");
+    return VERSIONS.versions.flatMap((version) => docs.map((doc) => ({ version, doc })));
+  });
+  eleventyConfig.addPassthroughCopy({ "docs-versions": "docs/v" });
+  // The markdown a versioned address offers: that version's copy, or today's when a frozen version never had the page.
+  eleventyConfig.addFilter("versionedMd", (slug, version) =>
+    !version.frozen || fs.existsSync(`docs-versions/${version.version}/${slug}.md`) ? `/docs/v/${version.version}/${slug}.md` : `/docs/${slug}.md`);
+  // A summary is a line of markdown: its `code` drawn as code on the page, and plain in a meta description.
+  const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  // Inline code never breaks inside a name; a long one (an address, a call with its arguments) may break after a slash
+  // or at a space, and nowhere else.
+  const codeTag = (raw) => raw.length > 28
+    ? `<code class="long">${esc(raw).replace(/\//g, "/<wbr>")}</code>`
+    : `<code>${esc(raw)}</code>`;
+  eleventyConfig.addFilter("inlineCode", (t) => String(t ?? "").split(/(`[^`]+`)/).map((part) => /^`[^`]+`$/.test(part) ? codeTag(part.slice(1, -1)) : esc(part)).join(""));
+  eleventyConfig.addFilter("plainText", (t) => String(t ?? "").replace(/`([^`]+)`/g, "$1"));
+  // The docs, in reading order: by door (use, build, run, fix), then `order`.
+  const DOORS = ["use", "build", "run", "fix"];
+  eleventyConfig.addCollection("docs", (api) =>
+    api
+      .getFilteredByGlob("docs/**/*.md")
+      .sort((a, b) => DOORS.indexOf(a.data.door) - DOORS.indexOf(b.data.door) || (a.data.order ?? 99) - (b.data.order ?? 99)));
+  eleventyConfig.addFilter("door", (docs, door) => docs.filter((d) => d.data.door === door));
+  // One door's labels (_data/doorPages.json) by its name.
+  eleventyConfig.addFilter("doorOf", (doorPages, door) => doorPages.find((d) => d.door === door));
+  // A reference page's name under the "Reference" heading, without saying "Reference: " again.
+  eleventyConfig.addFilter("refName", (t) => { const n = String(t ?? "").replace(/^Reference: /, ""); return n.charAt(0).toUpperCase() + n.slice(1); });
+  // A door's pages in two groups: the guides, then the reference (docs/<door>/reference/, generated).
+  eleventyConfig.addFilter("guides", (docs) => docs.filter((d) => !d.url.includes("/reference/")));
+  eleventyConfig.addFilter("refs", (docs) => docs.filter((d) => d.url.includes("/reference/")));
+  // The pages before and after this one, in reading order (all the doors in a row).
+  eleventyConfig.addFilter("pager", (docs, url) => {
+    const i = docs.findIndex((d) => d.url === url);
+    return { prev: i > 0 ? docs[i - 1] : null, next: i >= 0 && i < docs.length - 1 ? docs[i + 1] : null };
+  });
+  // A page's sections, for "On this page": its h2s, with the ids given below.
+  eleventyConfig.addFilter("sections", (html) =>
+    [...String(html ?? "").matchAll(/<h2\b[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, "") })));
+  // Rendered markdown only (the .md twins are the files as written): every heading gets an id from its text, as
+  // GitHub makes them, so `#saved-state` links work and sections can be linked; a table sits in a box that scrolls
+  // sideways on a narrow screen rather than squeezing its columns.
+  // Eleventy hands markdown-it the page's data as `env`: a docs page is a file under docs/.
+  const isDocsPage = (env) => /^\.\/docs\//.test(env?.page?.inputPath ?? "");
+  eleventyConfig.amendLibrary("md", (md) => {
+    const slug = (t) => t.toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replace(/ /g, "-");
+    md.core.ruler.push("heading_ids", (state) => {
+      if (!isDocsPage(state.env)) return;
+      // every heading gets an id, as on GitHub: ids written by hand first, then each heading's text, the next free
+      // -1, -2 … for a repeat; the layouts' own ids are taken from the start
+      const seen = new Set(["page-start", "doc-contents", "pchute", ...state.tokens.filter((t) => t.type === "heading_open" && t.attrGet("id")).map((t) => t.attrGet("id"))]);
+      state.tokens.forEach((t, i) => {
+        if (t.type !== "heading_open" || t.attrGet("id")) return;
+        const text = state.tokens[i + 1].children.filter((c) => c.type === "text" || c.type === "code_inline").map((c) => c.content).join("");
+        const base = slug(text) || "section";
+        let id = base, n = 0;
+        while (seen.has(id)) id = `${base}-${++n}`;
+        seen.add(id);
+        t.attrSet("id", id);
+      });
+    });
+    // only on the docs pages: every other page renders as it did before the docs (the redesign isn't published yet)
+    const keep = (name) => md.renderer.rules[name] || ((tokens, i, opts, env, self) => self.renderToken(tokens, i, opts));
+    const codeInline = keep("code_inline"), tableOpen = keep("table_open"), tableClose = keep("table_close");
+    md.renderer.rules.code_inline = (tokens, i, opts, env, self) => isDocsPage(env) ? codeTag(tokens[i].content) : codeInline(tokens, i, opts, env, self);
+    md.renderer.rules.table_open = (tokens, i, opts, env, self) => isDocsPage(env) ? '<div class="table-wrap"><table>\n' : tableOpen(tokens, i, opts, env, self);
+    md.renderer.rules.table_close = (tokens, i, opts, env, self) => isDocsPage(env) ? "</table></div>\n" : tableClose(tokens, i, opts, env, self);
+  });
   // Pass through static assets (not processed as templates)
   eleventyConfig.addPassthroughCopy("style.css");
   eleventyConfig.addPassthroughCopy("CNAME");
@@ -13,10 +155,8 @@ module.exports = function (eleventyConfig) {
   // truth, byte-identical, never drifts). /start presents server.sh as the
   // one-liner; digitalocean.sh stays served so circulated links don't break.
   eleventyConfig.addPassthroughCopy({ "install/digitalocean.sh": "install/server.sh" });
-  // Machine-readable site index (llmstxt.org convention). Served verbatim as
-  // text/plain at /llms.txt — no layout, no templating. `.txt` isn't a
-  // templateFormat, so a plain passthrough is all it takes.
-  eleventyConfig.addPassthroughCopy("llms.txt");
+  // Machine-readable site index (llmstxt.org convention). Since T-476
+  // (llms.txt and llms-full.txt are generated from the docs: llms.njk, llms-full.njk.)
   // The agent-facing install runbook, emitted TWICE from ONE source file:
   //   • raw markdown at /install.md — the pasteable URL you hand an agent
   //     (this passthrough copies the file byte-for-byte), and
@@ -51,6 +191,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("blog/drafts/**");
   eleventyConfig.ignores.add("node_modules/**");
   eleventyConfig.ignores.add("archive/**");
+  // frozen docs versions are files to copy as they are (passthrough above), never templates
+  eleventyConfig.ignores.add("docs-versions/**");
   // Subscribe Worker backend assets — not part of the static site output.
   // The Worker deploys via `wrangler deploy` (a separate Cloudflare
   // origin); `migrations/` + `wrangler.toml` are its config, not content.
