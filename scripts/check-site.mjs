@@ -78,15 +78,9 @@ for (const f of files.filter(LIVE)) {
   }
 }
 
-// redirects (when the site has a list of them): every target exists
-const redirects = has("_data/redirects.json") ? JSON.parse(fs.readFileSync("_data/redirects.json", "utf8")) : [];
+// redirects: every target exists
+const redirects = JSON.parse(fs.readFileSync("_data/redirects.json", "utf8"));
 for (const r of redirects) if (!fileFor(r.to)) fail(`redirect ${r.from} → ${r.to}: target is not built`);
-
-// The docs wear the new look ahead of the rest of the site (T-476): only a page under /docs/ loads its styles, so the
-// homepage and every other page stay as they were until the redesign ships.
-const DOCS_LOOK = /href="\/assets\/(site|docs-style)\.css"/;
-for (const f of files.filter((f) => f.endsWith(".html") && !f.startsWith(`${SITE}/docs/`) && !f.startsWith(`${SITE}/archive/`)))
-  if (DOCS_LOOK.test(fs.readFileSync(f, "utf8"))) fail(`${f}: loads the docs' styles; only /docs/ pages wear the new look until the redesign ships`);
 
 // the docs: twins, index, versions, errors
 const index = JSON.parse(fs.readFileSync(path.join(SITE, "docs/index.json"), "utf8"));
@@ -115,10 +109,11 @@ const latest = JSON.parse(fs.readFileSync(path.join(SITE, "latest.json"), "utf8"
 if (!latest.docs || !latest.core || !("latest" in latest.core)) fail("latest.json lacks core.latest or docs");
 if (latest.core && latest.core.latest === null && !String(latest.source).startsWith("unknown")) fail("latest.json: core.latest is null without saying why");
 
-// The docs pages a newcomer reads stay light (T-476). A budget counts the words a
+// The pages a newcomer reads stay light (T-476: the homepage had grown to 1,386 words). A budget counts the words a
 // person sees in the page's own part before opening any fold (<details>).
 // Over budget? Cut, or fold the detail: don't raise the number without a reason a reader would accept.
 const BUDGETS = [
+  { page: "index.html", part: /<main[\s\S]*?<\/main>/, max: 220 },
   { page: "docs/index.html", part: /<main[\s\S]*?<\/main>/, max: 140 },
   { page: "docs/use/start/index.html", part: /<div class="doc-body">[\s\S]*?<nav class="pager"/, max: 470 },
   { page: "docs/use/connect-your-ai/index.html", part: /<div class="doc-body">[\s\S]*?<nav class="pager"/, max: 260 },
@@ -134,6 +129,9 @@ for (const b of BUDGETS) {
   counted.push(`${b.page.replace(/\/?index\.html$/, "") || "home"} ${n}/${b.max}`);
   if (n > b.max) fail(`${b.page}: ${n} words before any fold, over its budget of ${b.max}. Cut, or fold the detail (<details>).`);
 }
+// The homepage shows any AI, not one: the three it names are all there.
+const home = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+for (const ai of ["Claude", "ChatGPT", "Local model"]) if (!new RegExp(`<button[^>]*>${ai}</button>`).test(home)) fail(`index.html: the stage has no "${ai}"`);
 // Connect your AI is one flow for whatever AI: no heading there names one AI app (their notes are inside a fold).
 for (const h of index.pages.find((p) => p.topic === "use/connect-your-ai").headings)
   if (/claude|chatgpt|local[- ]models?|codex|cursor|gemini|grok|muse|copilot/i.test(h)) fail(`docs/use/connect-your-ai: the section "${h}" is for one AI; the page is one flow, with notes for some apps in a fold`);

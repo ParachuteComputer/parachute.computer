@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // npm run check:pages: the built site (_site) in a real browser, used as a person would. Exits 1 on any failure.
-// - Connect your AI is one flow with no tabs; its notes for some apps open by a tap and by a link to them, and say how far each app is tested;
+// - the homepage's stage plays its three scenes (Claude files, ChatGPT finds, a local model ticks off), an AI's name
+//   jumps to its scene, Pause holds it, and with reduce-motion nothing plays but every scene can still be seen;
+// - Connect your AI is one flow with no tabs; its notes for some apps open by a tap and by a link to them (the
+//   homepage's included), and say how far each app is tested;
 // - the docs page's "All N pages" lists every page of its door;
-// - none of these docs pages scrolls sideways, at 320, 390 or 1280 wide, and the way in stays on screen.
+// - none of these pages scrolls sideways, at 320, 390 or 1280 wide, and the way in stays on screen.
 // CHROMIUM_PATH=/usr/bin/chromium uses a browser already on the machine instead of Playwright's own.
 import fs from "node:fs";
 import http from "node:http";
@@ -29,14 +32,101 @@ async function check(name, fn) {
 const expect = (ok, what) => { if (!ok) throw new Error(what); };
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-async function open(url, opts = {}) {
+async function open(url, { watch, ...opts } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
   const page = await ctx.newPage();
+  // watch: record every state of the stage from the moment it exists
+  if (watch) await page.addInitScript(() => {
+    window.__states = [];
+    new MutationObserver(() => {
+      const stage = document.querySelector(".stage");
+      if (!stage || stage.__watched) return;
+      stage.__watched = true;
+      window.__states.push(stage.dataset.vault);
+      new MutationObserver(() => window.__states.push(stage.dataset.vault)).observe(stage, { attributes: true, attributeFilter: ["data-vault"] });
+    }).observe(document, { childList: true, subtree: true });
+  });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(U + url, { waitUntil: "load" });
   return { page, errors, close: () => ctx.close() };
 }
+const vault = (page) => page.locator(".stage").getAttribute("data-vault");
+const pressed = (page) => page.locator('.ai-pick button[aria-pressed="true"]').innerText();
+
+// ---- the homepage's stage ----
+await check("home: the loop plays all three scenes and starts again", async () => {
+  const { page, errors, close } = await open("/");
+  // scene 1: the vault starts without the note, then Claude's note and task land in it
+  await page.waitForFunction(() => document.querySelector(".stage").dataset.vault === "before", null, { timeout: 5000 });
+  await page.waitForFunction(() => getComputedStyle(document.querySelector(".rec.note")).opacity === "0", null, { timeout: 2000 })
+    .catch(() => { throw new Error("the note is in the vault before it was said"); });
+  await page.waitForFunction(() => document.querySelector(".stage").dataset.vault === "landed", null, { timeout: 8000 });
+  expect((await pressed(page)) === "Claude", "scene 1 is not Claude's");
+  // scene 2: ChatGPT finds them; scene 3: the local model ticks the task off
+  await page.waitForFunction(() => document.querySelector(".stage").dataset.vault === "found", null, { timeout: 12000 });
+  expect((await pressed(page)) === "ChatGPT", "scene 2 is not ChatGPT's");
+  expect((await page.locator(".stage .scene:not(.sizer) .who").innerText()) === "ChatGPT", "the answer is not signed ChatGPT");
+  await page.waitForFunction(() => document.querySelector(".stage").dataset.vault === "done", null, { timeout: 12000 });
+  expect((await pressed(page)) === "Local model", "scene 3 is not the local model's");
+  expect(await page.locator(".rec.task .done").isVisible(), "the task doesn't show as done");
+  // and round again
+  await page.waitForFunction(() => document.querySelector(".stage").dataset.vault === "before", null, { timeout: 12000 });
+  expect(!errors.length, errors[0]);
+  await close();
+});
+await check("home: an AI's name jumps to its scene, and Pause holds it", async () => {
+  const { page, close } = await open("/");
+  await page.getByRole("button", { name: "Local model" }).click();
+  await page.waitForFunction(() => document.querySelector(".stage").dataset.vault === "done", null, { timeout: 8000 });
+  await page.getByRole("button", { name: "Pause" }).click();
+  expect(await page.getByRole("button", { name: "Play" }).isVisible(), "Pause didn't become Play");
+  await page.waitForTimeout(7000);   // longer than any scene's hold: a loop still running would have moved on
+  expect((await vault(page)) === "done" && (await pressed(page)) === "Local model", "the stage moved while paused");
+  await page.getByRole("button", { name: "ChatGPT" }).click();
+  expect((await vault(page)) === "found", "a name doesn't show its scene while paused");
+  expect((await page.locator(".stage .scene:not(.sizer) .txt").innerText()).includes("garden gate"), "ChatGPT's answer isn't shown");
+  await close();
+});
+await check("home: with reduce-motion nothing plays, and each scene can still be seen", async () => {
+  // every state the stage passes through is kept from the first frame: a loop that played would empty the vault
+  // ("before") within a second, and be back at "landed" by the time anyone looked
+  const { page, close } = await open("/", { reducedMotion: "reduce", watch: true });
+  await page.waitForTimeout(4000);
+  const states = await page.evaluate(() => window.__states);
+  expect(states.every((s) => s === "landed"), `the stage moved with reduce-motion on (${states.join(" → ")})`);
+  expect((await pressed(page)) === "Claude", "the stage moved with reduce-motion on");
+  expect(await page.locator(".stage .scene:not(.sizer) .you").evaluate((el) => getComputedStyle(el).opacity === "1"), "what was said isn't shown");
+  expect(await page.locator(".ai-bar .pause").isHidden(), "Pause shows though nothing plays");
+  await page.getByRole("button", { name: "Local model" }).click();
+  expect((await vault(page)) === "done", "a name doesn't show its scene");
+  await close();
+});
+await check("home: nothing below the stage moves when the scene changes, on a narrow phone", async () => {
+  const { page, close } = await open("/", { viewport: { width: 320, height: 800 }, reducedMotion: "reduce" });
+  const heights = [];
+  for (const name of ["Claude", "ChatGPT", "Local model"]) {
+    await page.getByRole("button", { name }).click();
+    heights.push(await page.locator(".stage").evaluate((el) => Math.round(el.getBoundingClientRect().height)));
+  }
+  expect(new Set(heights).size === 1, `the stage is ${heights.join(", ")}px tall by scene`);
+  // Pause (shown here as it is when the loop plays) has its 44px, and no name runs under it
+  const { pause, gap } = await page.locator(".ai-bar .pause").evaluate((el) => {
+    el.hidden = false;
+    const p = el.getBoundingClientRect(), names = [...document.querySelectorAll(".ai-pick button")];
+    return { pause: p.width, gap: p.left - names[names.length - 1].getBoundingClientRect().right };
+  });
+  expect(pause >= 44, `Pause is ${pause}px wide`);
+  expect(gap >= 0, `the last name runs ${Math.round(-gap)}px under Pause`);
+  await close();
+});
+await check("home: without script the first scene's last frame is there to read", async () => {
+  const { page, close } = await open("/", { javaScriptEnabled: false });
+  expect(await page.getByText("Saved a note and a task, linked to Maya.").isVisible(), "Claude's answer isn't shown");
+  expect(await page.locator(".rec.note").evaluate((el) => getComputedStyle(el).opacity === "1"), "the note isn't in the vault");
+  expect((await page.locator(".ai-pick button:visible").count()) === 1, "a name that does nothing is shown as a button");
+  await close();
+});
 
 // ---- Connect your AI ----
 const CONNECT = "/docs/use/connect-your-ai/";
@@ -71,6 +161,13 @@ await check("connect: a link to the notes opens them, below what is pinned, on a
     await close();
   }
 });
+await check("connect: the homepage's link about testing lands on the open notes", async () => {
+  const { page, close } = await open("/", { reducedMotion: "reduce" });
+  await page.locator(".stage figcaption a").click();
+  await page.waitForURL("**" + CONNECT + NOTES);
+  await page.waitForFunction((id) => document.querySelector(id).open, NOTES, { timeout: 2000 }).catch(() => { throw new Error("the notes aren't open"); });
+  await close();
+});
 await check("connect: a bad #fragment harms nothing, and without script the notes still open", async () => {
   const bad = await open(CONNECT + "#%");
   expect(!bad.errors.length, bad.errors[0]);
@@ -97,7 +194,7 @@ await check("docs: All N pages lists every page of its door", async () => {
 });
 
 // ---- widths ----
-for (const width of [320, 390, 1280]) for (const url of ["/docs/", "/docs/use/start/", CONNECT]) {
+for (const width of [320, 390, 1280]) for (const url of ["/", "/docs/", "/docs/use/start/", CONNECT]) {
   await check(`${url} at ${width}: nothing scrolls sideways, the way in is on screen`, async () => {
     const { page, close } = await open(url, { viewport: { width, height: 800 }, reducedMotion: "reduce" });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -117,4 +214,4 @@ if (fails.length) {
   console.log(`${fails.length} failed, ${passed} passed`);
   process.exit(1);
 }
-console.log(`PASS: ${passed} checks in a browser (Connect your AI, the docs page, three widths)`);
+console.log(`PASS: ${passed} checks in a browser (the stage, Connect your AI, the docs page, three widths)`);
