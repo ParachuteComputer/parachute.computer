@@ -1,0 +1,37 @@
+---
+# The docs index for an AI (llmstxt.org): generated from the docs pages, so it can't fall behind them.
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# Parachute
+
+> {{ site.oneLine }}
+
+Parachute is three things that work as one: a **vault** (your records: notes, typed records, files, links; on Parachute Cloud or a server of your own), the **MCP connection** any AI uses to read and write it, and the **Parachute app** (Android and Mac), a thin app that shows whatever your vault says: the applets (small screens, each one record), the home, and the pins on the bar. You and your AI write all of it as records.
+
+- **Helping a person start:** [{{ site.origin }}/docs/use/start.md]({{ site.origin }}/docs/use/start.md): an account and a vault on Parachute Cloud, then their AI connected, in five minutes. [Connect your AI]({{ site.origin }}/docs/use/connect-your-ai.md) is one flow for any AI app that takes an MCP connector, with notes for Claude, ChatGPT and local-model apps that say how far each is tested.
+- **Refused or stuck:** a refusal's `error_type` has its fix in [{{ site.origin }}/docs/fix/refusals.md]({{ site.origin }}/docs/fix/refusals.md).
+
+Every page below is plain markdown. If you are an AI working in someone's vault over the Parachute MCP, a server that lists the `docs` tool returns the same pages: `docs {}` for this list, `docs { topic: "build/make-an-applet" }` for one. Read the page before you build something new.
+
+- **For a version:** `{{ site.origin }}/docs/v/<version>/<page>.md`, where version is the vault's major.minor ({% for v in versions.versions %}{{ v.version }}{% if v.status == "current" %} (current){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}). Without a version, the page is today's.
+- **Search and refusals:** [{{ site.origin }}/docs/index.json]({{ site.origin }}/docs/index.json) lists every page with its headings, and maps each refusal's `error_type` to the page that says how to fix it.
+- **Newest release:** [{{ site.origin }}/latest.json]({{ site.origin }}/latest.json).
+{% for dp in doorPages %}
+## {{ dp.label }}
+
+{% for p in collections.docs | door(dp.door) %}- [{{ p.data.title | safe }}]({{ site.origin }}/docs/{{ p.data.slug }}.md): {{ p.data.summary | safe }}
+{% endfor %}{% endfor %}
+## Endpoints
+
+Paths are relative to the hub's address (the one a person signs in at); on Parachute Cloud it is `https://my.parachute.computer`.
+
+- MCP: `<hub>/mcp`, one address for every vault the person gives the AI on its approval page (each vault tool takes a `vault`; `list-vaults` names them; `create-vault` when allowed). One vault only: `<hub>/vault/<vault>/mcp`. OAuth on the first connection; the `/mcp` suffix is required. On Parachute Cloud today each vault keeps its own address, and `<hub>/mcp` asks for one vault.
+- REST: `<hub>/vault/<vault>/api/records` (0.9; `/api/notes` on 0.8, and on Parachute Cloud today), `Authorization: Bearer <key>`.
+- Health: `<hub>/health`; a vault's, `<hub>/vault/<vault>/api/health` with a key (without one, 401 means it is up and refusing strangers).
+
+## More
+
+- [All pages in one file]({{ site.origin }}/llms-full.txt)
+- [Install runbook for an AI agent]({{ site.origin }}/install.md): non-interactive install on a fresh Ubuntu/Debian box or a Mac.
+- [Source](https://github.com/ParachuteComputer): the app (parachute), the server (parachute-core), Cloud (parachute-cloud). Open source, AGPL.

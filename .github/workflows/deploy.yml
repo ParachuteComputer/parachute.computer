@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # daily, so /latest.json follows npm between site changes (the same main, built again)
+  schedule:
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,6 +19,8 @@ concurrency:
 
 jobs:
   build:
+    # the daily run is for parachute.computer itself, not for forks
+    if: github.event_name != 'schedule' || github.repository == 'ParachuteComputer/parachute.computer'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +33,7 @@ jobs:
         run: |
           npm ci
           npx @11ty/eleventy
+          npm run check
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

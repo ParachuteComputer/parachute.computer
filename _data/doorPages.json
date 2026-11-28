@@ -1,0 +1,42 @@
+[
+  {
+    "door": "use",
+    "title": "Use Parachute",
+    "who": "For people. Start on Parachute Cloud, connect your AI, and see what it does with your vault: live pages, skills, your home.",
+    "name": "Use",
+    "label": "Use: for people",
+    "short": "For people: start on Cloud, connect your AI, live pages and skills.",
+    "card": "Start, connect your AI, and see what it does with your vault."
+  },
+  {
+    "door": "build",
+    "title": "Build on Parachute",
+    "who": "For builders and their AI. Types, records, applets and bundles are all records in a vault; these pages say how to write each one.",
+    "name": "Build",
+    "label": "Build: for builders and their AI",
+    "short": "For builders and their AI: types, records, applets, bundles.",
+    "card": "Make types, records and small screens, with your AI."
+  },
+  {
+    "door": "run",
+    "title": "Run Parachute",
+    "who": "For whoever keeps the server: Parachute Cloud, your own Cloudflare, or your own computer.",
+    "name": "Run",
+    "label": "Run: for whoever keeps the server",
+    "short": "For whoever keeps the server: Cloud, your Cloudflare, or your computer.",
+    "compare": {
+      "href": "/docs/run/own-cloudflare/#which-one-is-for-me",
+      "text": "Which one is for me? The three side by side"
+    },
+    "card": "Where your vault lives: our Cloud, your Cloudflare, your computer."
+  },
+  {
+    "door": "fix",
+    "title": "When something's stuck",
+    "who": "For people and their AI: what a refusal means, and the fix. An AI that is refused finds its page here by the refusal's error_type.",
+    "name": "Fix",
+    "label": "Fix: when something's stuck",
+    "short": "When something's stuck: what a refusal means, and the fix.",
+    "card": "When something's stuck: what a refusal means, and the fix."
+  }
+]
