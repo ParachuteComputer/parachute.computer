@@ -142,6 +142,8 @@ for (const f of files.filter((f) => LIVE(f) && /^_site\/(docs\/.*\.md|llms-full\
   if (/<\/?(details|summary)>/.test(fs.readFileSync(f, "utf8").replace(/```[\s\S]*?```/g, ""))) fail(`${f}: a fold's HTML is in the markdown an AI reads`);
 
 const llms = fs.readFileSync(path.join(SITE, "llms.txt"), "utf8");
+// llms.txt is plain text for an AI: nothing in it is HTML-escaped (a template's {{ }} without `| safe` would be)
+for (const m of llms.replace(/```[\s\S]*?```/g, "").matchAll(/&(#\d+|amp|quot|lt|gt|apos);/g)) fail(`llms.txt: HTML-escaped text (${m[0]}) in what an AI reads`);
 for (const t of pagesOnDisk) if (!llms.includes(`/docs/${t}.md`)) fail(`llms.txt doesn't list ${t}`);
 
 if (fails.length) {

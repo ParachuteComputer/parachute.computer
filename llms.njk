@@ -18,7 +18,7 @@ Every page below is plain markdown. If you are an AI working in someone's vault 
 - **Search and refusals:** [{{ site.origin }}/docs/index.json]({{ site.origin }}/docs/index.json) lists every page with its headings, and maps each refusal's `error_type` to the page that says how to fix it.
 - **Newest release:** [{{ site.origin }}/latest.json]({{ site.origin }}/latest.json).
 {% for dp in doorPages %}
-## {{ dp.label }}
+## {{ dp.label | safe }}
 
 {% for p in collections.docs | door(dp.door) %}- [{{ p.data.title | safe }}]({{ site.origin }}/docs/{{ p.data.slug }}.md): {{ p.data.summary | safe }}
 {% endfor %}{% endfor %}
