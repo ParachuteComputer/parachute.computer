@@ -3,12 +3,12 @@ title: "Make an applet and get it approved"
 summary: "An applet is one record: a manifest in its fields, TSX in its body. Write it, and the person allows it on its card."
 door: build
 order: 4
-checked: "parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`)"
+checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`)"
 ---
 
 *On a 0.8 server (Parachute Cloud today):* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
 
-An **applet** is a small screen in the Parachute app, and it is **one record** in a vault. You make one with `create-record` and change it with `update-record`. There is no build step: the app reads the record, shows the person what it asks for, and runs it after they allow it.
+An **applet** is a small screen in the Parachute app, and it is **one record** in a vault. (A screen in the chat instead is a live page: [A page or an applet](/docs/build/page-or-applet/).) You make one with `create-record` and change it with `update-record`. There is no build step: the app reads the record, shows the person what it asks for, and runs it after they allow it.
 
 ## The record
 
@@ -96,6 +96,14 @@ You can't approve it yourself, and you shouldn't try: tell the person what you m
 2. The first time they open it, a card says what it asks: *Read and add notes in Books/*, *Open book notes in Books/ when you tap one*, *Tag the notes it adds in Books/ as book*. Nothing runs until they tap **Allow**.
 3. If the code doesn't compile, the app says why and runs nothing. If it imports something the kit doesn't have, or throws while starting, the applet shows one line saying why.
 4. Change the code or what it asks for, and the card shows again before the new version runs.
+
+## Change one
+
+- Find it with `query-records { tag: "applet", include_fields: true }` and read it with `query-records { id, include_body: true }`. Change the code that is there; don't start over.
+- The code: `update-record { id, if_updated_at, body_edit: { old_text, new_text } }` for a small change, or `body` for the whole file.
+- The manifest: `fields` merge one level deep, so send the **whole** `applet` object every time. A key you leave out is gone, and the applet with it.
+- A reply with a warning `applet_manifest` means the app won't run the record as written; it says why. Fix it before telling the person it is ready.
+- Tell the person what changed and that the card will ask again. Say so when a change widens `access`.
 
 To put it on the bar or make it the home, write the [bundle](/docs/build/make-a-bundle/).
 

@@ -4,7 +4,7 @@ nav: "Live pages (in Claude)"
 summary: "Ask Claude for a live page over your vault, like a task list or a reading tracker. It reads and writes your records each time someone opens it."
 door: use
 order: 2.5
-checked: "claude.ai runs of 2026-11-25 (T-476 claudereal RESULTS2 §3: four pages built unprompted, the one Allow sheet, the conflict line, Duet) and of 2026-11-27 (T-476 livedemo FINDINGS: how a page refreshes, measured with a probe page and the server's request log; how a refusal reaches a page; this template published as it is, with only the connector's name set to the test connector's, and exercised: a change made elsewhere, a tick, a conflict, Refresh); parachute-core packages/vault/core/src/vault-projection.ts (LIVE_PAGE_BLOCK), core/src/mcp-records.ts (query-records, update-record), core/src/skill-files.ts (live-page), contracts/suites/door/records.test.ts; the default changed 2026-11-28 (T-476): a Refresh, the interval only on request; the template and two pages Claude wrote from the connector's words alone, run in a harness that mimics claude.ai's artifact runtime (contract 0.2.96)"
+checked: "claude.ai runs of 2026-11-25 (T-476 claudereal RESULTS2 §3: four pages built unprompted, the one Allow sheet, the conflict line, Duet) and of 2026-11-27 (T-476 livedemo FINDINGS: how a page refreshes, measured with a probe page and the server's request log; how a refusal reaches a page; this template published as it is, with only the connector's name set to the test connector's, and exercised: a change made elsewhere, a tick, a conflict, Refresh); parachute-core packages/vault/core/src/vault-projection.ts (LIVE_PAGE_BLOCK), core/src/mcp-records.ts (query-records, update-record), core/src/build-recipes.ts (the live-page recipe; in the pages-and-applets skill from pull request #180), contracts/suites/door/records.test.ts; the default changed 2026-11-28 (T-476): a Refresh, the interval only on request; the template and two pages Claude wrote from the connector's words alone, run in a harness that mimics claude.ai's artifact runtime (contract 0.2.96)"
 ---
 
 *On a 0.8 server (Parachute Cloud today):* the page calls `query-notes` and `update-note`; a record's `body` and `fields` are `content` and `metadata`, types go in `tags`, and `include_body` is `include_content`. Change the template's names to match. A 0.8 refusal carries no `structuredContent`; the template then knows a conflict by its word and shows a plain line for the rest.
@@ -298,7 +298,7 @@ A page in Claude isn't told when a record changes somewhere else: another chat, 
 | Refresh | Reads again at once. |
 | Reloading | The last rows show almost at once, fresh ones within a second (measured on one reload). |
 
-So a live page does three things by default, and the template and the `live-page` skill do them:
+So a live page does three things by default, and the template and the `pages-and-applets` skill's live-page recipe do them:
 
 1. read when it opens, and again after its own edits (`invalidate`);
 2. say how old its rows are ("Updated 4:12 pm", "Updated 2 min ago"), and say "Couldn't refresh" beside that when a read fails, keeping the rows;
@@ -324,4 +324,4 @@ There is no way to push a change into a page: an artifact can only call tools. T
 - **Parachute can tell an artifact called, not which one.**
 - **Phones:** Anthropic lists the web and desktop apps; it doesn't say whether phones run artifact connector calls.
 
-The same recipe, for an AI that supports skills, is the [`live-page` skill](/docs/use/skills/).
+The same recipe, for an AI that supports skills, is `live-page.md` in the [`pages-and-applets` skill](/docs/use/skills/). Want it in the Parachute app instead of the chat? [A page or an applet](/docs/build/page-or-applet/).
