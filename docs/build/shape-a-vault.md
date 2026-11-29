@@ -3,10 +3,10 @@ title: "Shape a vault"
 summary: "What a good record looks like, and when to make a type, a field, a folder, a tag or a link. For an AI filing things for someone, and for a person doing it by hand."
 door: build
 order: 1.5
-checked: "parachute-core next (create-record, manage-types, list-types, the connect-time brief, the Getting Started note); simulated across Claude models, a local model and claude.ai on throwaway vaults (parachute-core contracts/evals/shape)"
+checked: "parachute-core next (create-record, manage-types, list-types, doctor); simulated on throwaway vaults (parachute-core contracts/evals/shape)"
 ---
 
-*On a 0.8 server (Parachute Cloud today):* `create-record` is `create-note`, `manage-types` is `update-tag`, a record's `body` is `content` and its `fields` are `metadata`.
+*On a 0.8 server (Parachute Cloud today):* `create-record` is `create-note`, `manage-types` is `update-tag`, `list-types` is `list-tags`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.
 
 A vault takes any shape. These are the choices that kept vaults easy to use a week later, when another chat, another AI or the person's own app came back to them.
 
@@ -23,7 +23,7 @@ create-record { "path": "Books/Piranesi", "types": ["book"],
 ```
 
 - **Path**, always: `Folder/Title`. The folder is the kind in the plural (`Books/`, `People/`). The title is what the person calls it. A dated thing starts with its date: `Journal/2026-11-02`, `Sessions/2026-11-02 Dana Whitlock`. A record with no path has no name in the app.
-- **Type**: what it is, one per record, a short singular word (`book`). The app lists records by type and shows the type's name as a heading.
+- **Type**: what it is, usually one per record, a short singular word (`book`). The app lists records by type and shows the type's name as a heading.
 - **Fields**: the facts someone will filter, sort, count or tick: a status, a date, a number, who. Plain lower-case names (`author`, `status`, `due`): the app shows them as column headings. Dates as `YYYY-MM-DD`, numbers as numbers.
 - **Body**: the rest, in the person's words. Don't repeat the fields or the title in it.
 
@@ -43,7 +43,7 @@ Declare a type before its first record ([Make a type](/docs/build/make-a-type/))
 - **Look before you add.** `list-types { "include_schema": true }`, and read a record or two of the kind. Reuse the type and its fields as they are. Never a second type for the same kind of thing (`todo` beside `task`), or a second field for the same fact (`due_date` beside `due`).
 - **One list per kind of thing.** Not a checklist note and a set of records for the same tasks: they drift apart.
 - **Write what the person said.** No tasks, dates or details they didn't give. A later chat reads everything in a record as theirs.
-- **Field kinds agree across the vault.** `rating` is a number everywhere or text everywhere; the vault refuses a second kind and names the type that has the first. Two types can each have a `status` with its own values.
+- **Field kinds agree across the vault.** `rating` is a number everywhere or text everywhere, and indexed everywhere or nowhere; the vault refuses a second kind and names the type that has the first. Two types can each have a `status` with its own values.
 - **When the person changes their mind, change what is there**: rename the type or the field, move the records. A parallel structure beside the old one is how a vault gets messy. Renames and merges need a connection that can manage the vault.
 - **`doctor`** lists names one letter apart and fields holding two kinds of value. Run it when asked to tidy.
 
