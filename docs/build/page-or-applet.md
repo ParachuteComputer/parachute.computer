@@ -28,6 +28,7 @@ Parachute points your AI at this rule when it connects: as the `pages-and-applet
 2. **The chat app can't build a page that calls a connector** (most apps other than Claude today, and any coding agent or local model): an applet. Don't write a page that can't reach the vault.
 3. **Otherwise go by use.** Something to look at now, an idea to try, a view to keep beside the conversation: a live page. Something they will open most days, on their phone, without opening a chat, or beside their other applets: an applet.
 4. **Still unsure: ask once**, in one sentence: "Should this live here in our chat, or in your Parachute app?"
+   Recommend the app for anything they will come back to; a page here is for a look right now. Ask in their words: never "artifact" or "applet" unless they said it.
 
 Then read the recipe before writing any code. Each has rules a guess gets wrong.
 
@@ -43,6 +44,7 @@ Only the screen is rebuilt; the records stay where they are. An AI offers it onc
 - Use the vault's own types and field names (`list-types`); don't invent fields a record doesn't have.
 - Keep state in fields (`fields: { status: "done" }`), not in the body, so every screen and every AI reads the same value.
 - Changing a screen someone already has: read it first, change only what they asked for, and say what changed.
+- When the same screen is in both places, say so ("It is in your Parachute app and here; I changed both"), and change both or say which one you left.
 
 ## Changing an applet you already have
 
