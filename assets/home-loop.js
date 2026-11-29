@@ -1,11 +1,11 @@
-// The homepage's stage: three AIs take turns over one vault. Claude files a note and a task, ChatGPT finds them, a
-// local model ticks the task off; then it starts again. An AI's name jumps to its scene; the round button pauses.
-// It plays only while it is on screen. With reduce-motion, or a screen slow to redraw, nothing plays: each name
-// shows its scene's last frame. Without this script the page shows the first scene's last frame.
+// The homepage's stage: three AIs take turns over one vault, in one flow with nothing to choose. Claude files a note
+// and a task, ChatGPT finds them, a local model ticks the task off; then it starts again. The round button pauses.
+// It plays only while it is on screen. With reduce-motion, or a screen slow to redraw, nothing plays: the three turns
+// show together as one thread, over the vault as the last one leaves it. Without this script the page shows the first
+// turn's last frame.
 (function () {
   var stage = document.querySelector(".stage");
   if (!stage) return;
-  var picks = [].slice.call(stage.querySelectorAll(".ai-pick button"));
   var you = stage.querySelector(".you"), it = stage.querySelector(".it"), who = stage.querySelector(".who"), txt = stage.querySelector(".txt");
   var pause = stage.querySelector(".pause");
   var still = matchMedia("(prefers-reduced-motion: reduce), (update: slow)");
@@ -18,12 +18,13 @@
       it: "Done. “Ask Maya about hosting” is ticked off.", before: "landed", after: "done" }
   ];
   // The chat keeps the height of its tallest scene, at any width: each scene is also laid out unseen in the same
-  // place, so nothing below moves when the scene changes.
-  var live = stage.querySelector(".scene");
+  // place, so nothing below moves when the scene changes. (When nothing may move, these copies are the thread that shows.)
+  var live = stage.querySelector(".scene"), sizers = [];
   scenes.forEach(function (s) {
     var sizer = live.cloneNode(true);
     sizer.classList.add("sizer");
     sizer.setAttribute("aria-hidden", "true");
+    sizers.push(sizer);
     sizer.querySelector(".you").textContent = s.you;
     sizer.querySelector(".who").textContent = s.who;
     sizer.querySelector(".txt").textContent = s.it;
@@ -45,13 +46,9 @@
   function wait(ms, mine) {      // resolves only if no other scene has started since
     return new Promise(function (ok) { setTimeout(function () { if (mine === turn) ok(); }, ms); });
   }
-  function select(i) {
-    at = i;
-    picks.forEach(function (b, n) { b.setAttribute("aria-pressed", n === i ? "true" : "false"); });
-  }
   function show(i) {             // a scene's last frame, at once
     var s = scenes[i];
-    turn++; select(i);
+    turn++; at = i;
     stage.classList.remove("dropping");
     words(you, s.you); who.textContent = s.who; words(txt, s.it);
     you.classList.add("typed"); it.classList.add("typed");
@@ -59,7 +56,7 @@
   }
   async function play(i) {
     var mine = ++turn, s = scenes[i];
-    select(i);
+    at = i;
     stage.classList.remove("dropping");
     you.classList.remove("typed"); it.classList.remove("typed");
     stage.dataset.vault = s.before;
@@ -75,28 +72,32 @@
     play((i + 1) % scenes.length);
   }
   function running() { return seen && !paused && !still.matches && !document.hidden; }
-  function resume() { if (running()) play((at + 1) % scenes.length); else show(at); }
+  // nothing may move: every turn at once, as one thread, and the vault as the last turn leaves it
+  function together(on) {
+    stage.classList.toggle("all", on);
+    sizers.forEach(function (s) { if (on) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true"); });
+    if (on) { turn++; stage.classList.remove("dropping"); stage.dataset.vault = scenes[scenes.length - 1].after; }
+  }
+  function resume() { if (still.matches) return; if (running()) play((at + 1) % scenes.length); else show(at); }
 
-  picks.forEach(function (b, i) {
-    b.addEventListener("click", function () { if (running()) play(i); else show(i); });
-  });
   pause.addEventListener("click", function () {
     paused = !paused;
     pause.classList.toggle("is-paused", paused);
     pause.setAttribute("aria-label", paused ? "Play" : "Pause");
     resume();
   });
-  function fit() { pause.hidden = still.matches; resume(); }
+  function fit() { pause.hidden = still.matches; together(still.matches); resume(); }
   still.addEventListener("change", fit);
   document.addEventListener("visibilitychange", resume);
   new IntersectionObserver(function (e) {
     var now = e[e.length - 1].isIntersecting;
     if (now === seen) return;
     seen = now;
+    if (still.matches) return;
     if (seen && running()) play(0); else show(at);
   }, { threshold: 0.35 }).observe(stage);
   pause.hidden = still.matches;
-  stage.classList.add("is-live");   // the names do something now
+  together(still.matches);
 
   // The applet's recording, further down: it plays while it is on screen, and never when motion isn't welcome.
   // A press (or Enter or Space) pauses it, and starts it again.

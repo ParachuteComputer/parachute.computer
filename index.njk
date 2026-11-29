@@ -21,16 +21,13 @@ mdTwin: /llms.txt
             </ul>
         </div>
 
-        {# The stage. Without script it is the first scene's last frame: Claude has saved a note and a task (and the
-           other two names, which would do nothing, aren't shown). #}
+        {# The stage: one flow, nothing to choose. Three AIs take their turn over the one vault, each signing its own
+           answer; the only control is Pause. Without script it is the first turn's last frame: Claude has saved a
+           note and a task. With reduce-motion the three turns show together, as one thread (home-loop.js). #}
         <figure class="stage" data-vault="landed" aria-label="An example: three AIs take turns over one vault">
             <div class="ai">
                 <div class="ai-bar">
-                    <div class="ai-pick" role="group" aria-label="Which AI is talking">
-                        <button type="button" aria-pressed="true">Claude</button>
-                        <button type="button" aria-pressed="false">ChatGPT</button>
-                        <button type="button" aria-pressed="false">Local model</button>
-                    </div>
+                    <p class="ai-label" aria-hidden="true">Three AIs, in turn</p>
                     <button class="pause" type="button" aria-label="Pause" hidden><span></span></button>
                 </div>
                 <div class="chat">

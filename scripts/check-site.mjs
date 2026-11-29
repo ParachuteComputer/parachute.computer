@@ -129,9 +129,14 @@ for (const b of BUDGETS) {
   counted.push(`${b.page.replace(/\/?index\.html$/, "") || "home"} ${n}/${b.max}`);
   if (n > b.max) fail(`${b.page}: ${n} words before any fold, over its budget of ${b.max}. Cut, or fold the detail (<details>).`);
 }
-// The homepage shows any AI, not one: the three it names are all there.
+// The homepage is for any AI, not one: it names three, and offers none of them as a thing to press or pick
+// (one view, no selectors; check:pages holds the same in a browser, where the stage's script has run).
 const home = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
-for (const ai of ["Claude", "ChatGPT", "Local model"]) if (!new RegExp(`<button[^>]*>${ai}</button>`).test(home)) fail(`index.html: the stage has no "${ai}"`);
+const homeMain = (home.match(/<main[\s\S]*?<\/main>/) || [""])[0];
+for (const ai of ["Claude", "ChatGPT", "local model"]) if (!homeMain.includes(ai)) fail(`index.html: the page doesn't name "${ai}"`);
+for (const m of homeMain.matchAll(/<(button|option|summary|input)\b[^>]*>([^<]*)/g))
+  if (/claude|chatgpt|local model|gemini/i.test(m[0])) fail(`index.html: an AI is offered as a control (${m[0].trim()}): the home page has one view, no selectors`);
+if (/role="tab(list)?"|aria-pressed|aria-selected/.test(homeMain)) fail("index.html: tabs or toggles on the home page: it has one view");
 // Connect your AI is one flow for whatever AI: no heading there names one AI app (their notes are inside a fold).
 for (const h of index.pages.find((p) => p.topic === "use/connect-your-ai").headings)
   if (/claude|chatgpt|local[- ]models?|codex|cursor|gemini|grok|muse|copilot/i.test(h)) fail(`docs/use/connect-your-ai: the section "${h}" is for one AI; the page is one flow, with notes for some apps in a fold`);

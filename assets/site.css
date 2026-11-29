@@ -370,24 +370,22 @@ main.home { max-width: none; padding: 0; }
 .stage .ai, .stage .vault { border: 1px solid var(--line); background: var(--surface); }
 .stage .ai { position: relative; z-index: 2; border-radius: 18px; box-shadow: var(--lift); }
 .ai-bar { display: flex; align-items: center; padding: .3rem .5rem 0; border-bottom: 1px solid var(--line); }
-.ai-pick { display: flex; align-items: center; gap: .15rem; min-width: 0; }
+.ai-label { min-width: 0; margin: 0; padding: 0 .6rem; min-height: 2.75rem; display: flex; align-items: center; font: 600 var(--fs-small)/1.2 var(--sans); color: var(--muted); }
 .ai-bar button { position: relative; min-height: 2.75rem; border: 0; background: none; cursor: pointer; }
-/* without script a name does nothing: only the one that is talking shows, as a label */
-.stage:not(.is-live) .ai-pick button[aria-pressed="false"] { display: none; }
-.ai-pick button { padding: 0 .8rem; white-space: nowrap; font: 600 var(--fs-small)/1 var(--sans); color: var(--muted); transition: color var(--t-state) var(--ease-out); }
-.ai-pick button[aria-pressed="true"] { color: var(--text); }
-.ai-pick button::after { content: ""; position: absolute; left: .8rem; right: .8rem; bottom: -1px; height: 2px; border-radius: 2px; background: var(--canopy); transform: scaleX(0); transform-origin: left; transition: transform var(--t-sheet) var(--ease-out); }
-.ai-pick button[aria-pressed="true"]::after { transform: scaleX(1); }
 .ai-bar .pause { flex: none; margin-left: auto; width: 2.75rem; padding: 0; display: grid; place-items: center; }
 .ai-bar .pause[hidden] { display: none; }
 .ai-bar .pause span { width: 10px; height: 12px; border-inline: 3px solid var(--muted); }
 .ai-bar .pause.is-paused span { width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid var(--muted); border-right: 0; }
-@media (hover: hover) and (pointer: fine) { .ai-pick button:hover { color: var(--text); } }
 
 .stage .chat { display: grid; padding: 1rem 1.1rem 1.2rem; }
 /* every scene is laid out in the one place (the others unseen), so the chat is as tall as its tallest scene */
 .stage .scene { grid-area: 1 / 1; display: grid; align-content: start; gap: .7rem; min-width: 0; }
 .stage .scene.sizer { visibility: hidden; pointer-events: none; }
+/* when nothing may move, the three turns show together, one under another, as one thread */
+.stage.all .chat { gap: 1.1rem; }
+.stage.all .scene { grid-area: auto; }
+.stage.all .scene.sizer { visibility: visible; }
+.stage.all .scene:not(.sizer) { display: none; }
 .stage .chat p { max-width: 88%; margin: 0; font: 400 1.02rem/1.45 var(--serif); }
 .stage .you { justify-self: end; padding: .6rem .85rem; border-radius: 14px 14px 4px 14px; background: var(--ink-panel); color: var(--ink-panel-text); border: 1px solid var(--ink-panel-edge); }
 .stage .it { justify-self: start; padding: .1rem 0 0 .1rem; }
@@ -469,9 +467,6 @@ main.home { max-width: none; padding: 0; }
   .home-hero .hero-actions { margin-top: 1.15rem; }
   .home-hero .ticks { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin-top: 1rem; padding-top: .8rem; font-size: var(--fs-label); }
   .ai-bar { padding-inline: .2rem; }
-  .ai-pick button { padding: 0 .55rem; }
-  .ai-pick button::after { left: .55rem; right: .55rem; }
-  .ai-pick { gap: 0; }
   .stage .vault { margin-inline: .5rem; padding-inline: .8rem; }
   .steps { grid-template-columns: 1fr; gap: .4rem; }
   .steps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: .4rem; padding-top: .9rem; }
@@ -484,10 +479,6 @@ main.home { max-width: none; padding: 0; }
   .see-grid .see-app img, .see-grid .see-still { max-width: 21rem; margin-inline: auto; }
   .see-grid .see-loop { display: none; }
   .see-grid .see-still { display: block; }
-}
-@media (max-width: 350px) {   /* the narrowest phones: the three names and Pause still each have their own room */
-  .ai-pick button { padding: 0 .3rem; }
-  .ai-pick button::after { left: .3rem; right: .3rem; }
 }
 /* Still means still: the stage's own times (not the tokens above) stop too. */
 @media (prefers-reduced-motion: reduce), (update: slow) {

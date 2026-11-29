@@ -24,7 +24,9 @@ this file only carries what the repo can't tell you.
   `npm run check` holds the homepage, `/docs/`, Start and Connect your AI to a word budget (words showing before any
   fold is opened); when one fails, cut or fold, don't raise it.
 - **It works with whatever AI: one flow, no view per AI.** Parachute is one vault for any AI app that takes an MCP
-  connector; Claude is the first tested path, not the only one, and no page gets a tab, card or section per AI.
+  connector; Claude is the first tested path, not the only one, and no page gets a tab, card or section per AI. The homepage's stage has no AI names to press
+  either: three AIs take their turn in one flow, and Pause is its only control (with reduce-motion the three turns show
+  together as one thread). `npm run check` and `check:pages` fail if a control named after an AI appears on the homepage (a button, tab or picker anywhere, or a link in the stage).
   `docs/use/connect-your-ai.md` is one flow (the address, three steps) with its notes for some apps in one fold: where
   the menu is in Claude and ChatGPT, how local-model apps connect, and one line each on how far it is tested, with the
   date. The screens and the fine print are in a second fold, by topic, not by AI. Change a tested line only when a run changes it, and don't claim more for ChatGPT or local models than the
