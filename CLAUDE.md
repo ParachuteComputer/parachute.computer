@@ -15,7 +15,10 @@ this file only carries what the repo can't tell you.
   Blog, GitHub) and Start free; the docs' four doors are on `/docs/` and beside every docs page.
 - **The pages a newcomer reads stay light** (the homepage had grown to several times the old one's length and read as heavy; a
   person should get the information without being buried in it). The homepage shows the product instead of describing it: one sentence
-  and a stage where three AIs take turns over one vault (`index.njk`, `assets/home-loop.js`); it carries no docs
+  and a stage where three AIs take turns over one vault (`index.njk`, `assets/home-loop.js`), then three real
+  screens (the app in a browser, an applet being used, a live page: `assets/shots/app-*`, `chat-live-page.webp`; the app's
+  are from the app's web build on a throwaway server seeded with the stage's own story, the applet written from the
+  recipe's example; retake them when the app's look changes) and the three steps to start. It carries no docs
   index. Depth goes behind a fold, never onto the page: in a docs page write a plain `<details>` with a `<summary>`
   (blank lines inside, so the markdown renders); the markdown twin gives an AI all of it, the summary as a bold line.
   `npm run check` holds the homepage, `/docs/`, Start and Connect your AI to a word budget (words showing before any

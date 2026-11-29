@@ -5,9 +5,9 @@ title: "Parachute: one vault, any AI"
 description: "A vault of your own that Claude, ChatGPT or a local model reads and writes. Open source. Start free on Parachute Cloud, or run your own."
 mdTwin: /llms.txt
 ---
-{# The homepage shows the product instead of describing it: one sentence, then a small stage where three AIs take
-   turns over one vault (assets/home-loop.js). Depth is one click away, never on this page: `npm run check` holds it
-   to a word budget. #}
+{# The homepage shows the product instead of describing it: one sentence and a small stage where three AIs take
+   turns over one vault (assets/home-loop.js), then three real screens (the app, an applet being used, a live page), then the
+   three steps to start. Depth is one click away, never on this page: `npm run check` holds it to a word budget. #}
 <main class="home">
     <section class="home-hero">
         <div class="say">
@@ -16,7 +16,7 @@ mdTwin: /llms.txt
             <p class="hero-actions"><a class="btn btn-primary" href="/docs/use/start/">Start free on Parachute Cloud</a> <a class="link-arrow" href="/docs/run/self-host/">Or run your own</a></p>
             <ul class="ticks">
                 <li>Open source</li>
-                <li>Plain markdown you can take with you</li>
+                <li>Plain markdown, yours to take</li>
                 <li>Free in the open beta</li>
             </ul>
         </div>
@@ -50,48 +50,56 @@ mdTwin: /llms.txt
                     <li class="rec new task"><i>Task</i><b>Ask Maya about hosting</b><span class="state"><span class="open">open</span><span class="done">done</span></span></li>
                 </ul>
             </div>
-            <figcaption>A drawing, with made-up notes. We've tested each AI on its own, Claude the most; the hand-off between them isn't a recorded run yet. <a href="/docs/use/connect-your-ai/#notes-for-some-apps">How far each is tested</a></figcaption>
+            <figcaption>A sketch, with made-up notes. <a href="/docs/use/connect-your-ai/#notes-for-some-apps">How far each AI is tested</a></figcaption>
         </figure>
     </section>
 
-    <section class="home-ways" aria-labelledby="ways">
-        <h2 id="ways">Two ways in</h2>
-        <div class="way-grid">
-            <a class="way" href="/docs/use/start/">
-                <h3>Parachute Cloud</h3>
-                <p>We run it. You get a vault in about a minute.</p>
-                <span class="price">Free in the open beta</span>
-                <span class="go">Start free</span>
-            </a>
-            <a class="way" href="/docs/run/self-host/">
-                <h3>Your own machine</h3>
-                <p>One command on a Mac or a Linux box.</p>
-                <span class="price">Free, open source</span>
-                <span class="go">Run your own</span>
-            </a>
+    {# Shown, not described: real screens of the app and of a page in a chat, over the same made-up tasks. #}
+    <section class="home-see" aria-labelledby="see">
+        <h2 id="see">Then see it.</h2>
+        <div class="see-grid">
+            <figure class="see-app">
+                <picture>
+                    <source media="(max-width: 720px)" srcset="/assets/shots/app-vault-phone.webp" width="390" height="586">
+                    <img src="/assets/shots/app-vault.webp" width="1200" height="943" loading="lazy" alt="The Parachute app in a browser: a vault called home, with search and its notes newest first: Seed library box, Market list, Rain gauge">
+                </picture>
+                <figcaption><b>Your vault, in your browser.</b> The Parachute app, as on Parachute Cloud.</figcaption>
+            </figure>
+            <figure>
+                {# a short recording of the real app: a task is ticked and moves to Done. It plays only on screen and when motion is welcome, and a press pauses it (home-loop.js); otherwise its first frame shows. A phone gets the applet's phone screen instead, a still. #}
+                <video class="see-loop" tabindex="0" muted loop playsinline preload="none" poster="/assets/shots/app-applet-tick.webp" width="900" height="556" aria-label="A Tasks applet in the Parachute app: five open tasks; 'Ask Maya about hosting the seed box' is ticked and moves to Done. Press to pause or play.">
+                    <source src="/assets/shots/app-applet-tick.mp4" type="video/mp4">
+                </video>
+                <img class="see-still" src="/assets/shots/app-applet-phone.webp" width="390" height="575" loading="lazy" alt="A Tasks applet in the Parachute app on a phone: a line to add a task, five open tasks with a circle to tick, two done">
+                <figcaption><b>Applets.</b> Small apps your AI builds into your app. <a href="/docs/build/page-or-applet/" aria-label="How an AI builds an applet">How</a></figcaption>
+            </figure>
+            <figure>
+                <picture>
+                    <source media="(max-width: 720px)" srcset="/assets/shots/chat-live-page-phone.webp" width="640" height="600">
+                <img src="/assets/shots/chat-live-page.webp" width="900" height="563" loading="lazy" alt="A live page made in claude.ai: five open tasks, each with a circle to tick, and Refresh">
+                </picture>
+                <figcaption><b>Live pages.</b> Or a page beside your chat, reading your vault. <a href="/docs/use/claude-artifacts/" aria-label="How live pages work">How</a></figcaption>
+            </figure>
         </div>
-        <p class="ways-note">A vault moves between them as a folder of plain markdown. There's a third way too: <a href="/docs/run/own-cloudflare/">your own Cloudflare</a>.</p>
+        <p class="see-note">Real screens, made-up notes. On Cloud your AI gets <a href="/docs/use/skills/">skills</a>, and <a href="/docs/#for-your-ai">docs for its version</a>.</p>
     </section>
 
-    <section class="home-real">
-        <details>
-            <summary><span>See it for real</span> <small>three screens from claude.ai</small></summary>
-            <div class="real-grid">
-                <figure>
-                    <img src="/assets/shots/claude-capture.webp" width="780" height="330" loading="lazy" alt="claude.ai: 'Jot this down in Parachute test: a seed library box at the garden gate…', and Claude's answer: two records added, a note and a task, linked to Maya">
-                    <figcaption><b>It remembers.</b> Say it once; a note and a task are filed, linked to the people in them.</figcaption>
-                </figure>
-                <figure>
-                    <img src="/assets/shots/claude-live-board.webp" width="1100" height="509" loading="lazy" alt="claude.ai: asked for a live board of open tasks, Claude built one beside the chat, tasks grouped by project, each with a circle to tick">
-                    <figcaption><b>Live pages.</b> Ask for a board; it reads your vault each time, and a tick writes back. <a href="/docs/use/claude-artifacts/">How</a></figcaption>
-                </figure>
-                <figure>
-                    <img src="/assets/shots/claude-skill.webp" width="780" height="520" loading="lazy" alt="claude.ai: a product card for Fernhill Pottery's speckled oat mugs, in the shop's voice, signed 'Fired with care.'">
-                    <figcaption><b>Your ways.</b> A skill in your vault says how you do something. <a href="/docs/use/skills/">How</a></figcaption>
-                </figure>
-            </div>
-            <p class="real-note">A test vault of made-up records, on Parachute's next release.</p>
-        </details>
+    <section class="home-start" aria-labelledby="start">
+        <h2 id="start">Start</h2>
+        <ol class="steps">
+            <li>
+                <h3>Get a vault</h3>
+                <p><a href="https://my.parachute.computer">Sign up on Parachute Cloud</a>, free. Or <a href="/docs/run/self-host/">run your own</a>.</p>
+            </li>
+            <li>
+                <h3>Connect your AI</h3>
+                <p>Give your AI one address, as an MCP connector. On Cloud: <code>https://my.parachute.computer/mcp</code>. <a href="/docs/use/connect-your-ai/">Where to paste it</a></p>
+            </li>
+            <li>
+                <h3>Ask it</h3>
+                <p>&ldquo;Remember this in Parachute.&rdquo; <a href="/docs/use/start/">The five-minute guide</a></p>
+            </li>
+        </ol>
     </section>
 </main>
 <script src="/assets/home-loop.js" defer></script>

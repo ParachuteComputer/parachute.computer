@@ -10,7 +10,7 @@
     {
       "version": "0.8",
       "status": "supported",
-      "note": "Written for 0.9. Parachute Cloud runs 0.8 today: where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so."
+      "note": "Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so."
     }
   ],
   "package": "@openparachute/core"

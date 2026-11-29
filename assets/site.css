@@ -353,7 +353,7 @@ main.contents { max-width: var(--wide); margin: 0 auto; padding: 3rem var(--gutt
 
 /* ---------- the homepage ---------- */
 /* The page shows the product: one sentence, then a stage where three AIs take turns over one vault
-   (assets/home-loop.js). Then two ways in, and the real screens folded away. Nothing else lives here. */
+   (assets/home-loop.js). Then three real screens, and three steps to start. Nothing else lives here. */
 main.home { max-width: none; padding: 0; }
 .home-hero { max-width: var(--wide); margin: 0 auto; padding: clamp(1.2rem, 3.2vw, 2.6rem) var(--gutter) 2.5rem; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
 .home-hero .say { padding-top: clamp(0rem, 2vw, 1.6rem); }
@@ -434,37 +434,29 @@ main.home { max-width: none; padding: 0; }
 .stage figcaption { margin: .8rem .9rem 0; font: 400 var(--fs-label)/1.5 var(--sans); color: var(--muted); }
 .stage figcaption a { color: var(--text); }
 
-/* two ways in, side by side */
-.home-ways, .home-real { max-width: var(--wide); margin: 0 auto; padding: 1.4rem var(--gutter) 0; }
-.home-ways h2 { margin: 0 0 1rem; font: 450 clamp(1.7rem, 3.4vw, 2.3rem)/1.1 var(--serif); letter-spacing: -.02em; }
-.way-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.way { display: grid; gap: .3rem; padding: 1.4rem 1.5rem 1.3rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--text); text-decoration: none; transition: border-color var(--t-state) var(--ease-out), transform var(--t-press) var(--ease-out); }
-.way:active { transform: scale(.99); }
-@media (hover: hover) and (pointer: fine) { .way:hover { border-color: var(--text); color: var(--text); } }
-.way h3 { margin: 0; font: 500 1.5rem/1.2 var(--serif); letter-spacing: -.01em; }
-.way p { margin: 0; font: 400 var(--fs-read)/1.45 var(--serif); color: var(--muted); }
-.way .price { margin-top: .6rem; font: 600 var(--fs-small)/1.3 var(--sans); color: var(--accent); }
-.way .go { margin-top: .5rem; font: 600 var(--fs-body)/1.3 var(--sans); }
-.way .go::after { content: " →"; color: var(--canopy-ink); }
-.ways-note { margin: .8rem 0 0; font: 400 var(--fs-small)/1.5 var(--sans); color: var(--muted); }
-.ways-note a { color: var(--text); }
+/* shown, not described: the app wide, an applet and a live page beside it. Real screens, each in a plain frame. */
+.home-see, .home-start { max-width: var(--wide); margin: 0 auto; padding: 1.6rem var(--gutter) 0; }
+.home-see h2, .home-start h2 { margin: 0 0 1rem; font: 450 clamp(1.7rem, 3.4vw, 2.3rem)/1.1 var(--serif); letter-spacing: -.02em; }
+.see-grid { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 1.4rem 1.6rem; align-items: start; }
+.see-grid figure { margin: 0; min-width: 0; }
+.see-grid .see-app { grid-row: span 2; }
+.see-grid .see-still { display: none; }
+.see-loop { cursor: pointer; }
+.see-grid img, .see-grid video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #faf7f0; box-shadow: var(--lift); }
+.see-grid figcaption { margin: .6rem 0 0; font: 400 var(--fs-small)/1.45 var(--sans); color: var(--muted); }
+.see-grid figcaption b { color: var(--text); font: 500 var(--fs-read)/1.3 var(--serif); margin-right: .2rem; }
+.see-grid figcaption a, .see-note a { color: var(--text); }
+.see-note { margin: 1.3rem 0 0; font: 400 var(--fs-small)/1.5 var(--sans); color: var(--muted); }
 
-/* the real screens, one tap away */
-.home-real { padding-top: 1.6rem; }
-.home-real details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.home-real summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; padding: 1rem 0; list-style: none; cursor: pointer; }
-.home-real summary::-webkit-details-marker { display: none; }
-.home-real summary span { font: 500 1.35rem/1.2 var(--serif); }
-.home-real summary small { font: 400 var(--fs-small)/1.2 var(--sans); color: var(--muted); }
-.home-real summary::after { content: "+"; margin-left: auto; font: 400 1.6rem/1 var(--sans); color: var(--muted); }
-.home-real details[open] summary::after { content: "–"; }
-.real-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; padding: .4rem 0 .6rem; align-items: start; }
-.real-grid figure { margin: 0; min-width: 0; }
-.real-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-.real-grid figcaption { margin: .5rem 0 0; font: 400 var(--fs-small)/1.45 var(--sans); color: var(--muted); }
-.real-grid figcaption b { color: var(--text); font-weight: 600; }
-.real-grid figcaption a { color: var(--text); }
-.real-note { margin: 0; padding: 0 0 1.2rem; font: italic var(--fs-small)/1.5 var(--serif); color: var(--muted); }
+/* start: three steps in a row, a numeral in the canopy's colour over each */
+.home-start { padding-top: 2.6rem; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; counter-reset: step; border-top: 1px solid var(--line); }
+.steps li { counter-increment: step; padding-top: 1rem; }
+.steps li::before { content: counter(step); display: block; font: italic 420 2.6rem/1 var(--serif); color: var(--canopy-ink); }
+.steps h3 { margin: .5rem 0 .25rem; font: 500 1.5rem/1.2 var(--serif); letter-spacing: -.01em; }
+.steps p { margin: 0; font: 400 var(--fs-read)/1.5 var(--serif); color: var(--muted); text-wrap: pretty; }
+.steps code { font-size: .86em; overflow-wrap: anywhere; }
+.steps a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
 
 /* the first arrival: the sentence, then the stage, a step apart. Once, on load; only opacity and transform move. */
 .home-hero .say { animation: rise var(--t-sheet) var(--ease-out) both; }
@@ -475,13 +467,23 @@ main.home { max-width: none; padding: 0; }
   .home-hero h1 { font-size: clamp(3.1rem, 15.5vw, 4.6rem); }
   .home-hero .lede { margin-top: 1rem; font-size: 1.12rem; }
   .home-hero .hero-actions { margin-top: 1.15rem; }
-  .home-hero .ticks { display: none; }
+  .home-hero .ticks { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin-top: 1rem; padding-top: .8rem; font-size: var(--fs-label); }
   .ai-bar { padding-inline: .2rem; }
   .ai-pick button { padding: 0 .55rem; }
   .ai-pick button::after { left: .55rem; right: .55rem; }
   .ai-pick { gap: 0; }
   .stage .vault { margin-inline: .5rem; padding-inline: .8rem; }
-  .way-grid, .real-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; gap: .4rem; }
+  .steps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: .4rem; padding-top: .9rem; }
+  .steps li::before { grid-row: span 2; font-size: 2.2rem; }
+  .steps h3 { margin-top: .1rem; }
+}
+@media (max-width: 720px) {
+  .see-grid { grid-template-columns: 1fr; }
+  .see-grid .see-app { grid-row: auto; }
+  .see-grid .see-app img, .see-grid .see-still { max-width: 21rem; margin-inline: auto; }
+  .see-grid .see-loop { display: none; }
+  .see-grid .see-still { display: block; }
 }
 @media (max-width: 350px) {   /* the narrowest phones: the three names and Pause still each have their own room */
   .ai-pick button { padding: 0 .3rem; }

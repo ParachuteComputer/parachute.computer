@@ -4,6 +4,8 @@
 //   jumps to its scene, Pause holds it, and with reduce-motion nothing plays but every scene can still be seen;
 // - Connect your AI is one flow with no tabs; its notes for some apps open by a tap and by a link to them (the
 //   homepage's included), and say how far each app is tested;
+// - the homepage's three real screens (the app, an applet, a live page) load and fit at each width, a phone gets the
+//   app's phone screen, and Start's three steps link to Cloud sign-up, self-host, Connect your AI and the guide;
 // - the docs page's "All N pages" lists every page of its door;
 // - none of these pages scrolls sideways, at 320, 390 or 1280 wide, and the way in stays on screen.
 // CHROMIUM_PATH=/usr/bin/chromium uses a browser already on the machine instead of Playwright's own.
@@ -13,7 +15,7 @@ import path from "node:path";
 import { chromium } from "playwright";
 
 const SITE = "_site";
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2", ".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".mp4": "video/mp4", ".png": "image/png", ".woff2": "font/woff2", ".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8" };
 const server = http.createServer((req, res) => {
   let p = path.join(SITE, decodeURIComponent(new URL(req.url, "http://x").pathname));
   if (!path.resolve(p).startsWith(path.resolve(SITE))) { res.writeHead(403).end(); return; }
@@ -193,6 +195,59 @@ await check("docs: All N pages lists every page of its door", async () => {
   await close();
 });
 
+// ---- the homepage's real screens and its three steps ----
+for (const width of [320, 390, 1280]) {
+  await check(`home at ${width}: the three real screens load and fit, and the three steps lead where they say`, async () => {
+    const { page, close } = await open("/", { viewport: { width, height: 800 }, reducedMotion: "reduce" });
+    const shots = page.locator(".home-see img:visible, .home-see video:visible");
+    expect(await shots.count() === 3, "the app, an applet and a live page aren't all shown");
+    for (let i = 0; i < 3; i++) {
+      await shots.nth(i).scrollIntoViewIfNeeded();
+      // a picture has loaded; the recording shows its first frame until it plays (that frame is fetched below)
+      await shots.nth(i).evaluate((el) => el.tagName === "VIDEO" || (el.complete && el.naturalWidth > 0) || new Promise((ok, no) => { el.onload = ok; el.onerror = () => no(new Error(el.currentSrc + " didn't load")); }));
+      const box = await shots.nth(i).boundingBox();
+      expect(box.x >= 0 && box.x + box.width <= width, `screen ${i + 1} runs off the page`);
+      expect(box.width >= Math.min(width, 280) - 40, `screen ${i + 1} is only ${Math.round(box.width)}px wide: too small to read`);
+    }
+    const poster = await page.request.get(U + await page.locator(".see-loop").getAttribute("poster"));
+    expect(poster.ok(), "the recording's first frame is missing");
+    // a phone gets phone-size screens (the applet as a still); wider, the applet is its recording, still with reduce-motion
+    const names = await shots.evaluateAll((els) => els.map((el) => (el.poster || el.currentSrc).split("/").pop()));
+    const want = width <= 720 ? ["app-vault-phone.webp", "app-applet-phone.webp", "chat-live-page-phone.webp"] : ["app-vault.webp", "app-applet-tick.webp", "chat-live-page.webp"];
+    expect(String(names) === String(want), `at ${width} the screens are ${names}`);
+    if (width > 720) {
+      await page.locator(".see-loop").scrollIntoViewIfNeeded();
+      await page.waitForTimeout(600);
+      expect(await page.locator(".see-loop").evaluate((v) => v.paused && v.currentTime === 0), "the recording played with reduce-motion on");
+      // but a press is the reader asking for it: then it plays
+      await page.locator(".see-loop").click();
+      await page.waitForFunction(() => { const v = document.querySelector(".see-loop"); return !v.paused && v.currentTime > 0.2; }, null, { timeout: 8000 });
+    }
+    const hrefs = await page.locator(".home-start .steps a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    for (const h of ["https://my.parachute.computer", "/docs/run/self-host/", "/docs/use/connect-your-ai/", "/docs/use/start/"])
+      expect(hrefs.includes(h), `Start has no link to ${h}`);
+    await close();
+  });
+}
+
+await check("home: the applet's recording plays once it is on screen, and a press pauses it", async () => {
+  const { page, errors, close } = await open("/");
+  const clip = page.locator(".see-loop");
+  expect(await clip.evaluate((v) => v.paused), "the recording plays before anyone has scrolled to it");
+  await clip.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => { const v = document.querySelector(".see-loop"); return !v.paused && v.currentTime > 0.3; }, null, { timeout: 8000 });
+  // a press holds it, from the keyboard too, and the next press lets it go on
+  await clip.focus();
+  await page.keyboard.press("Enter");
+  const held = await clip.evaluate((v) => v.currentTime);
+  await page.waitForTimeout(700);
+  expect(await clip.evaluate((v, at) => v.paused && Math.abs(v.currentTime - at) < 0.05, held), "Enter didn't pause the recording");
+  await clip.click();
+  await page.waitForFunction(() => !document.querySelector(".see-loop").paused, null, { timeout: 3000 });
+  expect(!errors.length, errors[0]);
+  await close();
+});
+
 // ---- widths ----
 for (const width of [320, 390, 1280]) for (const url of ["/", "/docs/", "/docs/use/start/", CONNECT]) {
   await check(`${url} at ${width}: nothing scrolls sideways, the way in is on screen`, async () => {
@@ -214,4 +269,4 @@ if (fails.length) {
   console.log(`${fails.length} failed, ${passed} passed`);
   process.exit(1);
 }
-console.log(`PASS: ${passed} checks in a browser (the stage, Connect your AI, the docs page, three widths)`);
+console.log(`PASS: ${passed} checks in a browser (the stage, the real screens and Start, Connect your AI, the docs page, three widths)`);

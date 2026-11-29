@@ -6,7 +6,7 @@ order: 4
 checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`)"
 ---
 
-*On a 0.8 server (Parachute Cloud today):* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
+*On a 0.8 server:* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
 
 An **applet** is a small screen in the Parachute app, and it is **one record** in a vault. (A screen in the chat instead is a live page: [A page or an applet](/docs/build/page-or-applet/).) You make one with `create-record` and change it with `update-record`. There is no build step: the app reads the record, shows the person what it asks for, and runs it after they allow it.
 

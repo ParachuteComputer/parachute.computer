@@ -47,8 +47,9 @@ takes admin ([It needs admin](/docs/fix/needs-admin/)).
 (`manage-types`), or count without grouping on it. The same thing in a `group_by` can come back as `invalid_query`
 with `code: "FIELD_NOT_INDEXED"`. Sorting or filtering on such a field works, slower, with a `scan` warning.
 
-## On Parachute Cloud today
+## On a 0.8 server
 
-Cloud runs 0.8, where a type is a tag with fields: the AI uses `tags` and `metadata` where these pages say `types` and
+On 0.8 a type is a tag with fields: the AI uses `tags` and `metadata` where these pages say `types` and
 `fields`, and giving a tag fields (`update-tag`) takes admin. Refusals come as MCP errors with `error_type` in their
-`data`, and some above (`tag_kind`, `retype_conflict`) don't exist there. See [Parachute Cloud](/docs/run/cloud/).
+`data`, and some above (`tag_kind`, `retype_conflict`) don't exist there. [Parachute Cloud](/docs/run/cloud/) runs 0.9
+and behaves as this page says.
