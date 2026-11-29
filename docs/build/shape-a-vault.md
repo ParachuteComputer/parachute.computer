@@ -10,6 +10,8 @@ checked: "parachute-core next (create-record, manage-types, list-types, the conn
 
 A vault takes any shape. These are the choices that kept vaults easy to use a week later, when another chat, another AI or the person's own app came back to them.
 
+First of all: when the person tells you something to keep, write it down in the same turn. A kind reply with nothing saved was the most common way a vault failed.
+
 ## A record
 
 One record per thing: a book, a person, a session, a day of a journal.
@@ -31,7 +33,7 @@ create-record { "path": "Books/Piranesi", "types": ["book"],
 |---|---|---|
 | A **type** | there will be several things of one kind with the same facts (the second book) | a one-off: a wifi password, a paint colour, an idea. That is a plain record with a clear path |
 | A **field** | the fact will recur and someone will filter or sort by it | a detail of one record: put it in the body |
-| A **record of its own** | something happens at a time (a session, a visit, a workout), or has facts of its own | a line you could add to the thing it is about, and never look up alone |
+| A **record of its own** | something happens at a time (a session, a visit, a workout), or has a state of its own (a task that gets done) | a line you could add to the thing it is about, and never look up alone |
 | A **folder** | to hold one kind of thing, or the plain records on one subject (`Home/`) | to say something the type already says twice (`Books/Fiction/Read/`) |
 | A **tag** | a mark that cuts across kinds: `pinned`, `to-review` | the type or the folder again (`reading` on every book) |
 | A **link** | one record is about another: a session and its client, a task and its project | a name mentioned once in passing |
