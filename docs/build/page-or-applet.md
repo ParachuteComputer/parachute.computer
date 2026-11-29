@@ -7,7 +7,7 @@ order: 3.8
 checked: "parachute-core pull request #180 (not in a release yet): packages/vault/core/src/build-recipes.ts (the text an AI is given: the pages-and-applets skill and the docs tool's own copy), core/src/applet-record.ts (the warning), contracts/suites/door/skills.test.ts and applets.test.ts; runs of 2026-11-28 on a test vault: claude.ai (it loaded the skill, made an applet, changed it in a second chat, and built a live page) and Claude Code with Haiku and Sonnet (five asks; every applet passed the app's checker and ran in the Parachute app after Allow)"
 ---
 
-*On a 0.8 server (Parachute Cloud today):* the tools are `create-note`, `update-note` and `query-notes` (`content` for `body`, `metadata` for `fields`), and there is no `pages-and-applets` skill or `applet_manifest` warning yet: give your AI this page.
+*On a 0.8 server (Parachute Cloud today):* the tools are `create-note`, `update-note` and `query-notes` (`content` for `body`, `metadata` for `fields`). *On 0.8 and 0.9.0-pre.2:* there is no `pages-and-applets` skill or `applet_manifest` warning yet (they come with the next release), so give your AI this page, and don't read a reply without a warning as proof an applet will run.
 
 There are two ways to give someone a screen over their records. Both read and write the same records, so choosing one never locks them in.
 
