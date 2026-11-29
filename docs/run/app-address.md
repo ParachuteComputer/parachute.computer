@@ -5,7 +5,7 @@ door: run
 order: 10
 status: next
 status_note: "Links from an AI into the Parachute app come with the Parachute release after 0.9.0-pre.2 (parachute-core #181, T-476). Until then a write's reply carries no link."
-checked: "parachute-core #181 (packages/vault/core/src/app-links.ts, packages/vault/src/app-address.ts, docs/PARACHUTE-YAML.md; contracts/suites/door/app-links.test.ts); parachute #245 (docs/NAVIGATION.md, e2e/ailinks.spec.ts)"
+checked: "parachute-cloud #459 (workers/vault APP_ORIGIN; deploy/personal sets none); parachute-core #181 (packages/vault/core/src/app-links.ts, packages/vault/src/app-address.ts, docs/PARACHUTE-YAML.md; contracts/suites/door/app-links.test.ts); parachute #245 (docs/NAVIGATION.md, e2e/ailinks.spec.ts), #250 (a signed-out browser comes back to the link)"
 ---
 
 After a connected AI creates or changes a record or an applet, its reply carries a ready link, and the AI gives it to
@@ -22,7 +22,8 @@ you. The link opens the thing in your own Parachute app, in a browser:
 ## Where the address comes from
 
 - **Parachute Cloud:** nothing to set. Your app is at `https://my.parachute.computer`.
-- **Your own Cloudflare:** nothing to set. The app is served where you sign in.
+- **Your own Cloudflare:** no web app is served there today, so there are no links (see below). If you host the
+  app's web build somewhere that can sign in to your door, set `APP_ORIGIN` on the vault worker.
 - **Your own server:** its own address, when it serves the Parachute app at its front page. If the app is somewhere
   else, say where:
 
@@ -36,7 +37,7 @@ you. The link opens the thing in your own Parachute app, in a browser:
 
 ## With no web app
 
-A server that only your phone or desktop app talks to has no app address. Then a reply carries no link, and your AI
+A server that only your phone or desktop app talks to has no app address; nor does your own Cloudflare door. Then a reply carries no link, and your AI
 tells you the record's path instead ("it's at Tasks/Buy milk in your vault `home`").
 It opens in your Parachute app as always. Nothing is handed out that wouldn't open.
 
