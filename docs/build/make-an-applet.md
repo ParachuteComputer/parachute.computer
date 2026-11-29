@@ -3,7 +3,7 @@ title: "Make an applet and get it approved"
 summary: "An applet is one record: a manifest in its fields, TSX in its body. Write it, and the person allows it on its card."
 door: build
 order: 4
-checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`)"
+checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet)"
 ---
 
 *On a 0.8 server (Parachute Cloud today):* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
@@ -90,7 +90,7 @@ export default function Reading() {
 
 ## Get it approved
 
-You can't approve it yourself, and you shouldn't try: tell the person what you made and what it asks for, and give them the reply's `link`: it opens the applet in their Parachute app. (No `link`: [their server has no web app](/docs/build/write-records/#give-the-person-its-link); say its name.)
+You can't approve it yourself, and you shouldn't try: tell the person what you made and what it asks for, and give them the reply's `link`, which opens the applet in their Parachute app. If the reply has no `link`, [their server has no web app](/docs/build/write-records/#give-the-person-its-link): say the applet's name.
 
 1. The applet shows in the app's list (in **Everything**, or in a [bundle](/docs/build/make-a-bundle/) that lists its vault).
 2. The first time they open it, a card says what it asks: *Read and add notes in Books/*, *Open book notes in Books/ when you tap one*, *Tag the notes it adds in Books/ as book*. Nothing runs until they tap **Allow**.

@@ -3,7 +3,7 @@ title: "Write records"
 summary: "Create, find and change records over MCP, without overwriting what someone else changed."
 door: build
 order: 3
-checked: "parachute-core MCP on 0.9.0-pre.1 (tools/list descriptions of query-records, create-record, update-record, delete-record)"
+checked: "parachute-core MCP on 0.9.0-pre.1 (tools/list descriptions of query-records, create-record, update-record, delete-record); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet)"
 ---
 
 *On a 0.8 server (Parachute Cloud today):* the tools are `create-note`, `query-notes`, `update-note`, `delete-note`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.
@@ -43,7 +43,7 @@ update-record { "id": "Books/Piranesi", "fields": { "status": "done" }, "if_upda
 
 ## Give the person its link
 
-After you create or change a record, the reply carries `link`: its address in the person's own Parachute app. Give it to them as it is; never build one.
+After you create or change a record, the reply carries `link` (from the release after 0.9.0-pre.2): its address in the person's own Parachute app. Give it to them as it is; never build one.
 
 ```json
 { "id": "01KA…", "path": "Books/Piranesi", "link": "https://my.parachute.computer/v/home/n/01KA…",
@@ -53,7 +53,7 @@ After you create or change a record, the reply carries `link`: its address in th
 - `link` opens the record in Vault, or in the applet the person's app opens that kind with. For an applet record it opens the applet.
 - `open_in` is there when one of the vault's applets opens that kind of record: the same record, in that applet.
 - To link a record you only read, `vault-info` gives the address of any record: `coordinates.record_link`, `<app>/v/<vault>/n/<id>`.
-- No `link` in the reply: this Parachute has no web app (a server with only the phone or desktop app), or it is older than this page. Say the record's path instead; it opens in their Parachute app.
+- No `link` in the reply: this Parachute has no web app (a server with only the phone or desktop app), or it is older than this page. Say the record's path instead; they find it in their Parachute app.
 
 The addresses are stable: one written into a chat or a note keeps working.
 

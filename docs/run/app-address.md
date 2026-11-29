@@ -4,8 +4,8 @@ summary: "Advanced. After your AI makes or changes something, it hands you a lin
 door: run
 order: 10
 status: next
-status_note: "Links from an AI into the Parachute app come with the Parachute release after 0.9.0-pre.2 (parachute-core #181, T-476). Until then a write's reply carries no link."
-checked: "parachute-cloud #459 (workers/vault APP_ORIGIN; deploy/personal sets none); parachute-core #181 (packages/vault/core/src/app-links.ts, packages/vault/src/app-address.ts, docs/PARACHUTE-YAML.md; contracts/suites/door/app-links.test.ts); parachute #245 (docs/NAVIGATION.md, e2e/ailinks.spec.ts), #250 (a signed-out browser comes back to the link)"
+status_note: "Links from an AI into the Parachute app come with the Parachute release after 0.9.0-pre.2 (parachute-core #181). Until then a write's reply carries no link. Parachute Cloud gets them when it moves to that release."
+checked: "parachute-cloud #459 (workers/vault APP_ORIGIN; deploy/personal sets none); parachute-core #181 (packages/vault/core/src/app-links.ts, packages/vault/src/app-address.ts, docs/PARACHUTE-YAML.md; contracts/suites/door/app-links.test.ts); parachute #245 (docs/NAVIGATION.md, e2e/ailinks.spec.ts), #250 and #254 (a signed-out browser comes back to the link)"
 ---
 
 After a connected AI creates or changes a record or an applet, its reply carries a ready link, and the AI gives it to
@@ -22,10 +22,11 @@ you. The link opens the thing in your own Parachute app, in a browser:
 ## Where the address comes from
 
 - **Parachute Cloud:** nothing to set. Your app is at `https://my.parachute.computer`.
-- **Your own Cloudflare:** no web app is served there today, so there are no links (see below). If you host the
-  app's web build somewhere that can sign in to your door, set `APP_ORIGIN` on the vault worker.
-- **Your own server:** its own address, when it serves the Parachute app at its front page. If the app is somewhere
-  else, say where:
+- **Your own Cloudflare:** no web app is served there today, so there are no links (see below). If you put the
+  Parachute web app somewhere of your own that can sign in to your Parachute, set `APP_ORIGIN` on the vault worker
+  (`[vars]` in `vault.toml.tmpl`).
+- **Your own server:** its own address, when it serves the Parachute app at its front page and knows its public
+  address (`server.origin`). If the app is somewhere else, say where:
 
   ```
   parachute config set server.app_origin https://app.example.com
@@ -37,15 +38,16 @@ you. The link opens the thing in your own Parachute app, in a browser:
 
 ## With no web app
 
-A server that only your phone or desktop app talks to has no app address; nor does your own Cloudflare door. Then a reply carries no link, and your AI
-tells you the record's path instead ("it's at Tasks/Buy milk in your vault `home`").
-It opens in your Parachute app as always. Nothing is handed out that wouldn't open.
+A server that only your phone or desktop app talks to has no app address. Then a reply carries no link, and your AI
+tells you the record's path instead ("it's at Tasks/Buy milk in your vault `home`"). You open it in your Parachute
+app as always. You never get a link that won't open.
 
 ## What opens where
 
-- **In a browser,** the link opens the web app. Signed out, you sign in first and land on it.
+- **In a browser,** the link opens the web app. Signed out, you sign in first and, in the same tab, land on it.
 - **An applet** shows its card the first time. Once you have allowed it, a link from outside the app arrives with it
   stopped, and one tap on **Open** runs it: an applet runs only after a tap inside the app.
-- **Inside the Parachute app** (a link in a note or a room), it opens in place.
+- **Inside the Parachute app** (a link in a note or a room), it opens in place. In the installed app, that needs the
+  link to be on your vault's own address; otherwise it opens in your browser.
 - **On a phone or desktop with the app installed,** a link tapped in another app opens your browser, not the installed
   app.
