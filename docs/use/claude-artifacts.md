@@ -4,7 +4,7 @@ nav: "Live pages (in Claude)"
 summary: "Ask Claude for a live page over your vault, like a task list or a reading tracker. It reads and writes your records each time someone opens it."
 door: use
 order: 2.5
-checked: "claude.ai runs of 2026-11-25 (T-476 claudereal RESULTS2 §3: four pages built unprompted, the one Allow sheet, the conflict line, Duet) and of 2026-11-27 (T-476 livedemo FINDINGS: how a page refreshes, measured with a probe page and the server's request log; how a refusal reaches a page; this template published as it is, with only the connector's name set to the test connector's, and exercised: a change made elsewhere, a tick, a conflict, Refresh); parachute-core packages/vault/core/src/vault-projection.ts (LIVE_PAGE_BLOCK), core/src/mcp-records.ts (query-records, update-record), core/src/skill-files.ts (live-page), contracts/suites/door/records.test.ts; the template and two pages Claude wrote from the connector's words alone, run in a harness that mimics claude.ai's artifact runtime (contract 0.2.96)"
+checked: "claude.ai runs of 2026-11-25 (T-476 claudereal RESULTS2 §3: four pages built unprompted, the one Allow sheet, the conflict line, Duet) and of 2026-11-27 (T-476 livedemo FINDINGS: how a page refreshes, measured with a probe page and the server's request log; how a refusal reaches a page; this template published as it is, with only the connector's name set to the test connector's, and exercised: a change made elsewhere, a tick, a conflict, Refresh); parachute-core packages/vault/core/src/vault-projection.ts (LIVE_PAGE_BLOCK), core/src/mcp-records.ts (query-records, update-record), core/src/build-recipes.ts (the live-page recipe; in the pages-and-applets skill from pull request #180), contracts/suites/door/records.test.ts; the default changed 2026-11-28 (T-476): a Refresh, the interval only on request; the template and two pages Claude wrote from the connector's words alone, run in a harness that mimics claude.ai's artifact runtime (contract 0.2.96)"
 ---
 
 *On a 0.8 server (Parachute Cloud today):* the page calls `query-notes` and `update-note`; a record's `body` and `fields` are `content` and `metadata`, types go in `tags`, and `include_body` is `include_content`. Change the template's names to match. A 0.8 refusal carries no `structuredContent`; the template then knows a conflict by its word and shows a plain line for the rest.
@@ -29,13 +29,14 @@ You don't need to explain Parachute to Claude. The connector tells it how to bui
 
 - read with `watchTool` on `query-records`, filtered by `type`, `path_prefix` or `fields`;
 - the reply is one record, a list, or `{records, next_cursor}` when it pages; a record's name is the last part of its `path`;
-- read again every 30 seconds while the page is on screen, show when it last read, and add a Refresh;
+- read when the page opens, show when it last read ("Updated 4:12 pm"), and add a Refresh button; no timer unless you want one;
 - write only when someone clicks, with `if_updated_at` set to the record's `updatedAt`, then refresh the reads;
-- if the record changed elsewhere in the meantime, read it again and show it; never overwrite.
+- if the record changed elsewhere in the meantime, read it again and show it; never overwrite;
+- if the page will sit open while other chats, AIs or devices change the same records (a shared board, a todo list you're working through in another chat), offer to refresh it by itself every 30 seconds, say what that costs, and wait for your yes.
 
 ## The template
 
-A tested page: your vault's tasks, earliest due first; tick one done, change its date, edit its note. Its top line says how old the list is ("4 open · Updated just now · Refresh"). Hand it to Claude ("start from this page and make it a reading tracker") or publish it as it is. It expects records of type `task` with `status`, `due` and `project` fields, where a finished task's status is `done`; change `QUERY`, `OPEN` and the fields it shows to fit your types.
+A tested page: your vault's tasks, earliest due first; tick one done, change its date, edit its note. Its top line says how old the list is ("4 open · Updated just now · Refresh"). It reads when it opens and when you press Refresh; to make it refresh by itself, set `AUTO_REFRESH` near the top to `true`. Hand it to Claude ("start from this page and make it a reading tracker") or publish it as it is. It expects records of type `task` with `status`, `due` and `project` fields, where a finished task's status is `done`; change `QUERY`, `OPEN` and the fields it shows to fit your types.
 
 It declares two tools for the connector named `Parachute` (the name you gave it in Claude):
 
@@ -99,6 +100,7 @@ const SERVER = "Parachute";
 const QUERY = { type: "task", include_body: true, limit: 200 };
 // What an unticked task's status becomes. Parachute's own task type says "todo"; anything that isn't "done" shows as open.
 const OPEN = "todo";
+const AUTO_REFRESH = false; // true: also read every 30 s while the tab is showing (a call each time)
 
 const $ = (id) => document.getElementById(id);
 const say = (t) => { $("note").textContent = t || ""; };
@@ -252,10 +254,10 @@ async function change(li, r, patch) {
 (async () => {
   mcp = window.claude && typeof window.claude.use === "function" ? await window.claude.use("mcp") : null;
   if (!mcp) { $("age").textContent = ""; $("open").replaceChildren(empty("Open this page in Claude, with Parachute connected, to see your tasks.")); return; }
-  // An open page isn't told when a record changes elsewhere: it sees the change when it reads again. The interval is
-  // the watch's options (30 s is the shortest Claude allows). It pauses while the page is hidden and reads again
-  // when you come back, so there is no focus handler here.
-  mcp.watchTool(SERVER, "query-records", QUERY, (ev) => {
+  // An open page isn't told when a record changes elsewhere: it sees the change when it reads again, on Refresh or after
+  // its own edit. With AUTO_REFRESH the watch also has an interval (the watch's options; 30 s is the shortest Claude
+  // allows). It pauses while the page is hidden and reads again when you come back, so there is no focus handler here.
+  const onRead = (ev) => {
     if (ev.type === "error") {
       readFailed = true;
       // user_changed: someone else is signed in now; nothing more to call, so no Try again
@@ -265,7 +267,8 @@ async function change(li, r, patch) {
       return;
     }
     show(ev.result);
-  }, { refetchInterval: 30000 });
+  };
+  mcp.watchTool(SERVER, "query-records", QUERY, onRead, ...(AUTO_REFRESH ? [{ refetchInterval: 30000 }] : []));
 })();
 </script>
 </body>
@@ -289,26 +292,26 @@ A page in Claude isn't told when a record changes somewhere else: another chat, 
 |---|---|
 | No interval set | The page reads when it opens, and when its own code asks (after a write, on a Refresh). Never otherwise: not when you click into it, not when you come back to its tab. |
 | Shortest interval | 30 seconds. A page that asked for 5 read every 30. |
-| A change elsewhere | Shows at the next read, so within 30 seconds. |
-| Tab hidden | Nothing is read. (A window in front counted as hidden on our Linux test machine.) |
-| Coming back | It reads again in about a second, then every 30 seconds again. |
+| A change elsewhere | Shows at the next read: a Refresh, or within 30 seconds on a page with an interval. |
+| Tab hidden (a page with an interval) | Nothing is read. (A window in front counted as hidden on our Linux test machine.) |
+| Coming back (a page with an interval) | It reads again in about a second, then every 30 seconds again. |
 | Refresh | Reads again at once. |
 | Reloading | The last rows show almost at once, fresh ones within a second (measured on one reload). |
 
-So a live page should do three things, and the template and the `live-page` skill do them by default:
+So a live page does three things by default, and the template and the `pages-and-applets` skill's live-page recipe do them:
 
-1. read every 30 seconds (`watchTool(…, { refetchInterval: 30000 })`: set on the watch, not in the query);
-2. say how old its rows are ("Updated just now", "Updated 2 min ago"), and say "Couldn't refresh" beside that when a read fails, keeping the rows;
-3. have a Refresh, for the moment you don't want to wait.
+1. read when it opens, and again after its own edits (`invalidate`);
+2. say how old its rows are ("Updated 4:12 pm", "Updated 2 min ago"), and say "Couldn't refresh" beside that when a read fails, keeping the rows;
+3. have a Refresh button, for the moment you want the latest.
 
-It doesn't need to watch for you coming back: the 30-second read already catches up. When a read brings a change from somewhere else, the template marks that row for a moment. If the page loses its access (signed out, the connector removed, a no on the Allow sheet), it clears the rows, says why, and leaves a Try again.
+That is usually enough. Auto-refresh suits a page left open while other chats, AIs or devices change the same records: a shared board, or a todo list you work through in another chat. Claude should ask you first, in a sentence ("Want this to refresh by itself every 30 seconds? It makes one call each time while the tab is showing."), and add `watchTool(…, { refetchInterval: 30000 })` only on a yes (set on the watch, not in the query). A page with an interval doesn't need to watch for you coming back: the 30-second read already catches up. When a read brings a change from somewhere else, the template marks that row for a moment. If the page loses its access (signed out, the connector removed, a no on the Allow sheet), it clears the rows, says why, and leaves a Try again.
 
-There is no way to push a change into a page: an artifact can only call tools. Thirty seconds is as live as Claude allows.
+There is no way to push a change into a page: an artifact can only call tools. Thirty seconds is as live as Claude allows, and the page only gets there if it asks for it.
 
 ## What a viewer sees
 
 - The first time, one sheet: "This artifact uses connectors — Parachute — Can read and make changes — 2 tools", and **Allow**. After that, ticks and edits write without asking (even on claude.ai's Manual setting, which asks before every tool in a chat).
-- A tick is written at once. Another page, chat or app on the same vault sees it the next time it reads: a live page within 30 seconds while it's on screen, a chat when it next looks. The page says "Updated just now" and has a Refresh.
+- A tick is written at once. Another page, chat or app on the same vault sees it the next time it reads: a live page when you press Refresh (or within 30 seconds, if it refreshes by itself and is on screen), a chat when it next looks. The page says "Updated just now" and has a Refresh.
 - If someone changed that task elsewhere first, the page says so and shows the new version ("This task changed somewhere else — showing the latest. Try again." in our run). Nothing is overwritten.
 - A viewer who hasn't connected Parachute, or said no, sees the page with empty sections and a line saying why.
 
@@ -321,4 +324,4 @@ There is no way to push a change into a page: an artifact can only call tools. T
 - **Parachute can tell an artifact called, not which one.**
 - **Phones:** Anthropic lists the web and desktop apps; it doesn't say whether phones run artifact connector calls.
 
-The same recipe, for an AI that supports skills, is the [`live-page` skill](/docs/use/skills/).
+The same recipe, for an AI that supports skills, is `live-page.md` in the [`pages-and-applets` skill](/docs/use/skills/). Want it in the Parachute app instead of the chat? [A page or an applet](/docs/build/page-or-applet/).
