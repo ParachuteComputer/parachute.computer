@@ -115,12 +115,9 @@ module.exports = function (eleventyConfig) {
   // Rendered markdown only (the .md twins are the files as written): every heading gets an id from its text, as
   // GitHub makes them, so `#saved-state` links work and sections can be linked; a table sits in a box that scrolls
   // sideways on a narrow screen rather than squeezing its columns.
-  // Eleventy hands markdown-it the page's data as `env`: a docs page is a file under docs/.
-  const isDocsPage = (env) => /^\.\/docs\//.test(env?.page?.inputPath ?? "");
   eleventyConfig.amendLibrary("md", (md) => {
     const slug = (t) => t.toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replace(/ /g, "-");
     md.core.ruler.push("heading_ids", (state) => {
-      if (!isDocsPage(state.env)) return;
       // every heading gets an id, as on GitHub: ids written by hand first, then each heading's text, the next free
       // -1, -2 … for a repeat; the layouts' own ids are taken from the start
       const seen = new Set(["page-start", "doc-contents", "pchute", ...state.tokens.filter((t) => t.type === "heading_open" && t.attrGet("id")).map((t) => t.attrGet("id"))]);
@@ -134,12 +131,9 @@ module.exports = function (eleventyConfig) {
         t.attrSet("id", id);
       });
     });
-    // only on the docs pages: every other page renders as it did before the docs (the redesign isn't published yet)
-    const keep = (name) => md.renderer.rules[name] || ((tokens, i, opts, env, self) => self.renderToken(tokens, i, opts));
-    const codeInline = keep("code_inline"), tableOpen = keep("table_open"), tableClose = keep("table_close");
-    md.renderer.rules.code_inline = (tokens, i, opts, env, self) => isDocsPage(env) ? codeTag(tokens[i].content) : codeInline(tokens, i, opts, env, self);
-    md.renderer.rules.table_open = (tokens, i, opts, env, self) => isDocsPage(env) ? '<div class="table-wrap"><table>\n' : tableOpen(tokens, i, opts, env, self);
-    md.renderer.rules.table_close = (tokens, i, opts, env, self) => isDocsPage(env) ? "</table></div>\n" : tableClose(tokens, i, opts, env, self);
+    md.renderer.rules.code_inline = (tokens, i) => codeTag(tokens[i].content);
+    md.renderer.rules.table_open = () => '<div class="table-wrap"><table>\n';
+    md.renderer.rules.table_close = () => "</table></div>\n";
   });
   // Pass through static assets (not processed as templates)
   eleventyConfig.addPassthroughCopy("style.css");
@@ -147,8 +141,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets/**/*");
   eleventyConfig.addPassthroughCopy("archive/**/*");
   // Curl-able install scripts (served verbatim, e.g. /install/digitalocean.sh).
-  // NB: /install/index.html is a separate redirect template (install-redirect.njk)
-  // — passthrough files and that template land in the same dir without colliding.
+  // NB: /install/index.html is a redirect (_data/redirects.json, redirects.njk)
+  // — passthrough files and that page land in the same dir without colliding.
   eleventyConfig.addPassthroughCopy("install/**/*");
   // Provider-neutral alias: /install/server.sh is the SAME source file as
   // digitalocean.sh, copied to a second name at build time (single source of
@@ -177,7 +171,8 @@ module.exports = function (eleventyConfig) {
   // redirect (v2-redirect.njk) because the preview link circulated.
   // The old homepage is archived at /archive/home-v1/ (rendered snapshot
   // + source), per the archive convention.
-  eleventyConfig.addPassthroughCopy({ "landing-preview.html": "index.html" });
+  // Since T-476 the homepage is index.njk on the shared layout; the self-contained landing of 2026-07 is archived
+  // at /archive/home-v2/.
 
   // Unlisted business plan. Self-contained HTML (all CSS inlined), copied
   // verbatim to /business-plan/ — not templated, not in any nav, and carries
@@ -217,13 +212,6 @@ module.exports = function (eleventyConfig) {
       .getFilteredByGlob("blog/*.md")
       .sort((a, b) => b.date - a.date);
   });
-
-  // Guides collection: the five starter guides that ship in every vault,
-  // in reading order (frontmatter `order`, 1–5).
-  eleventyConfig.addCollection("guides", (api) =>
-    api
-      .getFilteredByGlob("guides/*.md")
-      .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)));
 
   return {
     dir: {

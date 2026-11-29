@@ -25,7 +25,7 @@ curl -s -X POST "https://your-server.example/vault/home/api/records" \
 
 The record routes (`/api/records`) take the same words as the MCP tools: `body`, `fields`, `types`, `tags`.
 
-## On a 0.8 server (Parachute Cloud today)
+## On a 0.8 server
 
 The routes are `/api/notes`, with the older words: `content` for the body, `metadata` for fields, and types as `tags`.
 

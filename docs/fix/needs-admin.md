@@ -50,7 +50,7 @@ Choose one:
 
 `unknown_tool`: a connection sees only the tools its level allows, so a tool that needs admin isn't listed for a
 Write connection, and calling it by name gets `unknown_tool` (the message says the connection's level). The name may
-also be wrong: Parachute Cloud today (0.8) says `create-note` where 0.9 says `create-record`. If the tool is one that
+also be wrong: a 0.8 server says `create-note` where 0.9 says `create-record`. If the tool is one that
 needs admin, the fix is above.
 
 ## Skills

@@ -6,7 +6,7 @@ order: 2
 checked: "parachute-core MCP on 0.9.0-pre.1 (manage-types, list-types, create-record; vault-info {help}), packages/vault/core/src/mcp-short.ts"
 ---
 
-*On a 0.8 server (Parachute Cloud today):* `manage-types` is `update-tag` (the same `tag`, `description`, `fields`, `parent_names`), `list-types` is `list-tags`, and `create-record` is `create-note` (types go in `tags`, fields in `metadata`).
+*On a 0.8 server:* `manage-types` is `update-tag` (the same `tag`, `description`, `fields`, `parent_names`), `list-types` is `list-tags`, and `create-record` is `create-note` (types go in `tags`, fields in `metadata`).
 
 A **type** is a kind of record: `book`, `meeting`, `recipe`. It has a description and fields. A record has any number of types (usually one), plus any number of **tags** (plain labels, no fields).
 

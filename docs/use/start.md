@@ -4,7 +4,7 @@ nav: "Start here"
 summary: "Five minutes: an account, a vault, and your AI connected. Free in the open beta."
 door: use
 order: 1
-checked: "parachute-cloud next 005d073: workers/identity/src/ui.ts (Create your account, Name your vault, Create my vault, Connect your AI, consent: Read only / Read & write / Full admin), email-templates.ts, plans.ts (open beta: free, 5 vaults, 8 GB of files), console.ts (export); my.parachute.computer read 2026-11-25; claude.ai runs of 2026-11-25 (Plugins › Add › Add custom connector)"
+checked: "my.parachute.computer read 2026-11-29 (the app's Sign in card, then Email me a sign-in link); the new-account walk on Parachute Staging, 2026-11-27 (Your first vault, Make my vault, lands on notes); parachute-cloud door/0.9 74955ad (0.9 engine, add-attachment, skills); parachute-cloud next 005d073: workers/identity/src/ui.ts (Create your account, Name your vault, Create my vault, Connect your AI, consent: Read only / Read & write / Full admin), email-templates.ts, plans.ts (open beta: free, 5 vaults, 8 GB of files), console.ts (export); my.parachute.computer read 2026-11-25; claude.ai runs of 2026-11-25 (Plugins › Add › Add custom connector)"
 ---
 
 A **vault** is where Parachute keeps what you and your AI write. Any AI you connect reads and writes it, so what you
@@ -13,10 +13,12 @@ tell one, the others know. Three steps on **Parachute Cloud**, where we run the 
 
 ## 1. Make an account and a vault
 
-1. Go to **[my.parachute.computer](https://my.parachute.computer)**, type your email and press **Email me a sign-in link**.
+1. Go to **[my.parachute.computer](https://my.parachute.computer)** and press **Sign in**. Type your email and press
+   **Email me a sign-in link**.
 2. Open the email (*Welcome to Parachute*) and press **Create my account & sign in**, or type its 6-digit code. The
-   link works once, for 10 minutes. No password.
-3. **Name your vault**: a short name in lowercase, like `field-notes` or `home`. Press **Create my vault**.
+   link works once, for 10 minutes. No password. Press **Allow** each time Parachute asks.
+3. **Your first vault**: give it a short name in lowercase, like `field-notes` or `home`, and press **Make my vault**.
+   Your notes open, in the browser.
 
 ## 2. Connect your AI
 
@@ -50,17 +52,16 @@ things. Stuck? [Your AI won't connect](/docs/fix/connect/), and [every fix](/doc
   you'll hear about it well ahead.
 - **Yours to take:** your account page downloads all of it (**Download everything**: plain markdown, with your
   files), and a server of your own reads that as it is.
-- **The Parachute app** (Android, Apple Silicon Macs) shows your vault and the small screens your AI makes for it.
-  No public release yet.
+- **The Parachute app**, in your browser at my.parachute.computer: your notes, and the applets your AI makes for
+  you. On Android and Apple Silicon Macs too, with no public release yet.
 
 <details>
-<summary>More: the app, what differs on Cloud today, the fine print of connecting</summary>
+<summary>More: the app, what Cloud runs, the fine print of connecting</summary>
 
-- The app's builds are shared by hand while it is tried. When you have it, **Sign in with Parachute Cloud** with the
+- The phone and Mac builds are shared by hand while they are tried. When you have one, **Sign in with Parachute Cloud** with the
   same email. It shows your records, the small screens your AI makes, and a home you arrange.
-- Parachute Cloud runs the 0.8 engine today, a release behind a server of your own: small files from a chat come
-  with its next release, and skills in your vault when it moves to 0.9. [Parachute Cloud](/docs/run/cloud/) says what
-  differs.
+- Parachute Cloud runs the 0.9 engine: small files from a chat and skills in your vault work there.
+  [Parachute Cloud](/docs/run/cloud/) says more.
 - In step 2, in Claude: in a chat press **+**, then **Plugins › Manage plugins › Add › Add custom connector**; name
   it `Parachute`, paste the address, press **Continue**, leave what Claude detects (**Sign in
   now**, **Register automatically**) and press **Add**. On Parachute's page leave **Full admin** unchosen; **Read &

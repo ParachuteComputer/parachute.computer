@@ -35,6 +35,8 @@ That is Parachute Cloud's, the same for every account. On your own server it is 
   `claude mcp add --transport http parachute https://my.parachute.computer/mcp`, then `/mcp` to sign in. *Claude Code
   and the Codex CLI run against Parachute in our own tests, with a key on one vault's address; Cursor, Grok, Muse and
   the rest we haven't walked.*
+- **Two AIs on one vault.** Each run above had one AI on a vault. We have no recorded run yet of one AI writing and
+  another reading the same vault; the homepage's sketch shows it because every AI gets the same records.
 
 </details>
 

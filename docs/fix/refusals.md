@@ -29,11 +29,11 @@ A refusal comes back as a tool result with `isError: true` and `structuredConten
 ```
 
 Nothing was changed by a refused call unless the message says so. Read `message` and `hint` first: they name the
-record, the field and the fix. From the next release, `docs` is the page with the fix, for the vault's version; the
+record, the field and the fix. On Parachute Cloud, and on your own server from the next release, `docs` is the page with the fix, for the vault's version; the
 `docs` tool reads it.
 
-**On Parachute Cloud today** (0.8) a refusal is an MCP error instead, with `error_type` in its `data`, and an unknown
-tool is a plain "Unknown tool" message. The meanings below are the same.
+**On a 0.8 server** a refusal is an MCP error instead, with `error_type` in its `data`, and an unknown
+tool is a plain "Unknown tool" message. The meanings below are the same. Parachute Cloud refuses as above.
 
 | `error_type` | What it means | Fix |
 |---|---|---|

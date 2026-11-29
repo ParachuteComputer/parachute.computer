@@ -3,12 +3,12 @@ title: "Parachute Cloud"
 summary: "We run the server; your vaults are yours to export. Sign up with an email."
 door: run
 order: 1
-checked: "parachute-cloud next 005d073 workers/identity/src/ui.ts (sign-up, Name your vault, Download everything, Import a vault), plans.ts (open beta), account-api.ts and account-delete.ts (confirm, 24-hour restore), restore.ts (50 MiB); parachute-cloud CLAUDE.md (Cloudflare Workers, one Durable Object per vault, D1, R2), workers/identity/wrangler.toml (ISSUER, APP_ORIGIN, VAULT_PUBLIC_ORIGIN), workers/identity/src/console.ts cardFor"
+checked: "parachute-cloud door/0.9 74955ad (what production runs, 2026-11-29: workers/vault/src/mcp.ts tool names, rest/records.ts, mcp-skills.ts); my.parachute.computer read 2026-11-29 (the app, Sign in); parachute-cloud next 005d073 workers/identity/src/ui.ts (sign-up, Name your vault, Download everything, Import a vault), plans.ts (open beta), account-api.ts and account-delete.ts (confirm, 24-hour restore), restore.ts (50 MiB); parachute-cloud CLAUDE.md (Cloudflare Workers, one Durable Object per vault, D1, R2), workers/identity/wrangler.toml (ISSUER, APP_ORIGIN, VAULT_PUBLIC_ORIGIN), workers/identity/src/console.ts cardFor"
 ---
 
-**Cloud runs the 0.8 engine today.** Its MCP tools have the note names (`create-note`, `query-notes`, `update-note`, `update-tag`, with `content` for a body and `metadata` for fields) and REST is `/api/notes`; the record tools, `/api/records` and the `docs` tool come when Cloud moves to 0.9. The [build pages](/docs/build/) use 0.9's words; each says the 0.8 name where it differs.
+**Cloud runs the 0.9 engine.** Its MCP tools have the record names (`create-record`, `query-records`, `update-record`, `manage-types`), REST is `/api/records`, and it has the `docs` tool and the built-in skills. The 0.8 note names and `/api/notes` still work there, and go in 1.0. The [build pages](/docs/build/) use 0.9's words; each says the 0.8 name where it differs, for a 0.8 server of your own.
 
-Parachute Cloud is Parachute run for you. Sign up at [my.parachute.computer](https://my.parachute.computer) with your email (a link or a 6-digit code, no password), name your first vault, and connect your AI: [Start on Parachute Cloud](/docs/use/start/). Your account page lists your vaults, each with its connector address and **Copy**.
+Parachute Cloud is Parachute run for you. Sign up at [my.parachute.computer](https://my.parachute.computer) with your email (a link or a 6-digit code, no password), name your first vault, and connect your AI: [Start on Parachute Cloud](/docs/use/start/). The same address is the Parachute app in your browser: your notes, and the applets your AI makes. Your account page lists your vaults, each with its connector address and **Copy**.
 
 - **Open beta:** free, no card; up to 5 vaults, 500 MiB of notes and 8 GiB of files. Before any paid plan you'll hear about it well ahead.
 

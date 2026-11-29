@@ -28,15 +28,15 @@ Claude stores a file by typing it into the tool call (`add-attachment`, as base6
 So a **2 MB PDF won't go in through the chat.** Instead:
 
 - **Put it in from the app**, on the record it belongs to, and ask Claude to use it from there.
-- **Let Claude's sandbox reach your Parachute.** For a bigger file Claude asks Parachute for an upload address (`attachment-url`; `request-attachment-upload` on Parachute Cloud today) and sends the bytes from its code sandbox. In our run the sandbox couldn't reach the server, and Claude suggested adding its domain under claude.ai's **Settings › Capabilities** (`my.parachute.computer` on Cloud). We haven't tried that yet.
+- **Let Claude's sandbox reach your Parachute.** For a bigger file Claude asks Parachute for an upload address (`attachment-url`; `request-attachment-upload` on a 0.8 server) and sends the bytes from its code sandbox. In our run the sandbox couldn't reach the server, and Claude suggested adding its domain under claude.ai's **Settings › Capabilities** (`my.parachute.computer` on Cloud). We haven't tried that yet.
 - **Keep the words, not the file.** Ask Claude to save a summary or the text it needs as a record.
 
 The refusal an AI sees for an inline file that's too big is `inline_too_large`, with a hint to use `attachment-url` if its sandbox can reach your Parachute.
 
 ## On Parachute Cloud
 
-Today (0.8) files go only through the upload address, so from claude.ai, only if the sandbox can reach
-`my.parachute.computer`. Small files in the call come with Cloud's next release.
+Small files go in the call (`add-attachment`, up to 80 KiB). Bigger ones go through the upload address, so from
+claude.ai, only if the sandbox can reach `my.parachute.computer`.
 
 - `storage_cap_exceeded`: the account's files are at the open beta's 8 GiB (or notes at 500 MiB). Delete what you
   don't need, or write to hello@parachute.computer.
@@ -46,7 +46,7 @@ Today (0.8) files go only through the upload address, so from claude.ai, only if
 
 | | Your own server | Parachute Cloud |
 |---|---|---|
-| One file in an MCP call (`add-attachment`) | 80 KiB | 80 KiB, from the next release |
+| One file in an MCP call (`add-attachment`) | 80 KiB | 80 KiB |
 | One file uploaded | 100 MB | 100 MB |
 | All files in your account | your disk | 8 GiB in the open beta |
 | Importing a vault | no cap of its own | 50 MiB |

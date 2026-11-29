@@ -26,7 +26,7 @@ Make a key for it:
 
 - **In a conversation:** `manage-keys { "action": "mint", "scope": "vault:home:read", "name": "nightly-digest" }`. Short-lived by default: 15 minutes, `ttl_seconds` up to an hour, or up to 90 days (`7776000`) with `long_lived: true`. A key can't reach further than the connection that made it.
 - **On the server:** `parachute keys new nightly-digest --vault home --can read` (0.8: `parachute auth mint-token --scope vault:home:read`).
-- **On Parachute Cloud:** keys come from the account API (`POST /account/keys`, read or write); a page for them is coming. In a conversation, Cloud's 0.8 tool is `manage-token`.
+- **On Parachute Cloud:** keys come from the account API (`POST /account/keys`, read or write); a page for them is coming. Cloud has no key tool in a conversation.
 
 Use it as `Authorization: Bearer <key>`: [Scripts and the REST API](/docs/build/scripts/). Revoke it with `manage-keys { "action": "revoke", "name": "nightly-digest" }` or `parachute keys revoke nightly-digest`.
 
