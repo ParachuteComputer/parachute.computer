@@ -25,7 +25,7 @@ create-record { "path": "Books/Piranesi", "types": ["book"],
 - **Path**, always: `Folder/Title`. The folder is the kind in the plural (`Books/`, `People/`). The title is what the person calls it. A dated thing starts with its date: `Journal/2026-11-02`, `Sessions/2026-11-02 Dana Whitlock`. A record with no path has no name in the app.
 - **Type**: what it is, usually one per record, a short singular word (`book`). The app lists records by type and shows the type's name as a heading.
 - **Fields**: the facts someone will filter, sort, count or tick: a status, a date, a number, who. Plain lower-case names (`author`, `status`, `due`): the app shows them as column headings. Dates as `YYYY-MM-DD`, numbers as numbers.
-- **Body**: the rest, in the person's words. Don't repeat the fields or the title in it.
+- **Body**: what the person said, in their words, even where a field says it too.
 
 ## When to make what
 
