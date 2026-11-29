@@ -1,0 +1,50 @@
+---
+title: "Where your Parachute app is"
+summary: "Advanced. After your AI makes or changes something, it hands you a link into your own Parachute app. Parachute Cloud knows where that is; your own server may need `server.app_origin`."
+door: run
+order: 10
+status: next
+status_note: "Links from an AI into the Parachute app come with the Parachute release after 0.9.0-pre.2 (parachute-core #181, T-476). Until then a write's reply carries no link."
+checked: "parachute-core #181 (packages/vault/core/src/app-links.ts, packages/vault/src/app-address.ts, docs/PARACHUTE-YAML.md; contracts/suites/door/app-links.test.ts); parachute #245 (docs/NAVIGATION.md, e2e/ailinks.spec.ts)"
+---
+
+After a connected AI creates or changes a record or an applet, its reply carries a ready link, and the AI gives it to
+you. The link opens the thing in your own Parachute app, in a browser:
+
+| Opens | Address |
+|---|---|
+| A record | `<app>/v/<vault>/n/<id>` |
+| An applet | `<app>/v/<vault>/a/<the applet's id>` |
+| A record in a named applet | `<app>/v/<vault>/a/<the applet's id>?note=<id>` |
+
+`<app>` is your **app address**: where your Parachute app is served. These addresses don't change.
+
+## Where the address comes from
+
+- **Parachute Cloud:** nothing to set. Your app is at `https://my.parachute.computer`.
+- **Your own Cloudflare:** nothing to set. The app is served where you sign in.
+- **Your own server:** its own address, when it serves the Parachute app at its front page. If the app is somewhere
+  else, say where:
+
+  ```
+  parachute config set server.app_origin https://app.example.com
+  ```
+
+  It takes `https://…` (or `http://127.0.0.1:<port>` on the server itself), or `none` to hand out no links. The
+  environment variable `PARACHUTE_APP_ORIGIN` does the same and wins over the file. `parachute config get
+  server.app_origin` says what is in force.
+
+## With no web app
+
+A server that only your phone or desktop app talks to has no app address. Then a reply carries no link, and your AI
+tells you the record's path instead ("it's at Tasks/Buy milk in your vault `home`").
+It opens in your Parachute app as always. Nothing is handed out that wouldn't open.
+
+## What opens where
+
+- **In a browser,** the link opens the web app. Signed out, you sign in first and land on it.
+- **An applet** shows its card the first time. Once you have allowed it, a link from outside the app arrives with it
+  stopped, and one tap on **Open** runs it: an applet runs only after a tap inside the app.
+- **Inside the Parachute app** (a link in a note or a room), it opens in place.
+- **On a phone or desktop with the app installed,** a link tapped in another app opens your browser, not the installed
+  app.

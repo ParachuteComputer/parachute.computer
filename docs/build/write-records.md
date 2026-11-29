@@ -41,6 +41,22 @@ update-record { "id": "Books/Piranesi", "fields": { "status": "done" }, "if_upda
 - The body: `body` replaces it, `append` / `prepend` add to it, `body_edit` changes one passage (`old_text` must occur once).
 - Every change but `append` and `prepend` needs `if_updated_at`: the record's `updatedAt` as you read it. If someone (the person, another AI, an applet) changed the record since, the write is refused and you read it again. `force: true` skips the check.
 
+## Give the person its link
+
+After you create or change a record, the reply carries `link`: its address in the person's own Parachute app. Give it to them as it is; never build one.
+
+```json
+{ "id": "01KA…", "path": "Books/Piranesi", "link": "https://my.parachute.computer/v/home/n/01KA…",
+  "open_in": [{ "applet": "Reading", "link": "https://my.parachute.computer/v/home/a/01KB…?note=01KA…" }] }
+```
+
+- `link` opens the record in Vault, or in the applet the person's app opens that kind with. For an applet record it opens the applet.
+- `open_in` is there when one of the vault's applets opens that kind of record: the same record, in that applet.
+- To link a record you only read, `vault-info` gives the address of any record: `coordinates.record_link`, `<app>/v/<vault>/n/<id>`.
+- No `link` in the reply: this Parachute has no web app (a server with only the phone or desktop app), or it is older than this page. Say the record's path instead; it opens in their Parachute app.
+
+The addresses are stable: one written into a chat or a note keeps working.
+
 ## Delete
 
 `delete-record { "id": "Books/Piranesi" }`. Deleting asks for a connection that can write.

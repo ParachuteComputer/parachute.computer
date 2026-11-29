@@ -39,7 +39,7 @@ The server answers on port 1939. To reach it from your phone, put it on your tai
 
 Every command: `parachute help`, and `parachute <command> --help`.
 
-Advanced: [your own copy of the docs](/docs/run/own-docs/), for your server's AI to read instead of parachute.computer.
+Advanced: [your own copy of the docs](/docs/run/own-docs/), for your server's AI to read instead of parachute.computer; and [where your Parachute app is](/docs/run/app-address/), for the links your AI hands you.
 
 ## On a box with Parachute 0.7
 
