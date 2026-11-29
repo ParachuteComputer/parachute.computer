@@ -29,14 +29,12 @@ create-record { "path": "Books/Piranesi", "types": ["book"],
 
 ## When to make what
 
-| Make | When | Not when |
-|---|---|---|
-| A **type** | there will be several things of one kind with the same facts (the second book) | a one-off: a wifi password, a paint colour, an idea. That is a plain record with a clear path |
-| A **field** | the fact will recur and someone will filter or sort by it | a detail of one record: put it in the body |
-| A **record of its own** | something happens at a time (a session, a visit, a workout), or has a state of its own (a task that gets done) | a line you could add to the thing it is about, and never look up alone |
-| A **folder** | to hold one kind of thing, or the plain records on one subject (`Home/`) | to say something the type already says twice (`Books/Fiction/Read/`) |
-| A **tag** | a mark that cuts across kinds: `pinned`, `to-review` | the type or the folder again (`reading` on every book) |
-| A **link** | one record is about another: a session and its client, a task and its project | a name mentioned once in passing |
+- **A type** when there will be several things of one kind with the same facts: the second book. Not for a one-off (a wifi password, a paint colour, an idea): that is a plain record with a clear path.
+- **A field** when the fact will recur and someone will filter or sort by it. A detail of one record goes in the body.
+- **A record of its own** when something happens at a time (a session, a visit, a workout) or has a state of its own (a task that gets done). Not for a line you would never look up alone.
+- **A folder** to hold one kind of thing, or the plain records on one subject (`Home/`). Not to say again what a field says (`Books/Read/`).
+- **A tag** for a mark that cuts across kinds: `pinned`, `to-review`. Not the type or the folder again (`reading` on every book).
+- **A link** when one record is about another: a session and its client, a task and its project. Not for a name mentioned once in passing.
 
 Declare a type before its first record ([Make a type](/docs/build/make-a-type/)), with its fields. A field with a few fixed values takes an `enum`: the app then gives the person a list to pick from instead of a box to type in, and a second chat can't spell `done` three ways.
 
