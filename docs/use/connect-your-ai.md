@@ -94,7 +94,7 @@ Your AI starts each conversation knowing your vault's name and its types. Try:
 ## What it can do
 
 - **What you allowed, in the vaults you gave it:** read, or read and write (which includes making a type and adding
-  fields to a type it made). It never reaches a vault you left out.
+  fields to any type). It never reaches a vault you left out.
 - **It connects as itself, not as you.** On your own server the app lists it under Vault, your vault, **Sharing**, and
   **End** there takes it back.
 - **To change its level,** remove the connector and add it again.

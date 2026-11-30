@@ -3,7 +3,7 @@ title: "Keys and what they reach"
 summary: "Every connection reaches one vault at one level: read, write or admin. Keys for scripts are made the same way."
 door: build
 order: 7
-checked: "parachute-core packages/vault/src/mcp-http.ts (tools filtered by scope), tools/list at each level on 0.9.0-pre.1, packages/cli/src/front.ts and keys.ts (parachute keys new); parachute docs/design/SCOPES.md"
+checked: "parachute-core packages/vault/src/mcp-http.ts (tools filtered by scope), tools/list at each level on 0.9.0-pre.1, packages/cli/src/front.ts and keys.ts (parachute keys new); parachute docs/design/SCOPES.md; core/src/type-write.ts (what write may do with types, T-476)"
 ---
 
 A connection to a vault (an AI app, a script, the Parachute app) holds a **scope**: `vault:<name>:<level>`.
@@ -11,8 +11,8 @@ A connection to a vault (an AI app, a script, the Parachute app) holds a **scope
 | Level | It can | MCP tools it sees |
 |---|---|---|
 | `read` | read records, types, files | `query-records`, `list-types`, `vault-info`, `docs`, `doctor`, `read-attachment`, `attachment-url` (download) |
-| `write` | also create, change and delete records, add files; make a new type, and add fields to a type it made | + `create-record`, `update-record`, `delete-record`, `manage-types` (at the vault's own address) |
-| `admin` | also change any type, the vault's description and keys | + every `manage-types` action, `manage-keys` |
+| `write` | also create, change and delete records, add files; make a type and grow any type (a field, a value in a list, a tag made a type); set the vault's description while it has none | + `create-record`, `update-record`, `delete-record`, `manage-types` (at the vault's own address) |
+| `admin` | also change or remove fields, rename, merge and delete types, replace the vault's description, keys | + every `manage-types` action, `manage-keys` |
 
 A tool a connection can't use isn't listed to it, and calling it by name fails. A scope can also be narrowed to some tags: the connection then sees only records with them.
 

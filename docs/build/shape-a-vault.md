@@ -3,7 +3,7 @@ title: "Shape a vault"
 summary: "What a good record looks like, and when to make a type, a field, a folder, a tag or a link. For an AI filing things for someone, and for a person doing it by hand."
 door: build
 order: 1.5
-checked: "parachute-core next (create-record, manage-types, list-types, doctor); simulated on throwaway vaults (parachute-core contracts/evals/shape)"
+checked: "parachute-core next (create-record, manage-types, list-types, doctor); simulated on throwaway vaults (parachute-core contracts/evals/shape); core/src/type-write.ts and type-declare.ts (T-476, 11-30)"
 ---
 
 *On a 0.8 server (Parachute Cloud today):* `create-record` is `create-note`, `manage-types` is `update-tag`, `list-types` is `list-tags`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.
@@ -36,7 +36,7 @@ create-record { "path": "Books/Piranesi", "types": ["book"],
 - **A tag** for a mark that cuts across kinds: `pinned`, `to-review`. Not the type or the folder again (`reading` on every book).
 - **A link** when one record is about another: a session and its client, a task and its project. Not for a name mentioned once in passing.
 
-Declare a type before its first record ([Make a type](/docs/build/make-a-type/)), with its fields. A field with a few fixed values takes an `enum`: the app then gives the person a list to pick from instead of a box to type in, and a second chat can't spell `done` three ways.
+Declare a type before its first record when you can ([Make a type](/docs/build/make-a-type/)), with its fields. A field with a few fixed values takes an `enum`: the app then gives the person a list to pick from instead of a box to type in, and a second chat can't spell `done` three ways. If you don't, the first record declares the fields it carries, each kind read off its value: so write `"rating": 5`, not `"5 stars"`.
 
 ## Keeping it in shape
 
@@ -44,7 +44,7 @@ Declare a type before its first record ([Make a type](/docs/build/make-a-type/))
 - **One list per kind of thing.** Not a checklist note and a set of records for the same tasks: they drift apart.
 - **Write what the person said.** No tasks, dates or details they didn't give. A later chat reads everything in a record as theirs.
 - **Field kinds agree across the vault.** `rating` is a number everywhere or text everywhere, and indexed everywhere or nowhere; the vault refuses a second kind and names the type that has the first. Two types can each have a `status` with its own values.
-- **When the person changes their mind, change what is there**: rename the type or the field, move the records. A parallel structure beside the old one is how a vault gets messy. Renames and merges need a connection that can manage the vault.
+- **When the person changes their mind, change what is there**: rename the type or the field, move the records. A parallel structure beside the old one is how a vault gets messy. Renames and merges need a connection that can manage the vault; adding a field, or a value to a status list, doesn't: grow the type in place.
 - **`doctor`** lists names one letter apart and fields holding two kinds of value. Run it when asked to tidy.
 
 ## What the person sees

@@ -3,7 +3,7 @@ title: "Make a type"
 summary: "A type names a kind of record and its fields. Make one before you write records of a new kind."
 door: build
 order: 2
-checked: "parachute-core MCP on 0.9.0-pre.1 (manage-types, list-types, create-record; vault-info {help}), packages/vault/core/src/mcp-short.ts"
+checked: "parachute-core next (T-476, 11-30): manage-types, list-types, create-record; core/src/type-write.ts (what write may do), core/src/type-declare.ts (fields a new type takes from its records)"
 ---
 
 *On a 0.8 server:* `manage-types` is `update-tag` (the same `tag`, `description`, `fields`, `parent_names`), `list-types` is `list-tags`, and `create-record` is `create-note` (types go in `tags`, fields in `metadata`).
@@ -39,7 +39,13 @@ manage-types {
 - Checks are advice by default: a record that breaks one is still written, and its `validation_status` says what's wrong. Add `"strict": true` to a field to refuse such writes.
 - `parent_names: ["media"]` makes `book` a subtype of `media`: a query for `media` finds books.
 
-With a connection that can write, `manage-types` makes a type nobody has defined yet, and adds fields to a type that connection made. Changing or removing a field, a type someone else made, and the actions below need one that can manage the vault (admin); so does `manage-types` at the one address for all vaults (`https://<server>/mcp`): use the vault's own address. It also renames (`action: "rename"`), merges and deletes types, drops unused indexes (`prune`) and changes a field's values (`migrate`); `prune` and `migrate` are dry runs until you pass `"apply": true`.
+With a connection that can write, `manage-types`:
+
+- makes a type nobody has defined yet;
+- grows any type: a new field, more values in an `enum` (send the field's whole definition, every old value kept), a description it lacks;
+- makes a tag the vault already uses into a type: `"kind": "type"`, no fields in that call.
+
+A field that binds records (`required`, `strict`, a `default`, or a new index) only goes on a type that connection made, whose records are all its own; `published` never. Anything that can lose something needs admin: changing or removing a field, changing its kind, dropping a value from a list, and the actions below. So does `manage-types` at the one address for all vaults (`https://<server>/mcp`): use the vault's own address. It also renames (`action: "rename"`), merges and deletes types, drops unused indexes (`prune`) and changes a field's values (`migrate`); `prune` and `migrate` are dry runs until you pass `"apply": true`.
 
 ## Then write records of it
 
@@ -48,3 +54,7 @@ create-record { "path": "Books/Piranesi", "types": ["book"], "fields": { "author
 ```
 
 `status` comes back as `want`, the default. Next: [Write records](/docs/build/write-records/).
+
+## If you skip this step
+
+A record written with a type that declares no fields yet declares the fields it carries, each kind read off its value: text, number, date (`YYYY-MM-DD`) or yes/no. The reply says what was declared. A list of values isn't guessed: declare a status's `enum` yourself. The first record sets each kind for the whole vault, so write `"rating": 4`, not `"4 stars"`. With write access you can add fields later, not change a kind: a connection with admin converts the values and changes it (`manage-types { "action": "migrate" }`, then the update).

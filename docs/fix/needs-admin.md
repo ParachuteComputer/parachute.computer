@@ -17,7 +17,7 @@ Every AI connection to a vault has one of three levels, chosen by you on the app
 | Level | It can |
 |---|---|
 | **Read** | read records, files and types |
-| **Write** | also make and change records, attach files, make a new type and add fields to a type it made |
+| **Write** | also make and change records, attach files, make a type and grow any type (a field, a value in a list, a tag made a type), set the vault's description while it has none |
 | **Admin** | also change any type (its fields, its parents), add or change a [skill](/docs/use/skills/), manage the vault's keys and settings |
 
 Most of what you ask an AI for needs **Write**. Admin is for setting a vault up, so give it on purpose:
@@ -30,13 +30,14 @@ Most of what you ask an AI for needs **Write**. Admin is for setting a vault up,
 ## What the refusal says
 
 The AI sees `isError` with `error_type: "insufficient_scope"` (or one of those below) and a message that names what it
-tried and that it needs admin, for example *"Changing "task", which you didn't make, needs admin. With write access you
-can make a new type, and add fields to a type you made."* It should tell you, not try another way round.
+tried and that it needs admin, for example *"Removing a value from the list of "status" on "task" needs admin. To add a
+value, send the field's whole definition with every value it has and the new one."* It should tell you, not try another
+way round.
 
 Choose one:
 
-- **Do it another way at Write.** Often there is one: a new type instead of changing someone else's, a new field
-  instead of changing one.
+- **Do it another way at Write.** Often there is one: write may add a field to any type, add a value to a status list,
+  or make a new field instead of changing one.
 - **Do it yourself** in the Parachute app, where you are the vault's owner.
 - **Give the AI admin, for the job.** Remove the connector in your AI app and add it again:
   - **Parachute Cloud:** with the address `https://my.parachute.computer/mcp`; on the approval page pick the vault and
