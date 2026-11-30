@@ -92,7 +92,7 @@ export default function Reading() {
 
 You can't approve it yourself, and you shouldn't try: tell the person what you made and what it asks for, and give them the reply's `link`, which opens the applet in their Parachute app. If the reply has no `link`, [their server has no web app](/docs/build/write-records/#give-the-person-its-link): say the applet's name.
 
-1. The applet shows in the app's list (in **Everything**, or in a [bundle](/docs/build/make-a-bundle/) that lists its vault).
+1. The applet shows in **Applets**, marked **New**, and on the bar by itself until the person pins it or says **Not now**.
 2. The first time they open it, a card says what it asks: *Read and add notes in Books/*, *Open book notes in Books/ when you tap one*, *Tag the notes it adds in Books/ as book*. Nothing runs until they tap **Allow**.
 3. If the code doesn't compile, the app says why and runs nothing. If it imports something the kit doesn't have, or throws while starting, the applet shows one line saying why.
 4. Change the code or what it asks for, and the card shows again before the new version runs.
@@ -106,6 +106,10 @@ You can't approve it yourself, and you shouldn't try: tell the person what you m
 - Tell the person what changed and that the card will ask again. Say so when a change widens `access`. Give them the reply's `link` again.
 
 To put it on the bar or make it the home, write the [bundle](/docs/build/make-a-bundle/).
+
+## Changing one of Parachute's own
+
+Vault, Journal, Capture and Home are Parachute's code, and can't be changed in place. Ask the person to tap **Make it mine** (the applet's ⋯ menu, or its row in Applets); that copies it into their home vault as their own applet, such as `Applets/Vault`. Then change the copy. Its record carries `copied_from: { publisher, applet, version, at }`: leave it as it is. The copy runs with no card until its first change, then its card asks once.
 
 ## More
 
