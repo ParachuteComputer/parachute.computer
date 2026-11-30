@@ -23,7 +23,7 @@ The tools a connection sees depend on its level ([Keys](/docs/build/keys-and-sco
 | `add-attachment` | write | A file onto a record, inline (`file.data` base64, `file.digest` SHA-256), when you can't reach this host; up to 80 KiB. Every parameter: vault-info {help: "add-attachment"}. |
 | `attachment-url` | read | A one-use URL for an attachment's bytes, if you can reach this host (else add-attachment). upload: `record`, `filename` and exact `size_bytes`, then PUT the bytes to `url`. download: `attachment_id` (from query-records `include_attachments: true`). Every parameter: vault-info {help: "attachment-url"}. |
 | `manage-types` | write | Change the vault's types and tags. `action`: update (default: create or change one; `fields` and `parent_names` make it a type), rename {old_name, new_name}, merge {sources, target}, delete {tag, detach?}, prune (drop unused indexed columns), migrate {tag, field, transform} (change a field's values, e.g. before a retype); both a dry run unless `apply: true`. Every parameter: vault-info {help: "manage-types"}. |
-| `manage-keys` | admin | Mint, list or revoke short-lived keys for this vault. mint: `scope` (e.g. "vault:demo:read"), `ttl_seconds` (default 900, max 3600, or 90 days with `long_lived: true`), `name`, `description`. revoke: `name` or `jti`. Minted keys can't exceed yours. Every parameter: vault-info {help: "manage-keys"}. |
+| `manage-keys` | admin | Mint, list or revoke short-lived keys for this vault. mint: `scope` (e.g. "vault:home:read"), `ttl_seconds` (default 900, max 3600, or 90 days with `long_lived: true`), `name`, `description`. revoke: `name` or `jti`. Minted keys can't exceed yours. Every parameter: vault-info {help: "manage-keys"}. |
 
 Still answering, and going in 1.0: `query-notes`, `create-note`, `update-note`, `delete-note`, `list-tags`, `find-path`, `update-tag`, `rename-tag`, `merge-tags`, `delete-tag`, `prune-schema`, `request-attachment-upload`, `request-attachment-download`, `manage-token`. Each says what replaced it.
 
@@ -251,7 +251,7 @@ Actions: `update`, `rename`, `merge`, `delete`, `prune`, `migrate`.
 
 ## manage-keys
 
-Mint, list or revoke short-lived keys for this vault. mint: `scope` (e.g. "vault:demo:read"), `ttl_seconds` (default 900, max 3600, or 90 days with `long_lived: true`), `name`, `description`. revoke: `name` or `jti`. Minted keys can't exceed yours. Every parameter: vault-info {help: "manage-keys"}.
+Mint, list or revoke short-lived keys for this vault. mint: `scope` (e.g. "vault:home:read"), `ttl_seconds` (default 900, max 3600, or 90 days with `long_lived: true`), `name`, `description`. revoke: `name` or `jti`. Minted keys can't exceed yours. Every parameter: vault-info {help: "manage-keys"}.
 
 | Parameter | Type | What it is |
 |---|---|---|
