@@ -3,7 +3,7 @@ title: "Shape a vault"
 summary: "What a good record looks like, and when to make a type, a field, a folder, a tag or a link. For an AI filing things for someone, and for a person doing it by hand."
 door: build
 order: 1.5
-checked: "parachute-core next (create-record, manage-types, list-types, doctor); simulated on throwaway vaults (parachute-core contracts/evals/shape)"
+checked: "parachute-core next (create-record, manage-types, list-types, doctor); simulated on throwaway vaults (parachute-core contracts/evals/shape); core/src/type-write.ts and type-declare.ts (T-476, 11-30)"
 ---
 
 *On a 0.8 server (Parachute Cloud today):* `create-record` is `create-note`, `manage-types` is `update-tag`, `list-types` is `list-tags`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.

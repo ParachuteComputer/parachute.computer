@@ -17,7 +17,7 @@ Every AI connection to a vault has one of three levels, chosen by you on the app
 | Level | It can |
 |---|---|
 | **Read** | read records, files and types |
-| **Write** | also make and change records, attach files, make a new type and add fields to a type it made |
+| **Write** | also make and change records, attach files, make a type and grow any type (a field, a value in a list, a tag made a type), set the vault's description while it has none |
 | **Admin** | also change any type (its fields, its parents), add or change a [skill](/docs/use/skills/), manage the vault's keys and settings |
 
 Most of what you ask an AI for needs **Write**. Admin is for setting a vault up, so give it on purpose:

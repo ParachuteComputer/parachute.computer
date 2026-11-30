@@ -3,7 +3,7 @@ title: "Keys and what they reach"
 summary: "Every connection reaches one vault at one level: read, write or admin. Keys for scripts are made the same way."
 door: build
 order: 7
-checked: "parachute-core packages/vault/src/mcp-http.ts (tools filtered by scope), tools/list at each level on 0.9.0-pre.1, packages/cli/src/front.ts and keys.ts (parachute keys new); parachute docs/design/SCOPES.md"
+checked: "parachute-core packages/vault/src/mcp-http.ts (tools filtered by scope), tools/list at each level on 0.9.0-pre.1, packages/cli/src/front.ts and keys.ts (parachute keys new); parachute docs/design/SCOPES.md; core/src/type-write.ts (what write may do with types, T-476)"
 ---
 
 A connection to a vault (an AI app, a script, the Parachute app) holds a **scope**: `vault:<name>:<level>`.
