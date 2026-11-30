@@ -39,7 +39,13 @@ manage-types {
 - Checks are advice by default: a record that breaks one is still written, and its `validation_status` says what's wrong. Add `"strict": true` to a field to refuse such writes.
 - `parent_names: ["media"]` makes `book` a subtype of `media`: a query for `media` finds books.
 
-With a connection that can write, `manage-types` makes a type nobody has defined yet and grows any type: it adds a field, adds values to a field's `enum` (send the field's whole definition, every old value kept), gives a type a description it lacks, and makes a tag the vault already uses into a type (`"kind": "type"`, no fields in that call). A new field can be `required`, `strict`, `indexed` (unless another type already indexes it) or carry a `default` only where every record of the type is that connection's own; `published` is never a write connection's to declare. Anything that can lose something needs a connection that can manage the vault (admin): changing or removing a field, changing a field's kind, dropping a value from a list, and the actions below; so does `manage-types` at the one address for all vaults (`https://<server>/mcp`): use the vault's own address. It also renames (`action: "rename"`), merges and deletes types, drops unused indexes (`prune`) and changes a field's values (`migrate`); `prune` and `migrate` are dry runs until you pass `"apply": true`.
+With a connection that can write, `manage-types`:
+
+- makes a type nobody has defined yet;
+- grows any type: a new field, more values in an `enum` (send the field's whole definition, every old value kept), a description it lacks;
+- makes a tag the vault already uses into a type: `"kind": "type"`, no fields in that call.
+
+A field that binds records (`required`, `strict`, a `default`, or a new index) only goes on a type whose records are all that connection's own, and `published` never. Anything that can lose something needs admin: changing or removing a field, changing its kind, dropping a value from a list, and the actions below. So does `manage-types` at the one address for all vaults (`https://<server>/mcp`): use the vault's own address. It also renames (`action: "rename"`), merges and deletes types, drops unused indexes (`prune`) and changes a field's values (`migrate`); `prune` and `migrate` are dry runs until you pass `"apply": true`.
 
 ## Then write records of it
 
