@@ -34,6 +34,7 @@ manage-types {
 
 - `tag` is the type's name, lower case. A `/` in a name (`media/film`) only groups it; `parent_names` (below) is what makes a subtype.
 - `fields`: each has a `type` (`string`, `number`, `integer`, `boolean`, `date`, `reference`, `array`, `object`), and may have `enum`, `default` and `indexed`.
+- Name fields plainly, in lower case: `author`, `status`, `due`. The app shows them as column headings. A field with an `enum` becomes a list the person picks from. One name is one kind of value across the vault (two types can each have a `status` with its own values); more in [Shape a vault](/docs/build/shape-a-vault/).
 - `indexed: true` makes queries on that field fast. Index the fields you filter by.
 - Checks are advice by default: a record that breaks one is still written, and its `validation_status` says what's wrong. Add `"strict": true` to a field to refuse such writes.
 - `parent_names: ["media"]` makes `book` a subtype of `media`: a query for `media` finds books.
