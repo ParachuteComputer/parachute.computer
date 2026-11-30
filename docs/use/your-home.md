@@ -18,13 +18,13 @@ The Parachute app is thin. It holds your key and your sign-ins, and shows what y
 
 ## Change it by hand
 
-- Long-press an applet in the list: **Pin to the bar** (or **Unpin from the bar**), **Open on start**.
-- Long-press a pin on the bar: **Move left**, **Move right**, **Unpin**.
+- Tap **Pin** on any applet in Applets (again to unpin). Long-press it for **Open on start**.
+- Long-press a pin on the bar: **Move left**, **Move right**, **Unpin from the bar**.
 - Settings → **Your bar** picks the bundle this device opens. It shows a chooser only when you have two or more. **See what a new person sees** shows the default with your data and writes nothing.
 
 ## Make it mine
 
-Parachute's own applets are the app's code, so they can't be changed in place. On one of them, tap **Make it mine** (its ⋯ menu, or its row in Applets). One sheet asks, then a copy goes into your home vault as your own applet (`Applets/Vault`). It takes the original's place on your bar. The copy stops following Parachute's updates: when Parachute's is newer, Applets says so, with **Go back**, which puts Parachute's on the bar again. The copy stays; nothing is deleted. To change one with your AI, tap **Make it mine** first, then ask it to change your copy.
+Parachute's own applets are the app's code, so they can't be changed in place. On one of them, tap **Make it mine** (its ⋯ menu, or its row in Applets). One sheet asks, then a copy goes into your home vault as your own applet (such as `Applets/Vault`). It takes the original's place on your bar. The copy stops following Parachute's updates: when Parachute's is newer, Applets says so, with **Go back**, which puts Parachute's on the bar again (its ⋯ menu has **Go back** any time). The copy stays; nothing is deleted. To change one with your AI, tap **Make it mine** first, then ask it to change your copy.
 
 ## Change it with your AI
 
@@ -36,4 +36,4 @@ Anyone who can write your vault can change a bundle, so the app takes only three
 
 If a bundle is broken or missing, the app opens on Vault and says *Your bundle didn't load*, with Settings. You are never locked out.
 
-*People still on the old Parachute Simplified or Everything keep their bar until 2027-01-31.*
+*People still on an older bar (Vault, Journal and Capture; or Applets first) keep it until 2027-01-31.*
