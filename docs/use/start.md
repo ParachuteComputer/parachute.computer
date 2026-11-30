@@ -52,8 +52,8 @@ things. Stuck? [Your AI won't connect](/docs/fix/connect/), and [every fix](/doc
   you'll hear about it well ahead.
 - **Yours to take:** your account page downloads all of it (**Download everything**: plain markdown, with your
   files), and a server of your own reads that as it is.
-- **The Parachute app**, in your browser at my.parachute.computer: your notes, and the applets your AI makes for
-  you. On Android and Apple Silicon Macs too, with no public release yet.
+- **The Parachute app**, in your browser at my.parachute.computer: it opens on your notes, and the applets your AI makes
+  for you are in **Applets**. On Android and Apple Silicon Macs too, with no public release yet.
 
 <details>
 <summary>More: the app, what Cloud runs, the fine print of connecting</summary>

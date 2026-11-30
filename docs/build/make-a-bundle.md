@@ -8,7 +8,7 @@ checked: "parachute src/shell/apps.ts appOf (fields read, the id must match the 
 
 *On a 0.8 server:* `create-note`, with `metadata.app` for `fields.app`.
 
-A **bundle** is a record in the person's home vault that the app follows: the applets its list offers, the pins on its bar, the home it opens on. The person picks one in Settings → **Your app**; **Simple** and **Everything** are always there.
+A **bundle** is a record in the person's home vault that the app follows: the applets its list offers, the pins on its bar, the home it opens on. A new person has none: the app opens on Vault, with Applets and Settings on the bar, and writes nothing. The first pin writes theirs, `Parachute/Bundles/start`. Their AI, or an organisation they belong to, can write others. Settings → **Your bar** (it was **Your bundle**) shows a chooser only when the person has two or more; **See what a new person sees** shows the default with their data and writes nothing. People still on an older bar (**Vault, Journal and Capture**, or **Applets first**; once called Parachute Simplified and Everything) keep it until 2027-01-31.
 
 *It was called an app record until 11-20; the newer names are `Parachute/Bundles/<id>`, `fields.bundle` and the tag `parachute-bundle`. Until 2026-12-20 apps from before 11-20 read only the older names, so while the vault holds no record under the newer ones, write a new bundle as below, under the older names (`Parachute/Apps/<id>`, `fields.app`, `parachute-app`).*
 
@@ -44,7 +44,7 @@ create-record {
 | `start` | The home: the applet the app opens on. |
 | `opens` | Which applet opens a kind of record, for every device: `{ "type": "book", "vault": "home", "applet": "Applets/Reading" }`; `"applet": null` is the plain view. |
 | `keep` | How many applets stay running while hidden: `"auto"` (6 on a phone, 12 on a computer) or 0 to 12. Only speed hangs on it. |
-| `look` | `"launcher"` (the list of applets) or `"notes"` (the simple app's Notes). |
+| `look` | `"launcher"` (opens on the list of applets) or `"notes"` (opens on Vault, your notes). |
 | `security` | Make the app stricter: `{ "approvals": "passcode", "code": "unlock", "join": "passcode", "idle": 10 }`. A bundle can raise these, never lower them. |
 | `live` | Follow someone else's bundle: `{ "hub": "https://…", "vault": "…", "path": "Parachute/Apps/…" }`, read from their vault each time. |
 
@@ -56,8 +56,8 @@ Anyone who can write the vault can write a bundle, so the app reads it for the h
 
 ## Which bundle a device opens
 
-The device's own choice (Settings → **Your app**), else the settings record's `app` (below), else Everything. The person's choice of one is also what a new device opens.
+The device's own choice (Settings → **Your bar**), else the settings record's `bundle` (below), else the starting layout: Vault, then Applets and Settings. The person's choice of one is also what a new device opens.
 
 ## The settings record
 
-`Parachute/Settings`, tagged `parachute-settings`, holds `fields.parachute`: `app` (which bundle a new device opens: `"simple"`, `"everything"` or a bundle's id), `hubs` (the person's servers, each `{ "hub": "https://…", "name": "…" }`), and, for Everything, its own `bar` and `start`. Change only what you mean to: entries the app doesn't read are kept as they are.
+`Parachute/Settings`, tagged `parachute-settings`, holds `fields.parachute`: `bundle` (which bundle a new device opens: a bundle's id, or `"start"`; left out, the starting layout; until 2026-12-20 write the same id under `app` too: older builds read only `app`, and the app reads `app` first), `start` (the home applet: `{ "vault": "…", "applet": "…" }`), `hubs` (the person's servers, each `{ "hub": "https://…", "name": "…" }`). Change only what you mean to: entries the app doesn't read are kept as they are.

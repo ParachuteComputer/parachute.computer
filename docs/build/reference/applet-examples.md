@@ -176,7 +176,7 @@ Then make it the home: write the settings note in the home vault (`Parachute/Set
 The next time the app starts, it opens on Home and shows its card; once the person taps Allow, it opens there by itself.
 They can also long-press it in the list and tap **Open on start**, and pin it first on the bar.
 
-Two home applets ship with the app, in `applets/`: `home` (Parachute Simplified's starter: a line into `Inbox/`, the
+Two home applets ship with the app, in `applets/`: `home` (Parachute's own Home, the starter: a line into `Inbox/`, the
 newest notes, the pins) and `today` (for a person with rooms and a journal: what wants you in your rooms (an open ask, or
 a line that names you since you last read or wrote there, by the read state Rooms keeps), the latest from one key,
 today's journal and a line for it; it reads again each time it is shown; `--set relay=… --set uni=<hex key>`). `app.open` also takes an applet
