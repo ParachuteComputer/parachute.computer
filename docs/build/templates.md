@@ -6,7 +6,7 @@ order: 3.5
 checked: "parachute src/kit/packs.ts (checkPack, applyPack), src/applet/modules/packs.ts, applets/vault.tsx, e2e/packs.spec.ts; parachute-core MCP list-types, manage-types, create-record (if_exists), contracts/write-defines-types.md"
 ---
 
-Two words. A **template** starts one record. A **pack** adds a set to a vault: types with their fields, a template for each, saved views. The person's app applies Parachute's own packs with one tap (Vault → **Add a pack**). You apply the same packs, by the same rule, when the person asks: "set me up with the core types".
+Two words. A **template** starts one record. A **pack** adds a set to a vault: types with their fields, a template for each, saved views. The person's app applies Parachute's own packs with one tap (Vault → **Add a pack**). You apply the same packs, by the same rule, when the person asks ("set me up with the core types"), or when their first words fit one: a new vault starts with no types, so someone starting a reading list or keeping a practice's clients gets the pack made for it.
 
 ## A template
 
@@ -39,11 +39,11 @@ A page whose one fenced block carries `"parachute_pack": 1`. The words around it
 
 You need write access at the **vault's own address**, `https://<server>/vault/<vault>/mcp`. At the one address for all vaults (`https://<server>/mcp`), `manage-types` is listed only to a connection that can manage the vault (admin). If you don't see `manage-types`, tell the person and ask them to connect you at the vault's own address.
 
-1. **Show the person what the block adds** (types with their fields, records) and wait for a yes.
+1. **Show the person what the block adds** (types with their fields, records) and wait for a yes. When their first words fit the pack and they didn't ask for one, say it in a line ("I'll keep your books with the Reading list pack: author, status, rating"), then apply it unless they say no.
 2. **Read what is there:** `list-types { "include_schema": true }`, and the pack's receipt, `query-records { "id": "Parachute/Receipts/<id>" }`.
 3. **Types,** one `manage-types` call each:
    - Missing, or named by records but never given fields or a description: make it, `manage-types { "tag": "meeting", "kind": "type", "description": "…", "fields": { … } }`.
-   - Already a type: keep every field it has. Send only the pack's fields it lacks. If that is refused ("needs admin": a type made by someone else), add nothing and tell the person.
+   - Already a type: keep every field it has. Send only the pack's fields it lacks. If that is refused ("needs admin": a field marked `required`, `strict` or `indexed` on a type someone else made), send the call again without that field, and tell the person what was left out.
    - A plain tag (`kind: "tag"`) of that name: leave it a tag, and say so.
    - A field another type already has with another `type`: leave that field out (the server would refuse the whole call), and say so.
 4. **Records,** one call: `create-record { "records": [ … ] }` with `"if_exists": "ignore"` **inside each item** (at the top it doesn't reach the items, and one taken path fails the whole call). An item that comes back `existed: true` is the person's: leave it, and don't count it as made.

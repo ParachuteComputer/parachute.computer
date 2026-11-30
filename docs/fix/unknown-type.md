@@ -23,15 +23,17 @@ these happens.
   (`books` → `book`). Not a refusal: use the suggested name.
 - **`tag_not_found`**: `list-types` for one name, or a rename, found no such type. Check the name with `list-types`.
 - **Writing a record with a new type makes the type.** `create-record { types: ["book"] }` on a vault with no `book`
-  defines it, and the AI that made it may add fields to it later (`manage-types` on a new name defines it too). So if
+  defines it, with the fields that record carries, and any AI that can write may add fields to it later (`manage-types`
+  on a new name defines it too). So if
   the AI meant a type you already have under another name (`reading`, `books`), ask it to use that one, and delete the
   stray type in the app.
 
 ## A tag, not a type
 
 `tag_kind`: the name is a plain tag (a label like `pinned`), and the AI used it as a type, or the other way round. The
-message says which call to use, for example `tag: "pinned"` instead of `type: "pinned"`. Turning a plain tag into a type
-takes admin ([It needs admin](/docs/fix/needs-admin/)).
+message says which call to use, for example `tag: "pinned"` instead of `type: "pinned"`. A connection that can write may
+turn a plain tag some record carries into a type: `manage-types { "tag": "pinned", "kind": "type" }`, with no fields in
+that call.
 
 ## A field doesn't fit
 
