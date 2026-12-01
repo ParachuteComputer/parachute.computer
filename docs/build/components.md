@@ -3,7 +3,7 @@ title: "Components"
 summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example."
 door: "build"
 order: 4.2
-checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at bb549d3 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
+checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at 179daa9 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
 gallery: true
 ---
 *Made from the kit itself, in the app's repository, where a part can't be in the kit and missing from this list.*
