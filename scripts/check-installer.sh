@@ -41,14 +41,22 @@ box() {
   echo "$h"
 }
 
-# expect <what> <home> <registry> <wanted line, a regex> [script args…]
+# serving <version>: the server on this box answers /health as that version (a file the script reads instead of
+# 127.0.0.1:1939); `serving` alone: nothing answers.
+HEALTH="$T/health.json"
+serving() { if [ -n "${1:-}" ]; then printf '{"status":"ok","service":"parachute-hub","version":"%s","db":"ok"}' "$1" > "$HEALTH"; else rm -f "$HEALTH"; fi; }
+
+# expect [!]<what> <home> <registry> <wanted line, a regex> [script args…]   (a leading ! : that line must NOT appear)
 expect() {
-  local what="$1" home="$2" reg="$3" want="$4"; shift 4
+  local what="$1" home="$2" reg="$3" want="$4" not=""; shift 4
+  case "$what" in '!'*) not=1; what="${what#!}" ;; esac
   n=$((n + 1))
   local out
   out="$(env -i HOME="$home" PATH="$T/bin" TMPDIR="$T" PARACHUTE_DRY_RUN=1 PARACHUTE_LOCAL=1 PARACHUTE_NO_TRANSCRIPTION=1 \
-    PARACHUTE_NPM_REGISTRY="file://$T/reg/$reg" bash "$SCRIPT" "$@" 2>&1)"
-  if printf '%s\n' "$out" | grep -qE -- "$want"; then
+    PARACHUTE_NPM_REGISTRY="file://$T/reg/$reg" PARACHUTE_HEALTH_URL="file://$HEALTH" bash "$SCRIPT" "$@" 2>&1)"
+  local hit=""
+  printf '%s\n' "$out" | grep -qE -- "$want" && hit=1
+  if { [ -n "$hit" ] && [ -z "$not" ]; } || { [ -z "$hit" ] && [ -n "$not" ]; }; then
     printf 'ok   %s\n' "$what"
   else
     printf 'FAIL %s\n     wanted: %s\n' "$what" "$want"
@@ -84,8 +92,29 @@ expect "0.7 and 0.8 both, home not moved: stops" "$b0708" today 'error: this box
 
 b09="$(box b09 core 0.9.0-pre.2)"
 expect "0.9 pre-release box, re-run: newest 0.9" "$b09" today 'bun add -g @openparachute/core@beta$'
-expect "0.9 pre-release box, --channel latest before 0.9.0: warns" "$b09" today "newer than 'latest'" --channel latest
+expect "0.9 pre-release box, --channel latest before 0.9.0: refuses, changes nothing" "$b09" today "error: this box runs Parachute 0.9.0-pre.2; 'latest' is 0.8.0, which is older" --channel latest
+expect "!0.9 pre-release box, --channel latest before 0.9.0: installs nothing" "$b09" today 'bun add' --channel latest
+expect "0.9 pre-release box, re-run after next moved: next" "$b09" moved 'bun add -g @openparachute/core@next$'
 expect "0.9 pre-release box, re-run after 0.9.0 ships: latest" "$b09" stable 'bun add -g @openparachute/core@latest$'
+b091="$(box b091 core 0.9.1-pre.1)"
+expect "box on a pre-release newer than latest: stays on next, not back to latest" "$b091" later 'bun add -g @openparachute/core@next$'
+b010="$(box b010 core 0.10.0-pre.1)"
+expect "box on a later line's pre-release: stays on beta" "$b010" later 'bun add -g @openparachute/core@beta$'
+expect "box on 0.9.0, --channel beta older than it: refuses" "$(box b090 core 0.9.0)" stable "error: this box runs Parachute 0.9.0; 'beta' is 0.9.0-pre.3, which is older" --channel beta
+
+# Moving the server onto the new release: only forward, only when one answers.
+serving 0.8.0
+expect "0.8.0 serving, --channel beta: restarts the server onto 0.9 before init" "$b08" today '\[dry-run\] parachute restart' --channel beta
+expect "!0.8.0 serving, re-run: no restart (0.8 stays)" "$b08" today '\[dry-run\] parachute restart'
+serving 0.9.0-pre.2
+expect "0.9.0-pre.2 serving, next has pre.4: restarts onto it" "$b09" moved 'Moving this box from 0.9.0-pre.2 to 0.9.0-pre.4'
+serving 0.9.0-pre.3
+expect "!0.9.0-pre.3 serving, beta is pre.3: no restart" "$(box b093 core 0.9.0-pre.3)" today '\[dry-run\] parachute restart'
+serving
+
+# The closing lines use the names of the release installed.
+expect "fresh box: 0.9's names at the end" "$fresh" today 'parachute setup expose tailnet +reach it'
+expect "0.8 box: 0.8's names at the end" "$b08" today 'parachute expose tailnet +reach it'
 
 echo "$((n - fail)) of $n passed"
 [ "$fail" -eq 0 ]

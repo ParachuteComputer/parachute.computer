@@ -106,9 +106,23 @@ line_at_least() {
   [ -n "$1" ] || return 1
   [ "$(printf '%s\n%s\n' "$2" "$(printf '%s' "$1" | cut -d. -f1,2)" | sort -V | head -1)" = "$2" ]
 }
+# ver_gt <a> <b>: is version a newer than b? X.Y.Z first, then a release above its own pre-releases, then pre.N by
+# number (sort -V alone puts 0.9.0 below 0.9.0-pre.3). False when either is empty.
+ver_gt() {
+  [ -n "$1" ] && [ -n "$2" ] && [ "$1" != "$2" ] || return 1
+  local ca="${1%%-*}" cb="${2%%-*}" pa="" pb=""
+  case "$1" in *-*) pa="${1#*-}" ;; esac
+  case "$2" in *-*) pb="${2#*-}" ;; esac
+  if [ "$ca" != "$cb" ]; then
+    [ "$(printf '%s\n%s\n' "$ca" "$cb" | sort -V | tail -1)" = "$ca" ]; return
+  fi
+  [ -z "$pa" ] && return 0
+  [ -z "$pb" ] && return 1
+  [ "$(printf '%s\n%s\n' "$pa" "$pb" | sort -V | tail -1)" = "$pa" ]
+}
 export BUN_INSTALL="${BUN_INSTALL:-$HOME/.bun}"
 GLOBAL_MODULES="$BUN_INSTALL/install/global/node_modules/@openparachute"
-HAS_07=""; HAS_08=""; INSTALLED_CORE=""; WARN_OLDER=""; CORE_TAG=""; STAYING_08=""; MOVING_08=""; LATEST_V=""
+HAS_07=""; HAS_08=""; INSTALLED_CORE=""; CORE_TAG=""; STAYING_08=""; MOVING_08=""; DIST_TAGS=""
 [ -d "$GLOBAL_MODULES/hub" ] && HAS_07=1
 [ -d "$GLOBAL_MODULES/core" ] && HAS_08=1
 if [ -n "$V07" ] && [ -n "$HAS_08" ]; then
@@ -133,11 +147,15 @@ if [ -n "$V07" ]; then
   esac
 else
   # Which release a run installs when it isn't told (parachute-core RELEASING.md, "Channels"):
-  #   - a fresh box, or one on a 0.9 pre-release: the newest release of NEWCOMER_LINE or later on npm. That is `latest`
-  #     once `latest` is 0.9.0 or newer; until then the newer of `next` and `beta` that is 0.9 (0.9's pre-releases go
-  #     to `beta`, and to `next` once next serves 0.9). So the default becomes `latest` by itself when 0.9.0 ships.
+  #   - a fresh box: the newest release of NEWCOMER_LINE or later on npm. That is `latest` once `latest` is 0.9.0 or
+  #     newer; until then the newer of `next` and `beta` that is 0.9 (0.9's pre-releases went to `beta`, and go to
+  #     `next` once next serves 0.9). So the default becomes `latest` by itself when 0.9.0 ships.
+  #   - a box on 0.9 or later: the first of `latest`, `next`, `beta` that isn't older than what it runs, so a box on a
+  #     pre-release newer than `latest` is never moved back.
   #   - a box on 0.8 (0.8.x or an 0.8 pre-release): the newest 0.8.x, never 0.9. Moving a running home to a new line is
   #     a deliberate step (--channel), not a side effect of a re-run.
+  # Never an older release than the box runs, asked for or not: it won't open the home (going back is
+  # `parachute upgrade --rollback`).
   # `next` was 0.8's pre-release tag; a saved line that says it gets the same default, so it never installs an older
   # program. The installed version is read from its package.json, not by running `parachute` (its wrapper needs bun
   # on PATH, which a fresh shell may not have yet).
@@ -156,6 +174,11 @@ else
       case "$INSTALLED_CORE" in
         0.8.*) CHANNEL="0.8"; CORE_TAG="~0.8.0"; STAYING_08=1 ;;
         "") die "can't tell which Parachute this box runs ($GLOBAL_MODULES/core/package.json). Say which to install: --channel latest (the current release) or --channel beta (the next one's pre-releases)." ;;
+        *) for t in latest next beta; do
+             v="$(npm_tag "$t")"
+             if [ -n "$v" ] && ! ver_gt "$INSTALLED_CORE" "$v"; then CHANNEL="$t"; break; fi
+           done
+           [ -n "$CHANNEL" ] || die "this box runs Parachute ${INSTALLED_CORE}, and npm's latest, next and beta are older or couldn't be read (${PARACHUTE_NPM_REGISTRY:-https://registry.npmjs.org}). Say which to install: --channel latest or --channel beta." ;;
       esac
     else
       case "$INSTALLED_CORE" in 0.8.*) MOVING_08=1 ;; esac
@@ -164,8 +187,7 @@ else
   if [ -z "$CHANNEL" ]; then
     if line_at_least "$LATEST_V" "$NEWCOMER_LINE"; then
       CHANNEL="latest"
-    elif line_at_least "$NEXT_V" "$NEWCOMER_LINE" && { ! line_at_least "$BETA_V" "$NEWCOMER_LINE" \
-         || [ "$(printf '%s\n%s\n' "$NEXT_V" "$BETA_V" | sort -V | tail -1)" = "$NEXT_V" ]; }; then
+    elif line_at_least "$NEXT_V" "$NEWCOMER_LINE" && { ! line_at_least "$BETA_V" "$NEWCOMER_LINE" || ! ver_gt "$BETA_V" "$NEXT_V"; }; then
       CHANNEL="next"
     elif line_at_least "$BETA_V" "$NEWCOMER_LINE"; then
       CHANNEL="beta"
@@ -174,6 +196,10 @@ else
     fi
   fi
   CORE_TAG="${CORE_TAG:-$CHANNEL}"
+  TARGET_V="$(npm_tag "$CORE_TAG")"
+  if ver_gt "$INSTALLED_CORE" "$TARGET_V"; then
+    die "this box runs Parachute ${INSTALLED_CORE}; '${CORE_TAG}' is ${TARGET_V}, which is older and won't open this home. Nothing was changed. Going back to an older release is \`parachute upgrade --rollback\` (https://github.com/ParachuteComputer/parachute-core/blob/main/docs/UPGRADE-0.9.md)."
+  fi
 fi
 
 # Every mutating command goes through `run`, which is what makes --dry-run
@@ -203,12 +229,8 @@ if [ "$PLATFORM" = "linux" ] && [ "$(id -u)" -ne 0 ]; then
 fi
 
 if [ -n "$V07" ]; then VERSION_LINE=" 0.7"; else VERSION_LINE=""; fi
-if [ -z "$V07" ] && [ "$CHANNEL" = latest ] && ! line_at_least "$LATEST_V" "$NEWCOMER_LINE"; then
-  case "$INSTALLED_CORE" in 0.9.*-*) WARN_OLDER=1 ;; esac
-fi
 step "Parachute${VERSION_LINE} setup — ${PLATFORM} (${ARCH}), channel ${CHANNEL}"
 [ -n "$DRY_RUN" ] && warn "DRY RUN — nothing will be installed or changed."
-[ -n "$WARN_OLDER" ] && warn "This box runs Parachute ${INSTALLED_CORE}, a pre-release newer than 'latest'. --channel latest installs the older release, which won't open this home; --channel beta keeps it current."
 if [ -n "$STAYING_07" ]; then
   warn "This box already runs Parachute 0.7 (@openparachute/hub), so this run keeps it on 0.7."
   warn "Moving a running box to 0.9 isn't automatic; see https://github.com/ParachuteComputer/parachute-core#install"
@@ -354,7 +376,8 @@ else
     bun remove -g @openparachute/core >/dev/null 2>&1 || true
     die "the @openparachute/core on '${CHANNEL}' can't set up a fresh box yet (it would pull the 0.7 vault from npm). For now, run again with --v07 to install Parachute 0.7."
   fi
-  INSTALLED_V=""; [ -n "$DRY_RUN" ] || INSTALLED_V="$(parachute --version 2>/dev/null || true)"
+  # (on a dry run, the version the tag names, so the lines below read as they would)
+  if [ -n "$DRY_RUN" ]; then INSTALLED_V="$(npm_tag "$CORE_TAG")"; else INSTALLED_V="$(parachute --version 2>/dev/null || true)"; fi
   ok "Parachute${INSTALLED_V:+ $INSTALLED_V} installed"
   LINKS="bun parachute parachute-core"
   VAULT_CMD=(parachute vault)
@@ -400,20 +423,33 @@ if [ "$PLATFORM" = "linux" ]; then
   INIT_ARGS+=(--no-browser)
 fi
 # A release that moves the home (0.8 → 0.9, or one 0.9 pre-release to the next) backs it up and records the step at
-# its first start, and refuses while the older release still serves it (exit 7). So when the server that answers
-# runs another version than the one now installed, stop it first; init starts it again on the new one.
-NOW_CORE=""; RUNNING_V=""
-if [ -z "$V07" ] && [ -z "$DRY_RUN" ]; then
-  NOW_CORE="$(sed -n 's/^  "version": *"\([^"]*\)".*/\1/p' "$GLOBAL_MODULES/core/package.json" 2>/dev/null | head -1 || true)"
-  RUNNING_V="$(curl -fsS --max-time 3 http://127.0.0.1:1939/health 2>/dev/null | grep -oE '"version":"[^"]+"' | head -1 | cut -d'"' -f4 || true)"
+# its first start, and refuses while the older release still serves it (exit 7). So when the server that answers runs
+# an older version than the one now installed, restart it onto the new one first. `parachute restart` reaches whichever
+# unit serves the home (a takeover's included), and init then finds the server up and leaves it be. Only forward: an
+# older release never gets this far (above).
+HEALTH_URL="${PARACHUTE_HEALTH_URL:-http://127.0.0.1:1939/health}"   # testing only: a file:// stand-in
+health_version() { curl -fsS --max-time 3 "$HEALTH_URL" 2>/dev/null | grep -oE '"version" *: *"[^"]+"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/' || true; }
+NOW_CORE=""; RUNNING_V=""; MOVED=""
+if [ -z "$V07" ]; then
+  if [ -n "$DRY_RUN" ]; then NOW_CORE="$(npm_tag "$CORE_TAG")"
+  else NOW_CORE="$(sed -n 's/^  "version": *"\([^"]*\)".*/\1/p' "$GLOBAL_MODULES/core/package.json" 2>/dev/null | head -1 || true)"; fi
+  RUNNING_V="$(health_version)"
 fi
-if [ -n "$RUNNING_V" ] && [ -n "$NOW_CORE" ] && [ "$NOW_CORE" != "$RUNNING_V" ]; then
-  info "Moving this box from ${RUNNING_V} to ${NOW_CORE}: stopping the server so the new release can take the step"
-  run parachute stop || warn "couldn't stop the server — run: parachute stop, then re-run this line"
+if ver_gt "$NOW_CORE" "$RUNNING_V"; then
+  info "Moving this box from ${RUNNING_V} to ${NOW_CORE}: restarting the server onto it (its first start backs the home up)"
+  run parachute restart || warn "couldn't restart the server"
+  if [ -z "$DRY_RUN" ]; then
+    for _ in $(seq 1 60); do [ "$(health_version)" = "$NOW_CORE" ] && break; sleep 2; done
+    if [ "$(health_version)" != "$NOW_CORE" ]; then
+      parachute start >/dev/null 2>&1 || true
+      die "the server didn't come back as ${NOW_CORE} (it answers: $(health_version || true)). See \`parachute status\` and \`parachute logs\`; the way back is \`parachute upgrade --rollback\` (https://parachute.computer/docs/run/self-host/#from-08-to-09)."
+    fi
+  fi
+  MOVED=1
 fi
 run parachute init "${INIT_ARGS[@]}"
 AFTER_VERSION="$(installed_versions)"
-if [ -z "$DRY_RUN" ] && [ -n "${BEFORE_VERSION// /}" ] && [ "$BEFORE_VERSION" != "$AFTER_VERSION" ]; then
+if [ -z "$DRY_RUN" ] && [ -z "$MOVED" ] && [ -n "${BEFORE_VERSION// /}" ] && [ "$BEFORE_VERSION" != "$AFTER_VERSION" ]; then
   info "Updated ${BEFORE_VERSION} → ${AFTER_VERSION}; restarting the hub onto it"
   run parachute restart || warn "couldn't restart the hub — run: parachute restart"
 fi
