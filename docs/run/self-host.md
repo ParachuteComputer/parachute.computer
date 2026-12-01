@@ -10,12 +10,19 @@ Parachute is one program, `parachute` (npm package `@openparachute/core`, source
 
 ## Install
 
-- **One line, on a fresh Linux box or a Mac:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash -s -- --channel beta`. It installs Parachute, starts it and, on a Linux box with a public address, sets up HTTPS. Then open the address it prints ([step by step](/start/)).
+- **One line, on a fresh Linux box or a Mac:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash -s -- --channel beta`. It installs Parachute, starts it and, on a Linux box with a public address, sets up HTTPS. Then open the address it prints.
 - **With npm** (needs Bun 1.4 or newer): `npm i -g @openparachute/core@beta`, then `parachute init`.
 - **A release bundle** with its own Bun: download `parachute-core-<version>-<platform>.tar.gz` and `SHA256SUMS` from [the releases](https://github.com/ParachuteComputer/parachute-core/releases), check, unpack, run `bin/parachute install`.
 - **An AI doing it for you:** give it the [install runbook](/install.md). It is written for an agent, with nothing to type by hand.
 
-**Which version.** This page is 0.9, which is in pre-release: `beta` above gets it. Without `--channel beta` or `@beta` you get 0.8, the current release: it works, but half the commands below have older names there (`parachute vault create`, `parachute auth link-pubkey`, `parachute auth mint-token`, `parachute expose tailnet`), and it has no `keys`, `backup`, `changes` or `upgrade --check` ([this page for 0.8](/docs/v/0.8/run/self-host/), [releases](https://github.com/ParachuteComputer/parachute-core/releases)).
+**Which version.** This page is 0.9, which is in pre-release: `beta` above gets it. Without `--channel beta` or `@beta` you get 0.8, the current release ([releases](https://github.com/ParachuteComputer/parachute-core/releases)).
+
+<details>
+<summary>On 0.8</summary>
+
+It works, with older names for half the commands below: `parachute vault create`, `parachute auth link-pubkey`, `parachute auth mint-token`, `parachute expose tailnet`, `parachute vault backup`. It has no `keys`, `changes` or `upgrade --check`. [The step-by-step page](/start/) is written for 0.8.
+
+</details>
 
 ## Start it, and make your account
 

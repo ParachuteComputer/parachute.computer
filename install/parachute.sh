@@ -123,6 +123,14 @@ else
   # `latest` is the current release (0.8.0 shipped 2026-11-13); `beta` is the next release's pre-releases
   # (parachute-core RELEASING.md). `next` was 0.8's pre-release tag and is older than `latest` now: it means
   # `latest`, so a line someone saved keeps working and never installs an older program.
+  # A box already on the next release's pre-releases (0.9 while `latest` is 0.8) stays on `beta` when this line is
+  # re-run without a channel, or with the old `next`: `latest` there would put the older program back over a newer
+  # home, which it refuses to open. An explicit `--channel latest` is still honoured. When 0.9.0 is `latest`, drop this.
+  if [ -n "$HAS_08" ] && { [ -z "$CHANNEL" ] || [ "$CHANNEL" = next ]; }; then
+    case "$("$BUN_INSTALL/bin/parachute" --version 2>/dev/null || parachute --version 2>/dev/null || true)" in
+      0.9.*) CHANNEL="beta" ;;
+    esac
+  fi
   CHANNEL="${CHANNEL:-latest}"
   case "$CHANNEL" in
     latest|beta) ;;
@@ -296,7 +304,8 @@ else
     bun remove -g @openparachute/core >/dev/null 2>&1 || true
     die "the @openparachute/core on '${CHANNEL}' can't set up a fresh box yet (it would pull the 0.7 vault from npm). For now, run again with --v07 to install Parachute 0.7."
   fi
-  ok "Parachute $(parachute --version 2>/dev/null || true) installed"
+  INSTALLED_V="$(parachute --version 2>/dev/null || true)"
+  ok "Parachute${INSTALLED_V:+ $INSTALLED_V} installed"
   LINKS="bun parachute parachute-core"
   VAULT_CMD=(parachute vault)
   # init's --channel picks the app's dist-tag; the app has no `next`.
