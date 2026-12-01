@@ -96,6 +96,7 @@ expect "0.9 pre-release box, --channel latest before 0.9.0: refuses, changes not
 expect "!0.9 pre-release box, --channel latest before 0.9.0: installs nothing" "$b09" today 'bun add' --channel latest
 expect "0.9 pre-release box, re-run after next moved: next" "$b09" moved 'bun add -g @openparachute/core@next$'
 expect "0.9 pre-release box, re-run after 0.9.0 ships: latest" "$b09" stable 'bun add -g @openparachute/core@latest$'
+expect "0.9 box, npm unreadable, --channel latest: stops before installing" "$b09" none "error: this box runs Parachute 0.9.0-pre.2, and npm couldn't be read" --channel latest
 b091="$(box b091 core 0.9.1-pre.1)"
 expect "box on a pre-release newer than latest: stays on next, not back to latest" "$b091" later 'bun add -g @openparachute/core@next$'
 b010="$(box b010 core 0.10.0-pre.1)"

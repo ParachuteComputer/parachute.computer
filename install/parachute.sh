@@ -197,6 +197,10 @@ else
   fi
   CORE_TAG="${CORE_TAG:-$CHANNEL}"
   TARGET_V="$(npm_tag "$CORE_TAG")"
+  # A box on 0.9 or later must know what the tag holds before anything is installed over it.
+  if [ -z "$TARGET_V" ] && [ -z "$STAYING_08" ] && line_at_least "$INSTALLED_CORE" 0.9; then
+    die "this box runs Parachute ${INSTALLED_CORE}, and npm couldn't be read to check that '${CORE_TAG}' isn't older (${PARACHUTE_NPM_REGISTRY:-https://registry.npmjs.org}). Nothing was changed; run again when npm answers."
+  fi
   if ver_gt "$INSTALLED_CORE" "$TARGET_V"; then
     die "this box runs Parachute ${INSTALLED_CORE}; '${CORE_TAG}' is ${TARGET_V}, which is older and won't open this home. Nothing was changed. Going back to an older release is \`parachute upgrade --rollback\` (https://github.com/ParachuteComputer/parachute-core/blob/main/docs/UPGRADE-0.9.md)."
   fi
