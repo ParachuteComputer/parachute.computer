@@ -14,7 +14,8 @@
     "docs:check-packs": "node scripts/check-packs.mjs",
     "docs:freeze": "node scripts/docs-freeze.mjs",
     "check": "node scripts/check-site.mjs",
-    "check:pages": "node scripts/check-pages.mjs"
+    "check:pages": "node scripts/check-pages.mjs",
+    "check:installer": "bash scripts/check-installer.sh"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
