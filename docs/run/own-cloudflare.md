@@ -3,7 +3,7 @@ title: "Your own Parachute on your own Cloudflare"
 summary: "Parachute Cloud's own code, under your names, on a Cloudflare account you own. One owner, who signs in with a Nostr key. No computer to keep on."
 door: run
 order: 2
-checked: "parachute-cloud door/0.9 612f2b0 deploy/personal; a full rehearsal walk and a cold run of this page from a fresh clone, 2026-11-21 (T-476); a newcomer's walk of steps 1 to 7 and an upgrade (74955ad to 14d3605) on a throwaway deployment, 2026-11-30: the first vault, a key for Claude, my.parachute.computer signed in after a session link, a connector at /mcp, the upgrade refused until the two engine folders were removed (parachute-cloud #474 makes the deploy move them), the removal block; Limits today was not walked again; Cloudflare's pricing and limits pages read 2026-11-21"
+checked: "parachute-cloud door/0.9 612f2b0 deploy/personal; a full rehearsal walk and a cold run of this page from a fresh clone, 2026-11-21 (T-476); a newcomer's walk of steps 1 to 7 and an upgrade (74955ad to 14d3605) on a throwaway deployment, 2026-11-30: the first vault, a key for Claude, my.parachute.computer signed in after a session link, a connector at /mcp, the upgrade refused until the two engine folders were removed, then again with parachute-cloud #474 (3bfaefb), which moves them, the removal block; Limits today was not walked again; Cloudflare's pricing and limits pages read 2026-11-21"
 ---
 
 This is Parachute Cloud's own two workers, deployed under names you choose on **your** Cloudflare account. You hold the account, the data and the bill; there is no server of yours to keep running. One person owns it and signs in with a Nostr key: there are no email sign-ins and no billing.
@@ -87,7 +87,7 @@ A key's `token` is shown once; it lasts a year. [The deploy README](https://gith
 
 ## Upgrades
 
-Pull `door/0.9` and run `deploy.sh` again with the same profile. It upgrades in place: database changes are applied before the new workers start, and your vaults, keys and snapshots stay. If it refuses with "parachute-core checkout is not the pinned engine source", delete the `parachute-core` and `parachute-hub` folders beside your clone and run it again: the deploy fetches both afresh (a clone from before 2026-12-01 needs this once, and so does going back to an older commit). To go back, deploy the commit you were on: database changes only ever add, so your data reads, but you lose what the newer code did (going back to before 2026-11-21 takes the app's one address away, and a raised vault limit falls back to your plan's).
+Pull `door/0.9` and run `deploy.sh` again with the same profile. It upgrades in place: database changes are applied before the new workers start, and your vaults, keys and snapshots stay. The deploy moves the two engine folders it fetched beside your clone (`parachute-core`, `parachute-hub`) to the new version by itself. If it ever refuses with "parachute-core checkout is not the pinned engine source" (going back to a commit from before 2026-12-01 does), delete those two folders and run it again: it fetches both afresh. To go back, deploy the commit you were on: database changes only ever add, so your data reads, but you lose what the newer code did (going back to before 2026-11-21 takes the app's one address away, and a raised vault limit falls back to your plan's).
 
 To remove it all, first delete every vault, restored copies included (that empties the bucket), and check none is left; only then the rest:
 
