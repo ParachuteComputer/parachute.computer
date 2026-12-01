@@ -7,11 +7,10 @@ checked: "parachute docs/LOOK.md, docs/DESIGN-RULES.md, docs/THEME.md (motion), 
 ---
 
 An applet built from the kit's parts (`Page`, `List`, `Field`, `Button`, `Drawer`, `toast` and the rest) already feels
-like the rest of Parachute. A place is a short run of pages: a finger drags a page and it settles on the next, an
-arrow glides it in under a quarter of a second, the keys turn it at once; a line to write in sits under the pages, so
-writing never turns them. A button gives under a press; a drawer rises from the foot of the screen and follows the
+like the rest of Parachute. A place scrolls, as any phone app's screen does, and a line to write in is pinned at its
+foot. A button gives under a press; a drawer rises from the foot of the screen and follows the
 finger; a toast rises and can be swiped away. Nothing jumps as content loads, and with the device set to reduce
-motion, on an e-paper screen or on the Daylight, nothing moves at all: pages turn at once and nothing follows the
+motion, on an e-paper screen or on the Daylight, nothing moves at all and nothing follows the
 finger. You write none of that.
 
 The full list is [the design rules](https://github.com/ParachuteComputer/parachute/blob/next/docs/DESIGN-RULES.md):

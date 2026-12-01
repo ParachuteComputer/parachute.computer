@@ -132,7 +132,7 @@ async function applet() {
   const pages = [
     ["applet", "Applet reference: the record", "The applet record in full: the manifest, what it opens, its servers, its signals.", 21, "Reference: the applet record", null, "The code", "The short version: [Make an applet](/docs/build/make-an-applet/). Next: [the kit](/docs/build/reference/kit/)."],
     ["kit", "Applet reference: the kit", "Every call and part an applet imports, saved state, and links.", 22, "Reference: the kit", "The code", "Make it look like Parachute", "Before: [the record](/docs/build/reference/applet/). Next: [worked examples](/docs/build/reference/applet-examples/)."],
-    ["applet-examples", "Applet reference: worked examples", "Make it look like Parachute, then three whole applets: recipe cards, a home applet, and an area with its room.", 23, "Reference: worked examples", "Make it look like Parachute", null, "Before: [the kit](/docs/build/reference/kit/)."],
+    ["applet-examples", "Applet reference: worked examples", "Make it look like Parachute, then three whole applets: recipe cards, a home applet, and an area with its room.", 23, "Reference: worked examples", "Make it look like Parachute", null, "Before: [the kit](/docs/build/reference/kit/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/)."],
   ];
   for (const [file, title, summary, order, nav, from, to, links] of pages) {
     const text = front({ title, summary, door: "build", order, nav, checked: `copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at ${sha.slice(0, 7)}` }) + note(links) + cut(from, to);
@@ -161,24 +161,37 @@ async function appFile(path) {
 // site's page. The page was written by hand here until T-476 and had drifted from the kit; now it is the app's text.
 async function components() {
   const { sha, text } = await appFile("docs/COMPONENTS.md");
-  const OURS = { "WRITE-AN-APPLET.md": "/docs/build/reference/kit/", "THEME.md": "/docs/build/change-the-look/", "DESIGN-RULES.md": "/docs/build/make-it-feel-good/" };
+  // the app's own files that are a page here, by the page's name (a reader of the site never sees a file name)
+  const OURS = {
+    "WRITE-AN-APPLET.md": ["Make an applet", "/docs/build/make-an-applet/"],
+    "THEME.md": ["Change the look", "/docs/build/change-the-look/"],
+    "DESIGN-RULES.md": ["Make it feel good", "/docs/build/make-it-feel-good/"],
+  };
   const blob = (p) => `https://github.com/ParachuteComputer/parachute/blob/${sha}/docs/${p}`;
-  const body = text
+  const must = (t, re, what) => { if (!re.test(t)) throw new Error(`docs/COMPONENTS.md at ${sha}: ${what}; update scripts/docs-sync.mjs`); return t; };
+  let body = text
     .replace(/^# .*\n+/, "") // the layout prints the title
-    .replace(/^<!--[\s\S]*?-->\n+/m, "") // the note for the page's editors: this page has its own
-    .replace(/^!\[[^\]]*\]\([^)]*\)\n+/gm, "") // the app repo's pictures: the gallery below draws the parts live
-    .replace(/^- \*\*Live:\*\*.*\n/m, "- **Live:** the app draws every example in your own look at Settings › Parts for building applets, and the app's own drawing of the parts is below, in each look.\n")
-    .replace(/\]\((?!https?:|#|\/)([^)#]+)(#[^)]*)?\)/g, (_m, p, h = "") => `](${OURS[p] ? OURS[p] : blob(p) + h})`);
-  if (!body.includes("## Find a part") || !body.includes("## Adding a part")) throw new Error(`docs/COMPONENTS.md at ${sha} isn't the catalogue (no "Find a part" or "Adding a part"): is it made by npm run catalogue?`);
+    .replace(/^<!--[\s\S]*?-->\n+/, "") // the note for the page's editors, at its head
+    .replace(/^!\[[^\]]*\]\([^)]*\)\n+/gm, ""); // any picture of the app repo's: the gallery draws the parts
+  // how a part is added is for whoever changes the app: a line that leads there, in place of the steps
+  body = must(body, /^## Adding a part\n/m, 'no "Adding a part"').replace(/^## Adding a part\n[\s\S]*?(?=^## |(?![\s\S]))/m,
+    `## Adding a part\n\nThe kit grows slowly and by one path: a part starts as an applet's own component, and moves into the kit when a second applet needs it. The steps are in [the app's repository](https://github.com/ParachuteComputer/parachute/blob/next/docs/COMPONENTS.md#adding-a-part).\n`);
+  // the app's line about its own Parts page, as it says it, and where this site draws them
+  body = must(body, /^- \*\*Live:\*\* .*\n/m, 'no "Live" line').replace(/^(- \*\*Live:\*\* .*)\n/m, (_m, line) => `${line} (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.\n`);
+  body = body
+    // "the applet guide, linked below" is this site's Make an applet
+    .replace("are in the applet guide, linked below.)", "are in [the kit reference](/docs/build/reference/kit/).)")
+    .replace(/\[([^\]]+)\]\((?!https?:|mailto:|#|\/)([^)#]+)(#[^)]*)?\)/g, (_m, label, p, h = "") => (OURS[p] ? `[${OURS[p][0]}](${OURS[p][1]})` : `[${label}](${blob(p)}${h})`));
+  must(body, /^## Find a part\n/m, 'no "Find a part": is it made by npm run catalogue?');
   const page = front({
     title: "Components",
     summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example. Made from the kit itself.",
     door: "build",
     order: 4.2,
-    checked: `copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at ${sha.slice(0, 7)}, which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests; the drawing is the app's own Parts applet (scripts/components-gallery.mjs)`,
+    checked: `copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at ${sha.slice(0, 7)} (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page`,
     gallery: true,
-  }) + `*Made from the kit itself, in the app's repository, at ${sha.slice(0, 7)}: a part can't be in the kit and missing here. Edit [the catalogue](https://github.com/ParachuteComputer/parachute/blob/${sha}/src/kit/catalogue.ts), not this page.*\n\n[Every part, drawn by the app](/assets/components/parts.html)\n\n` + body;
-  if (page.length > 40000) throw new Error(`components.md is ${page.length} characters: too long for one tool result; cut it`);
+  }) + `*Made from the kit itself, in the app's repository: a part can't be in the kit and missing here.*\n\n[The main parts, drawn by the app](/assets/components/parts.html)\n\n` + body;
+  if (page.length > 39000) throw new Error(`components.md is ${page.length} characters: too long for one tool result with its twin's header; cut it`);
   writeFileSync(join(OUT, "..", "components.md"), page);
   console.log(`docs/build/components.md: from ${sha}`);
 }
@@ -206,8 +219,10 @@ async function recipes() {
     summary: "Whole applets the Parachute app runs as written: a list you add to and tick, a dashboard with a drawer, a form that logs records.",
     door: "build",
     order: 4.1,
-    checked: `copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at ${sha.slice(0, 7)} (appletExamples), the text its pages-and-applets skill and its docs tool hand an AI; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)`,
-  }) + onSite(appletExamples(links));
+    checked: `copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at ${sha.slice(0, 7)} (appletExamples; pull request 201, not in a release yet), the text its pages-and-applets skill and its docs tool hand an AI from that release on; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)`,
+  }) + `*On a 0.8 server:* write the same records with \`create-note\`: \`content\` for \`body\`, \`metadata\` for \`fields\`.\n\n`
+    + onSite(appletExamples(links))
+    + `\nLonger ones from the app's own guide (recipe cards, a home applet, an area with its room): [worked examples](/docs/build/reference/applet-examples/).\n`;
   writeFileSync(join(OUT, "..", "applet-examples.md"), examples);
   console.log(`docs/build/make-an-applet.md (the look) and applet-examples.md: from parachute-core ${sha}`);
 }

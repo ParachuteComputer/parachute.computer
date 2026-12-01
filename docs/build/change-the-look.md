@@ -47,7 +47,7 @@ create-record {
 | `fonts` | `display` (a place's name, the one big line of a screen), `serif` (names, headings, reading), `sans` (labels, buttons, the bar), `mono`: lists of font names, ending in `serif`, `sans-serif` or `monospace`. The app carries Fraunces, Literata and Instrument Sans; any other font must be one the device has. |
 | `density` | `compact`, `regular` or `roomy`: padding, gaps, corners and text size. |
 | `scheme` | `system`, `light` or `dark`. |
-| `motion` | `flowing` or `still` (nothing moves, and pages turn at once). A device set to reduce motion, a screen slow to redraw, or Daylight on the screen, is still whatever this says. |
+| `motion` | `flowing` or `still` (nothing moves). A device set to reduce motion, a screen slow to redraw, or Daylight on the screen, is still whatever this says. |
 
 Every key is optional. Anything left out, or written in a form the app doesn't read, stays the built-in value, and the rest still apply. A colour is hex, or `rgb()`, `hsl()`, `oklch()`, `oklab()` with plain numbers. Nothing else is read, so a theme can't load anything from the network.
 

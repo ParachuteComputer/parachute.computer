@@ -3,21 +3,21 @@ title: "Components"
 summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example. Made from the kit itself."
 door: "build"
 order: 4.2
-checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at 853d21f, which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests; the drawing is the app's own Parts applet (scripts/components-gallery.mjs)"
+checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at 6853ff9 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
 gallery: true
 ---
-*Made from the kit itself, in the app's repository, at 853d21f: a part can't be in the kit and missing here. Edit [the catalogue](https://github.com/ParachuteComputer/parachute/blob/853d21f8977ab9b7ddbc7ef141981953e278967d/src/kit/catalogue.ts), not this page.*
+*Made from the kit itself, in the app's repository: a part can't be in the kit and missing here.*
 
-[Every part, drawn by the app](/assets/components/parts.html)
+[The main parts, drawn by the app](/assets/components/parts.html)
 
 Every part an applet draws with, from `"parachute"`: what it is, when to use it, what to use instead, its props and
 an example. Build from these and an applet looks like the rest of Parachute, in the person's look, light and dark, on
 a phone and a computer, with no CSS of its own. (The calls that read and write, `vault`, `app`, `ready` and the rest,
-are in WRITE-AN-APPLET.md, below.)
+are in [the kit reference](/docs/build/reference/kit/).)
 
-- **Live:** the app draws every example in your own look at Settings › Parts for building applets, and the app's own drawing of the parts is below, in each look.
-- **How an applet is made** (the record, the manifest, the calls): [WRITE-AN-APPLET.md](/docs/build/reference/kit/).
-- **The look and its tokens**, for what no part draws: [THEME.md](/docs/build/change-the-look/). **The rules:** [DESIGN-RULES.md](/docs/build/make-it-feel-good/).
+- **Live:** the app draws most of these examples in your own look: Settings › Your AI › Parts for building applets. (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.
+- **How an applet is made** (the record, the manifest, the calls): [Make an applet](/docs/build/make-an-applet/).
+- **The look and its tokens**, for what no part draws: [Change the look](/docs/build/change-the-look/). **The rules:** [Make it feel good](/docs/build/make-it-feel-good/).
 
 ## Find a part
 
@@ -138,7 +138,7 @@ const [open, setOpen] = useState(false);
 | `label?` | `string` |
 | `children?` | `ReactNode` |
 
-Level 4: an older app doesn't have it. Fall back for it, or give the record `"needs": 4` ([WRITE-AN-APPLET.md](/docs/build/reference/kit/), "Older apps").
+Level 4: an older app doesn't have it. Fall back for it, or give the record `"needs": 4` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
 
 ### Pages
 
@@ -162,7 +162,7 @@ Not drawn in the app's Parts page, because it fills the room its box gives it, s
 | `className?` | `string` |
 | `children?` | `ReactNode` |
 
-Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ([WRITE-AN-APPLET.md](/docs/build/reference/kit/), "Older apps").
+Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
 
 ## Showing things
 
@@ -248,7 +248,7 @@ Records as rows and columns. The first column stays in view; a header can sort.
 | `onSort?` | `(key: string) => void` |
 | `more?` | `{ label: string; onPress: () => void; busy?: boolean }` |
 
-Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ([WRITE-AN-APPLET.md](/docs/build/reference/kit/), "Older apps").
+Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
 
 ### Fields
 
@@ -272,7 +272,7 @@ A record's fields, name and value, each changed where it stands.
 | `fields` | `readonly { name: string; label?: ReactNode; kind?: "text" \| "number" \| "yesno" \| "choice" \| "date" \| "list" \| "long"; choices?: readonly string[]; value: unknown; readOnly?: boolean }[]` |
 | `onSave?` | `(name: string, value: unknown) => Promise<unknown> \| void` |
 
-Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ([WRITE-AN-APPLET.md](/docs/build/reference/kit/), "Older apps").
+Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
 
 ### Days
 
@@ -538,7 +538,7 @@ A message's body as a good mail app draws it, its HTML made safe.
 | `onShowPictures?` | `() => void` |
 | `inline?` | `(cid: string) => Promise<Blob \| null>` |
 
-Level 9: an older app doesn't have it. Fall back for it, or give the record `"needs": 9` ([WRITE-AN-APPLET.md](/docs/build/reference/kit/), "Older apps").
+Level 9: an older app doesn't have it. Fall back for it, or give the record `"needs": 9` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
 
 ### Link
 
@@ -683,7 +683,7 @@ Whether nothing should move now: reduced motion, an e-paper screen, a still them
 still(): boolean
 ```
 
-Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ([WRITE-AN-APPLET.md](/docs/build/reference/kit/), "Older apps").
+Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
 
 ### voiceNote
 
@@ -756,28 +756,9 @@ For a box where your own CSS stacks buttons with no gap between them (a picker's
 An applet written as an HTML page has no parts to import, and is drawn in the theme all the same: a heading, a
 paragraph, a link, a `<blockquote>`, a `<table>`, a bare `<button>` or `<input>`. The parts' classes work there:
 `<button class="pa-button pa-primary">`, `<div class="pa-card">`, `<ul>` inside `<div class="pa-list">`.
-In TSX, text elements (a heading, a paragraph, a quotation) are fine as they are; for anything a part draws (a
-button, an input, a list, a link) use the part.
+In TSX, text is fine as it is (a paragraph, a quotation, a heading under the page's title: `<h2>`, `<h3>`); the
+page's title is `Page`'s, and anything a part draws (a button, an input, a list, a link) is the part.
 
 ## Adding a part
 
-A part is a promise to every applet written against it, so the kit grows slowly and by one path:
-
-1. **Start in the applet.** Draw it there first, as a small component of the applet's own, on the theme's tokens
-   ([THEME.md](/docs/build/change-the-look/)). Most things stay here.
-2. **Wait for the second use.** When another applet needs the same thing, or an AI keeps redrawing it, it is a
-   candidate ([INVENTORY.md](https://github.com/ParachuteComputer/parachute/blob/853d21f8977ab9b7ddbc7ef141981953e278967d/docs/INVENTORY.md) is where the first parts came from).
-3. **Move it into the kit** in one change. Each of these fails the type check or a test if left out:
-   - the component in `src/kit/`, drawn on the tokens only, and its `pa-` rules in `src/kit/parts.css`;
-   - its name and level in `PART_LEVEL` (`src/applet/kits/modules.ts`): the next level, and `APP_LEVEL`
-     (`src/applet/level.ts`) rises to it;
-   - both kit entries, which hand it to applets (`src/applet/kits/reactEntry.ts`, `reactNoteEntry.ts`), and
-     `src/frame/lib.ts`, which hands it to a frame of the person's;
-   - its type in `applets/parachute.d.ts` (its props here come from there);
-   - its entry in `src/kit/catalogue.ts` (what, when, instead, an example), and its row in the parts table of
-     [WRITE-AN-APPLET.md](/docs/build/reference/kit/) with the level it came in.
-4. **Run `npm run catalogue`.** This page and the Parts applet are made again. `npm test` fails until the part is in
-   the catalogue, its example follows the design rules, and both files are fresh.
-5. **Move the applets onto it**, and add a rule to `src/kit/conformance.ts` if applets should no longer draw their own.
-
-A newer prop is only ever added, never changed.
+The kit grows slowly and by one path: a part starts as an applet's own component, and moves into the kit when a second applet needs it. The steps are in [the app's repository](https://github.com/ParachuteComputer/parachute/blob/next/docs/COMPONENTS.md#adding-a-part).

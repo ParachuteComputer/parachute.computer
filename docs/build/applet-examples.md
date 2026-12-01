@@ -3,8 +3,10 @@ title: "Three applets to copy from"
 summary: "Whole applets the Parachute app runs as written: a list you add to and tick, a dashboard with a drawer, a form that logs records."
 door: "build"
 order: 4.1
-checked: "copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at eea3b44 (appletExamples), the text its pages-and-applets skill and its docs tool hand an AI; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)"
+checked: "copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at ca0d82c (appletExamples; pull request 201, not in a release yet), the text its pages-and-applets skill and its docs tool hand an AI from that release on; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)"
 ---
+*On a 0.8 server:* write the same records with `create-note`: `content` for `body`, `metadata` for `fields`.
+
 Three whole applets, each a record the Parachute app runs as written. Copy the nearest one and change it: the
 folder, the fields (use the vault's own: `list-types`), the words. Every part they use, and the rest: [Components](/docs/build/components/).
 
@@ -306,3 +308,5 @@ export default function Runs() {
   );
 }
 ```
+
+Longer ones from the app's own guide (recipe cards, a home applet, an area with its room): [worked examples](/docs/build/reference/applet-examples/).
