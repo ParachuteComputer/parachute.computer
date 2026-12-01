@@ -3,7 +3,7 @@ title: "Your own Parachute on your own Cloudflare"
 summary: "Parachute Cloud's own code, under your names, on a Cloudflare account you own. One owner, who signs in with a Nostr key. No computer to keep on."
 door: run
 order: 2
-checked: "parachute-cloud door/0.9 612f2b0 deploy/personal; a full rehearsal walk and a cold run of this page from a fresh clone, 2026-11-21 (T-476); Cloudflare's pricing and limits pages read 2026-11-21"
+checked: "parachute-cloud door/0.9 612f2b0 deploy/personal; a full rehearsal walk and a cold run of this page from a fresh clone, 2026-11-21 (T-476); a newcomer's walk of steps 1 to 7 and an upgrade (74955ad to 14d3605) on a throwaway deployment, 2026-11-30: the first vault, a key for Claude, my.parachute.computer signed in after a session link, a connector at /mcp, the upgrade refused until the two engine folders were removed, then again with parachute-cloud #474 (3bfaefb), which moves them, the removal block; Limits today was not walked again; Cloudflare's pricing and limits pages read 2026-11-21"
 ---
 
 This is Parachute Cloud's own two workers, deployed under names you choose on **your** Cloudflare account. You hold the account, the data and the bill; there is no server of yours to keep running. One person owns it and signs in with a Nostr key: there are no email sign-ins and no billing.
@@ -61,7 +61,7 @@ You need [Bun](https://bun.sh) 1.4 or newer, git, jq, and a Cloudflare account w
 6. **Sign in from the Parachute app** (phone or desktop). On its first screen, open **Advanced: paste a secret key**, paste the key file's contents (the hex is fine, though the hint says nsec) and tap **Keep this key**. Then type your address, choose **Mine**, **Sign in with your key**, and **Allow** on your Parachute's page; pick your home vault, **Continue**, and **Allow** once more. This needs an app build from 2026-11-21 or later (it carries the key sign-in for this kind of Parachute); an older one says "This hub doesn't take a key to sign in".
 7. **Connect your AI** with a key made for it (below): `https://<your address>/vault/<name>/mcp` for one vault, or `https://<your address>/account/mcp` for a key that names several. Or add `https://<your address>/mcp` as a connector (Claude, ChatGPT): it signs in through your browser, and you pick the vaults it may reach.
 
-In a browser tab (the app's web version) there is no key, and this Parachute sends no email, so open a browser session first with a one-time link from your key (below), then sign in.
+**In a browser** the app is at [my.parachute.computer](https://my.parachute.computer): **Sign in to another Parachute**, your address, **Mine**, **Sign in**. A browser tab has no key, and this Parachute sends no email, so first open a one-time link from your key (`session-link`, below) in that browser; then sign in, and **Allow** twice.
 
 ### Day to day, from the repo folder
 
@@ -87,7 +87,7 @@ A key's `token` is shown once; it lasts a year. [The deploy README](https://gith
 
 ## Upgrades
 
-Pull `door/0.9` and run `deploy.sh` again with the same profile. It upgrades in place: database changes are applied before the new workers start, and your vaults, keys and snapshots stay. To go back, deploy the commit you were on: database changes only ever add, so your data reads, but you lose what the newer code did (going back to before 2026-11-21 takes the app's one address away, and a raised vault limit falls back to your plan's).
+Pull `door/0.9` and run `deploy.sh` again with the same profile. It upgrades in place: database changes are applied before the new workers start, and your vaults, keys and snapshots stay. The deploy moves the two engine folders it fetched beside your clone (`parachute-core`, `parachute-hub`) to the new version by itself. If it ever refuses with "parachute-core checkout is not the pinned engine source" (going back to a commit from before 2026-12-01 does), delete those two folders and run it again: it fetches both afresh. To go back, deploy the commit you were on: database changes only ever add, so your data reads, but you lose what the newer code did (going back to before 2026-11-21 takes the app's one address away, and a raised vault limit falls back to your plan's).
 
 To remove it all, first delete every vault, restored copies included (that empties the bucket), and check none is left; only then the rest:
 

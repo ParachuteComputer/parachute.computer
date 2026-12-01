@@ -3,7 +3,7 @@ title: "Parachute Cloud"
 summary: "We run the server; your vaults are yours to export. Sign up with an email."
 door: run
 order: 1
-checked: "parachute-cloud door/0.9 74955ad (what production runs, 2026-11-29: workers/vault/src/mcp.ts tool names, rest/records.ts, mcp-skills.ts); my.parachute.computer read 2026-11-29 (the app, Sign in); parachute-cloud next 005d073 workers/identity/src/ui.ts (sign-up, Name your vault, Download everything, Import a vault), plans.ts (open beta), account-api.ts and account-delete.ts (confirm, 24-hour restore), restore.ts (50 MiB); parachute-cloud CLAUDE.md (Cloudflare Workers, one Durable Object per vault, D1, R2), workers/identity/wrangler.toml (ISSUER, APP_ORIGIN, VAULT_PUBLIC_ORIGIN), workers/identity/src/console.ts cardFor"
+checked: "parachute-cloud door/0.9 74955ad (what production runs, 2026-11-29: workers/vault/src/mcp.ts tool names, rest/records.ts, mcp-skills.ts); my.parachute.computer read 2026-11-29 (the app, Sign in); parachute-cloud next 005d073 workers/identity/src/ui.ts (sign-up, Name your vault, Download everything, Import a vault), plans.ts (open beta), account-api.ts and account-delete.ts (confirm, 24-hour restore); door/0.9 14d3605 ui.ts deleteSection and the app's AccountSettings.tsx (Delete my account on the account page; delete, undo and delete again walked on Parachute Staging 2026-11-30; my.parachute.computer's Settings showed app 63d4784 that day, the pin 14d3605 carries, so production has it), restore.ts (50 MiB); parachute-cloud CLAUDE.md (Cloudflare Workers, one Durable Object per vault, D1, R2), workers/identity/wrangler.toml (ISSUER, APP_ORIGIN, VAULT_PUBLIC_ORIGIN), workers/identity/src/console.ts cardFor"
 ---
 
 **Cloud runs the 0.9 engine.** Its MCP tools have the record names (`create-record`, `query-records`, `update-record`, `manage-types`), REST is `/api/records`, and it has the `docs` tool and the built-in skills. The 0.8 note names and `/api/notes` still work there, and go in 1.0. The [build pages](/docs/build/) use 0.9's words; each says the 0.8 name where it differs, for a 0.8 server of your own.
@@ -16,7 +16,7 @@ Parachute Cloud is Parachute run for you. Sign up at [my.parachute.computer](htt
 - **Sign in** in the Parachute app with **Sign in with Parachute Cloud**: your email, then the code it mails you. No key needed.
 - **Keys** for scripts come from the account API, `POST /account/keys` (read or write); a page for them is coming ([Keys](/docs/build/keys-and-scopes/)).
 - **Export** any time, with your files: **Download everything** on the vault's card (a `.tar` of plain markdown), or `GET /vault/<name>/api/export` with a key. It is the same portable markdown a server of your own reads, so moving is a copy, not a migration. **Import a vault** on the account page takes one back in (up to 50 MiB).
-- **Deleting** a vault or your account is an account API call for now (`DELETE /account/vaults/<name>`, `POST /account/delete`, each with a `confirm`); a deleted account can be restored for 24 hours, a deleted vault can't. Download first.
+- **Deleting your account:** in the app, **Settings › Your account › Delete my account** opens your account page; at its foot, type your email to confirm. The account closes at once, and for 24 hours the email we send can undo it; after that everything is erased. Download first. Deleting one vault is an account API call for now (`DELETE /account/vaults/<name>` with a `confirm`), and can't be undone.
 - **Pricing:** [one page says it](/pricing/).
 
 ## How it runs

@@ -21,7 +21,7 @@ avoidable in a single decision:
 1. **Do not install from a git checkout.** `git clone` + `bun link` is the
    *developer* path — it wires the CLI to a working tree, which may be any
    commit, including an old release candidate. For an install, use npm:
-   `bun add -g @openparachute/core@next`. See step 2.
+   `bun add -g @openparachute/core`. See step 2.
 2. **Do not let anything prompt.** The setup wizard must be driven entirely by
    flags. Piping answers into it does **not** work. See step 4.
 3. **A 401 from the vault means the vault is healthy.** It is auth-gated on
@@ -69,15 +69,15 @@ run `parachute` later, or the binary will vanish on the next login.
 ## 2. Install Parachute from npm
 
 ```bash
-bun add -g @openparachute/core@next
+bun add -g @openparachute/core
 hash -r
 command -v parachute && parachute --version
 ```
 
 This is the whole install. `@openparachute/core` is Parachute 0.8: the hub and
 the vault as one program, with one command, `parachute`. Vault commands are
-`parachute vault <command>`. Install from the `next` tag, as the one-line
-installer does.
+`parachute vault <command>`. This installs npm's `latest`, the current release, as the one-line
+installer does (`@openparachute/core@beta` is the next release's pre-releases).
 
 **On a machine that already runs Parachute 0.7** (`@openparachute/hub`, whose
 command is also `parachute`), stop here. `bun add -g @openparachute/core` would
@@ -408,7 +408,7 @@ taken, the same applies: free it rather than working around it.
 
 **`parachute status` says `bun-linked → …` on a fresh install.** You installed
 from a git checkout instead of npm. See step 2. Remove the link and
-`bun add -g @openparachute/core@next`.
+`bun add -g @openparachute/core`.
 
 **A client cannot reach the MCP endpoint.** Confirm the URL ends in `/mcp`,
 points at the *hub* origin rather than port 1940, and carries the right vault
@@ -441,7 +441,7 @@ hash -r
 
 # 2. Parachute 0.8, from npm (a box that already has 0.7 stays on it: see step 2)
 [ ! -d "$BUN_INSTALL/install/global/node_modules/@openparachute/hub" ] || { echo "Parachute 0.7 is installed here; see step 2" >&2; exit 1; }
-bun add -g @openparachute/core@next
+bun add -g @openparachute/core
 hash -r
 parachute --version
 
@@ -490,7 +490,7 @@ echo "Parachute is up. MCP endpoint: $HUB/mcp (just this vault: $HUB/vault/$VAUL
 
 ## Housekeeping
 
-- **Upgrade**: Parachute itself with `bun add -g @openparachute/core@next`, then
+- **Upgrade**: Parachute itself with `bun add -g @openparachute/core`, then
   `parachute restart`; vault migrations run automatically on the first boot
   after. `parachute upgrade` updates the app and other modules; it leaves the
   hub and vault to that line, since they are part of core.
