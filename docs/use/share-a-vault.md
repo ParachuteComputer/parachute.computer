@@ -3,7 +3,7 @@ title: "Share a vault with someone"
 summary: "Invite a person by email: they type a code we mail them and they're in your vault. End it, or they leave, any time."
 door: use
 order: 3.8
-checked: "parachute-cloud door/0.9 workers/identity/src/vault-members.ts (T-476 sharing by email); parachute applets/vault.tsx Sharing, src/views/AcceptInvite.tsx, docs/design/SHARING.md (On Parachute Cloud)"
+checked: "parachute-cloud door/0.9 14d3605 workers/identity/src/vault-members.ts (T-476 sharing by email); parachute 63d4784 applets/vault.tsx Sharing, src/views/AcceptInvite.tsx, src/views/Settings.tsx (Shared with you), docs/design/SHARING.md"
 ---
 
 On Parachute Cloud you can let someone into one of your vaults by their email. They need no password, no app and no key, and it's free for them.
@@ -31,7 +31,7 @@ Everything they write carries the name you gave them, in **Changes** and in each
 ## End it, or leave
 
 - **End**, on their row under People: their next request is refused, on every device. What they wrote stays, under their name.
-- **Leave**, in Sharing on a vault someone shared with them: they can **Take a copy** first (the vault as Markdown files, in a `.tar`).
+- **Leave**, in Settings, on that vault's row ("Shared with you"): they can **Take a copy** first (the vault as Markdown files, in a `.tar`).
 - Handing the vault to another account, or deleting it, ends everyone on it.
 
 <details>
