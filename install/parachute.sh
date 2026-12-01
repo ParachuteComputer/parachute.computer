@@ -128,11 +128,11 @@ else
   # home, which it then refuses to open. The version is read from the installed package, not by running `parachute`
   # (its wrapper needs bun on PATH, which a fresh shell may not have yet). When 0.9.0 is `latest`, drop this.
   if [ -n "$HAS_08" ]; then
-    INSTALLED_CORE="$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' "$GLOBAL_MODULES/core/package.json" 2>/dev/null | head -1 || true)"
+    INSTALLED_CORE="$(sed -n 's/^  "version": *"\([^"]*\)".*/\1/p' "$GLOBAL_MODULES/core/package.json" 2>/dev/null | head -1 || true)"
     if [ -z "$CHANNEL" ] || [ "$CHANNEL" = next ]; then
       case "$INSTALLED_CORE" in
-        0.9.*) CHANNEL="beta" ;;
-        "") die "can't read which Parachute this box runs ($GLOBAL_MODULES/core/package.json). Say which to install: --channel latest (the current release) or --channel beta (the next one's pre-releases)." ;;
+        0.9.*-*) CHANNEL="beta" ;;   # a 0.9 pre-release; 0.9.0 itself follows `latest`
+        "") die "can't tell which Parachute this box runs ($GLOBAL_MODULES/core/package.json). Say which to install: --channel latest (the current release) or --channel beta (the next one's pre-releases)." ;;
       esac
     fi
   fi
@@ -172,7 +172,7 @@ fi
 
 if [ -n "$V07" ]; then VERSION_LINE=" 0.7"; else VERSION_LINE=""; fi
 if [ -z "$V07" ] && [ "$CHANNEL" = latest ]; then
-  case "$INSTALLED_CORE" in 0.9.*) WARN_OLDER=1 ;; esac
+  case "$INSTALLED_CORE" in 0.9.*-*) WARN_OLDER=1 ;; esac
 fi
 step "Parachute${VERSION_LINE} setup — ${PLATFORM} (${ARCH}), channel ${CHANNEL}"
 [ -n "$DRY_RUN" ] && warn "DRY RUN — nothing will be installed or changed."
@@ -308,7 +308,7 @@ else
   # again if this run put it there, so --v07 works next.
   if [ -z "$DRY_RUN" ] && [ ! -f "$GLOBAL_MODULES/core/packages/hub/src/core-host.ts" ]; then
     if [ -n "$HAS_08" ]; then
-      die "the @openparachute/core on '${CHANNEL}' is older than this script needs. Your running Parachute is untouched; put the package back with: bun add -g @openparachute/core@latest"
+      die "the @openparachute/core on '${CHANNEL}' is older than this script needs. Your running Parachute is untouched; put the package back with: bun add -g @openparachute/core@${INSTALLED_CORE:-latest}"
     fi
     bun remove -g @openparachute/core >/dev/null 2>&1 || true
     die "the @openparachute/core on '${CHANNEL}' can't set up a fresh box yet (it would pull the 0.7 vault from npm). For now, run again with --v07 to install Parachute 0.7."
