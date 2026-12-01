@@ -108,6 +108,10 @@ expect "0.8.0 serving, --channel beta: restarts the server onto 0.9 before init"
 expect "!0.8.0 serving, re-run: no restart (0.8 stays)" "$b08" today '\[dry-run\] parachute restart'
 serving 0.9.0-pre.2
 expect "0.9.0-pre.2 serving, next has pre.4: restarts onto it" "$b09" moved 'Moving this box from 0.9.0-pre.2 to 0.9.0-pre.4'
+serving 0.7.19
+tko="$(box tko hub 0.7.19 core 0.8.0)"; mkdir -p "$tko/.parachute"; printf '{\n  "state": "taken-over"\n}\n' > "$tko/.parachute/takeover.json"
+expect "a taken-over box (0.7 and 0.8 installed) goes the 0.8 way" "$tko" today 'bun add -g @openparachute/core@beta$' --channel beta
+expect "!a 0.7 hub answering a taken-over home: not restarted" "$tko" today '\[dry-run\] parachute restart' --channel beta
 serving 0.9.0-pre.3
 expect "!0.9.0-pre.3 serving, beta is pre.3: no restart" "$(box b093 core 0.9.0-pre.3)" today '\[dry-run\] parachute restart'
 serving

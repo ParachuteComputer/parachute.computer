@@ -425,8 +425,9 @@ fi
 # A release that moves the home (0.8 → 0.9, or one 0.9 pre-release to the next) backs it up and records the step at
 # its first start, and refuses while the older release still serves it (exit 7). So when the server that answers runs
 # an older version than the one now installed, restart it onto the new one first. `parachute restart` reaches whichever
-# unit serves the home (a takeover's included), and init then finds the server up and leaves it be. Only forward: an
-# older release never gets this far (above).
+# unit serves the home (a takeover's included), and init then finds the server up and leaves it be. Only forward (an
+# older release never gets this far, above), and only for a server of 0.8 or later: a 0.7 hub answering is the old
+# program, which a restart wouldn't move.
 HEALTH_URL="${PARACHUTE_HEALTH_URL:-http://127.0.0.1:1939/health}"   # testing only: a file:// stand-in
 health_version() { curl -fsS --max-time 3 "$HEALTH_URL" 2>/dev/null | grep -oE '"version" *: *"[^"]+"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/' || true; }
 NOW_CORE=""; RUNNING_V=""; MOVED=""
@@ -435,7 +436,7 @@ if [ -z "$V07" ]; then
   else NOW_CORE="$(sed -n 's/^  "version": *"\([^"]*\)".*/\1/p' "$GLOBAL_MODULES/core/package.json" 2>/dev/null | head -1 || true)"; fi
   RUNNING_V="$(health_version)"
 fi
-if ver_gt "$NOW_CORE" "$RUNNING_V"; then
+if line_at_least "$RUNNING_V" 0.8 && ver_gt "$NOW_CORE" "$RUNNING_V"; then
   info "Moving this box from ${RUNNING_V} to ${NOW_CORE}: restarting the server onto it (its first start backs the home up)"
   run parachute restart || warn "couldn't restart the server"
   if [ -z "$DRY_RUN" ]; then
