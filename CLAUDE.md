@@ -37,7 +37,12 @@ this file only carries what the repo can't tell you.
   (`docs-md.njk`), and `/llms.txt` and `/llms-full.txt` are generated from them: write a
   page once and both readers get it. The MCP `docs` tool in parachute-core reads these
   `.md` addresses, so a page's address is a contract: rename one only with a redirect.
-  `docs/build/reference/` is generated (`npm run docs:sync`): don't edit it by hand.
+  `docs/build/reference/` is generated (`npm run docs:sync`): don't edit it by hand. Three more places are generated
+  the same way: `docs/build/components.md` (`docs:sync -- components`, from the app's `docs/COMPONENTS.md`, which the
+  app makes from its kit), `docs/build/applet-examples.md` and the section between the `<!-- look -->` marks in
+  `docs/build/make-an-applet.md` (`docs:sync -- recipes`, from parachute-core's `build-recipes.ts`). Change the
+  source, then sync. While their sources are unreleased, the sync writes "not in a release yet" and "From the app's
+  next release": drop those clauses in `scripts/docs-sync.mjs` at the release that carries them.
 - **What an AI reads, besides the twins** (a contract with core's and Cloud's `docs` tool, T-476):
   `/docs/v/<version>/<page>.md` for each version in `_data/versions.json` (major.minor), `/docs/index.json` (every
   page, its headings, and `errors`: each refusal `error_type` → the page and section with its fix, from a page's

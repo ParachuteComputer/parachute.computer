@@ -175,22 +175,26 @@ async function components() {
     .replace(/^!\[[^\]]*\]\([^)]*\)\n+/gm, ""); // any picture of the app repo's: the gallery draws the parts
   // how a part is added is for whoever changes the app: a line that leads there, in place of the steps
   body = must(body, /^## Adding a part\n/m, 'no "Adding a part"').replace(/^## Adding a part\n[\s\S]*?(?=^## |(?![\s\S]))/m,
-    `## Adding a part\n\nThe kit grows slowly and by one path: a part starts as an applet's own component, and moves into the kit when a second applet needs it. The steps are in [the app's repository](https://github.com/ParachuteComputer/parachute/blob/next/docs/COMPONENTS.md#adding-a-part).\n`);
+    `## Adding a part\n\nThe kit grows slowly and by one path: a part starts as an applet's own component, and becomes a candidate for the kit when a second applet needs it or an AI keeps redrawing it. The steps are in [the app's repository](https://github.com/ParachuteComputer/parachute/blob/next/docs/COMPONENTS.md#adding-a-part).\n`);
   // the app's line about its own Parts page, as it says it, and where this site draws them
-  body = must(body, /^- \*\*Live:\*\* .*\n/m, 'no "Live" line').replace(/^(- \*\*Live:\*\* .*)\n/m, (_m, line) => `${line} (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.\n`);
+  // AT THE APP'S RELEASE with pull request 281: drop "(From the app's next release.)" here and "not in a release yet" in
+  // `checked` below (and in recipes(), for core's pull request 201). CLAUDE.md's release steps say so.
+  const LIVE = /^(- \*\*Live:\*\* [\s\S]*?)\n(?=- |\n)/m; // the whole bullet, should the app wrap it
+  body = must(body, LIVE, 'no "Live" line').replace(LIVE, (_m, line) => `${line} (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.\n`);
   body = body
-    // "the applet guide, linked below" is this site's Make an applet
+    // "the applet guide, linked below": here, the kit reference page
     .replace("are in the applet guide, linked below.)", "are in [the kit reference](/docs/build/reference/kit/).)")
     .replace(/\[([^\]]+)\]\((?!https?:|mailto:|#|\/)([^)#]+)(#[^)]*)?\)/g, (_m, label, p, h = "") => (OURS[p] ? `[${OURS[p][0]}](${OURS[p][1]})` : `[${label}](${blob(p)}${h})`));
   must(body, /^## Find a part\n/m, 'no "Find a part": is it made by npm run catalogue?');
+  must(body, /are in \[the kit reference\]/, 'its sentence about "the applet guide, linked below" changed');
   const page = front({
     title: "Components",
-    summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example. Made from the kit itself.",
+    summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example.",
     door: "build",
     order: 4.2,
     checked: `copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at ${sha.slice(0, 7)} (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page`,
     gallery: true,
-  }) + `*Made from the kit itself, in the app's repository: a part can't be in the kit and missing here.*\n\n[The main parts, drawn by the app](/assets/components/parts.html)\n\n` + body;
+  }) + `*Made from the kit itself, in the app's repository, where a part can't be in the kit and missing from this list.*\n\n[The main parts, drawn by the app](/assets/components/parts.html)\n\n` + body;
   if (page.length > 39000) throw new Error(`components.md is ${page.length} characters: too long for one tool result with its twin's header; cut it`);
   writeFileSync(join(OUT, "..", "components.md"), page);
   console.log(`docs/build/components.md: from ${sha}`);
