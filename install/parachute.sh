@@ -24,8 +24,9 @@
 #
 # Options (flags or env — flags win):
 #   --domain <host>        PARACHUTE_DOMAIN      public hostname; enables Caddy (Linux)
-#   --channel <tag>        PARACHUTE_CHANNEL     npm dist-tag: next for 0.8 (until 0.8.0 ships);
-#                                                latest (default) or rc with --v07
+#   --channel <tag>        PARACHUTE_CHANNEL     npm dist-tag: latest (default; the current release) or
+#                                                beta (the next release's pre-releases, 0.9 today);
+#                                                latest or rc with --v07
 #   --v07                  PARACHUTE_V07=1       install 0.7 (@openparachute/hub + vault) instead
 #   --no-transcription     PARACHUTE_NO_TRANSCRIPTION=1
 #   --local                PARACHUTE_LOCAL=1     stay on http://127.0.0.1:1939; skip public HTTPS (Linux)
@@ -70,7 +71,7 @@ usage() {
     sed -n '2,37p' "$0" | sed 's/^# \{0,1\}//'
   else
     # Under `curl … | bash` there's no file to read the header from.
-    printf '%s\n' "Options: --domain <host>  --local  --no-transcription  --channel <next>  --v07  --dry-run" \
+    printf '%s\n' "Options: --domain <host>  --local  --no-transcription  --channel <latest|beta>  --v07  --dry-run" \
       "Details: curl -fsSL https://parachute.computer/install/parachute.sh | head -40"
   fi
   exit 0
@@ -79,7 +80,7 @@ usage() {
 while [ $# -gt 0 ]; do
   case "$1" in
     --domain)  DOMAIN="${2:-}"; [ -n "$DOMAIN" ] || die "--domain needs a hostname"; shift 2 ;;
-    --channel) CHANNEL="${2:-}"; [ -n "$CHANNEL" ] || die "--channel needs a dist-tag (next, latest, rc)"; shift 2 ;;
+    --channel) CHANNEL="${2:-}"; [ -n "$CHANNEL" ] || die "--channel needs a dist-tag (latest, beta; rc with --v07)"; shift 2 ;;
     --v07)     V07=1; shift ;;
     --no-transcription) NO_TRANSCRIPTION=1; shift ;;
     --local)   LOCAL_ONLY=1; shift ;;
@@ -119,12 +120,14 @@ if [ -n "$V07" ]; then
     *) die "--channel for 0.7 must be 'latest' or 'rc' (got '$CHANNEL')" ;;
   esac
 else
-  # Only `next` until 0.8.0 ships: @openparachute/core's `latest` is a prerelease that can't set up a fresh
-  # box, and installing it over a newer core would downgrade the running program. Flip this when 0.8.0 is out.
-  CHANNEL="${CHANNEL:-next}"
+  # `latest` is the current release (0.8.0 shipped 2026-11-13); `beta` is the next release's pre-releases
+  # (parachute-core RELEASING.md). `next` was 0.8's pre-release tag and is older than `latest` now: it means
+  # `latest`, so a line someone saved keeps working and never installs an older program.
+  CHANNEL="${CHANNEL:-latest}"
   case "$CHANNEL" in
-    next) ;;
-    *) die "--channel for 0.8 must be 'next' for now (got '$CHANNEL'); --v07 installs 0.7" ;;
+    latest|beta) ;;
+    next) CHANNEL="latest" ;;
+    *) die "--channel must be 'latest' or 'beta' (got '$CHANNEL'); --v07 installs 0.7" ;;
   esac
 fi
 
@@ -154,8 +157,8 @@ if [ "$PLATFORM" = "linux" ] && [ "$(id -u)" -ne 0 ]; then
   SUDO="sudo"
 fi
 
-if [ -n "$V07" ]; then VERSION_LINE="0.7"; else VERSION_LINE="0.8"; fi
-step "Parachute ${VERSION_LINE} setup — ${PLATFORM} (${ARCH}), channel ${CHANNEL}"
+if [ -n "$V07" ]; then VERSION_LINE=" 0.7"; else VERSION_LINE=""; fi
+step "Parachute${VERSION_LINE} setup — ${PLATFORM} (${ARCH}), channel ${CHANNEL}"
 [ -n "$DRY_RUN" ] && warn "DRY RUN — nothing will be installed or changed."
 if [ -n "$STAYING_07" ]; then
   warn "This box already runs Parachute 0.7 (@openparachute/hub), so this run keeps it on 0.7."
@@ -281,19 +284,19 @@ if [ -n "$V07" ]; then
   VAULT_CMD=(parachute-vault)
   INIT_CHANNEL="$CHANNEL"
 else
-  step "Installing Parachute 0.8 (@openparachute/core, channel: ${CHANNEL})"
+  step "Installing Parachute (@openparachute/core, channel: ${CHANNEL})"
   run bun add -g "${CORE_SPEC:-@openparachute/core@${CHANNEL}}"
   # 0.8.0-pre.1 and pre.2 set up a fresh box with the 0.7 vault from npm. The build that runs its own vault
   # carries core-host.ts; refuse anything older rather than leave a half-0.7 box behind, and take it off
   # again if this run put it there, so --v07 works next.
   if [ -z "$DRY_RUN" ] && [ ! -f "$GLOBAL_MODULES/core/packages/hub/src/core-host.ts" ]; then
     if [ -n "$HAS_08" ]; then
-      die "the @openparachute/core on '${CHANNEL}' is older than this script needs. Your running Parachute is untouched; put the package back with: bun add -g @openparachute/core@next"
+      die "the @openparachute/core on '${CHANNEL}' is older than this script needs. Your running Parachute is untouched; put the package back with: bun add -g @openparachute/core@latest"
     fi
     bun remove -g @openparachute/core >/dev/null 2>&1 || true
     die "the @openparachute/core on '${CHANNEL}' can't set up a fresh box yet (it would pull the 0.7 vault from npm). For now, run again with --v07 to install Parachute 0.7."
   fi
-  ok "Parachute 0.8 installed"
+  ok "Parachute $(parachute --version 2>/dev/null || true) installed"
   LINKS="bun parachute parachute-core"
   VAULT_CMD=(parachute vault)
   # init's --channel picks the app's dist-tag; the app has no `next`.

@@ -3,36 +3,51 @@ title: "Run your own"
 summary: "One program, `parachute`, runs your vaults on a Mac or a Linux box. Install it, make a vault, sign in."
 door: run
 order: 3
-checked: "parachute-core README.md (Install), packages/cli/src/front.ts (0.9 command names), `parachute help` on 0.9.0-pre.1, GitHub releases of parachute-core (0.8.0 latest, 0.9.0-pre.1 pre-release); install-runbook.md"
+checked: "a newcomer's walk of this page on a fresh home, 2026-11-30 (T-476): npm latest 0.8.0, npm beta 0.9.0-pre.2 and the 0.9.0-pre.3 candidate (install, init, setup in a browser, vault new, keys new, backup, upgrade --check, setup expose; Claude by sign-in at /mcp; a local model with a key; my.parachute.computer signed in to the server over HTTPS, and refused over http://127.0.0.1); install/parachute.sh run with latest and with --channel beta as far as init (the box had no systemd, so init's start and its token line are from packages/hub/src/commands/init.ts, and setup expose tailnet was not run with Tailscale); parachute-core README.md (Install), packages/cli/src/front.ts (0.9 command names); install-runbook.md"
 ---
 
 Parachute is one program, `parachute` (npm package `@openparachute/core`, source [parachute-core](https://github.com/ParachuteComputer/parachute-core)). It is the server the app and your AI talk to, and it holds your vaults.
 
 ## Install
 
-- **One line, on a fresh Linux box or a Mac:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash`. On a Linux box with a public address it also sets up HTTPS. Then open the address it prints. (It still installs from npm's `next` tag, a pre-release, until it is switched to `latest`.)
-- **With npm** (needs Bun 1.4 or newer): `npm i -g @openparachute/core`.
+- **One line, on a fresh Linux box or a Mac:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash -s -- --channel beta`. It installs Parachute, starts it and, on a Linux box with a public address, sets up HTTPS. Then open the address it prints ([step by step](/start/)).
+- **With npm** (needs Bun 1.4 or newer): `npm i -g @openparachute/core@beta`, then `parachute init`.
 - **A release bundle** with its own Bun: download `parachute-core-<version>-<platform>.tar.gz` and `SHA256SUMS` from [the releases](https://github.com/ParachuteComputer/parachute-core/releases), check, unpack, run `bin/parachute install`.
 - **An AI doing it for you:** give it the [install runbook](/install.md). It is written for an agent, with nothing to type by hand.
 
-npm's `latest` is the current release, and `@beta` the next one's pre-releases ([releases](https://github.com/ParachuteComputer/parachute-core/releases)). The commands below are 0.9's; 0.8's older names still work in 0.9 and say what replaced them.
+**Which version.** This page is 0.9, which is in pre-release: `beta` above gets it. Without `--channel beta` or `@beta` you get 0.8, the current release: it works, but half the commands below have older names there (`parachute vault create`, `parachute auth link-pubkey`, `parachute auth mint-token`, `parachute expose tailnet`), and it has no `keys`, `backup`, `changes` or `upgrade --check` ([this page for 0.8](/docs/v/0.8/run/self-host/), [releases](https://github.com/ParachuteComputer/parachute-core/releases)).
 
-## Make a vault, and someone to use it
+## Start it, and make your account
+
+`parachute init` starts the server in the background (launchd on a Mac, systemd on Linux) and prints a setup token; the one-line installer runs it for you. On a machine with neither, `parachute serve` runs it in a terminal and prints the token there.
+
+Open **http://127.0.0.1:1939** in a browser on that machine. Paste the token, choose a username and a password, name your first vault (`home` is a good name) and keep **Just this computer** for now. The last screen gives you your address for an AI.
 
 ```bash
-parachute status                       # is it up, where, which vaults
-parachute vault new home               # 0.8: parachute vault create home
-parachute user pubkey add --user me <npub1…>   # let a Parachute app's key sign in (0.8: parachute auth link-pubkey)
+parachute status                       # is it up, where, which vaults ("failing, probe: down" means it isn't started)
+parachute vault new work               # another vault
 ```
 
-The server answers on port 1939. To reach it from your phone, put it on your tailnet or behind HTTPS: `parachute setup expose`.
+## Open the Parachute app
+
+- **In a browser:** go to [my.parachute.computer](https://my.parachute.computer), press **Sign in to another Parachute**, type your server's address, choose **Mine** and sign in with the username and password you made. The address has to be HTTPS: the page can't reach `http://127.0.0.1:1939` ("The hub didn't answer at that address"). So put your server on your tailnet first: `parachute setup expose tailnet` (with [Tailscale](https://tailscale.com) on the machine), then use your machine's `https://…ts.net` address. If your browser asks whether the page may reach devices on your network, allow it.
+- **On the machine itself, with no HTTPS:** `http://127.0.0.1:1939` shows your notes in the older web app that comes with the server. It reads and writes the same vault; applets and the rest of the new app need the step above.
+- **Phone and Mac:** those builds are shared by hand for now. With one, a key can sign in: the app shows your `npub1…`, and `parachute user pubkey add --user <username> <npub1…>` lets it in.
+
+## Connect your AI
+
+[Connect your AI](/docs/use/connect-your-ai/) has the steps; these are the addresses.
+
+- **Claude Code, Cursor, or anything on the same machine:** `http://127.0.0.1:1939/mcp`. It opens the server's page in your browser; sign in, make sure **admin** is unticked, **Approve**.
+- **claude.ai, ChatGPT and other web apps** connect from the internet, so they need a public HTTPS address, not a tailnet one: a server with a domain (the one-line installer sets that up), or `parachute setup expose public`, which is still exploratory.
+- **A local model:** one vault's address, `http://127.0.0.1:1939/vault/home/mcp`, with a key as `Authorization: Bearer <key>`: `parachute keys new mymodel --vault home --can write` prints the key once.
 
 ## Day to day
 
 | | |
 |---|---|
 | `parachute keys new <name> --vault <vault> --can read` | a key for a script ([Keys](/docs/build/keys-and-scopes/)) |
-| `parachute backup` | the vaults' backups (`now`, `list`, `schedule`) |
+| `parachute backup` | the vaults' backups (`now`, `list`, `schedule`). It needs a place to put them first: `backup now` names the setting |
 | `parachute upgrade` | the newer release from this server's channel (`--check` tries it on a copy first) |
 | `parachute doctor` | check; `--fix` repairs what is safe to repair |
 | `parachute changes` | what 0.9 renamed, and what replaced it |
