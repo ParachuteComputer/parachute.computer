@@ -3,7 +3,7 @@ title: "Several vaults"
 summary: "A vault is for an audience; a topic is a folder. With more than one vault, Vault lists them, a new note lands where you are, and your AI is told which vault is yours and which other people read."
 door: use
 order: 3.9
-checked: "parachute-core next (core #191) packages/vault/core/src/account-brief.ts, packages/hub/src/vault-words.ts, contracts/suites/door/several-vaults.test.ts; parachute-cloud door/0.9 (cloud #478) workers/identity/src/vault-words.ts, account-mcp.ts sharedTarget; parachute next (app #270) applets/vault.tsx, src/vault/several.ts, src/vault/words.ts"
+checked: "parachute-core next 1e5636a6 (core #191) packages/vault/core/src/account-brief.ts, packages/hub/src/vault-words.ts, contracts/suites/door/several-vaults.test.ts; parachute-cloud door/0.9 3f2f2b6 (cloud #478, #481, #484) workers/identity/src/vault-words.ts, account-mcp.ts sharedTarget; parachute next 81d9733 (app #270) applets/vault.tsx, src/vault/several.ts, src/vault/words.ts"
 ---
 
 Most people need one vault. With one, the word never comes up: Vault says **Notes**, and nothing asks you to pick.
@@ -26,7 +26,7 @@ With two or more, **Vault** opens on a short list:
 - **Shared with you**, with what you may do there.
 - **Search all vaults**: each result says which vault it is in.
 
-Tap a vault to open it. One the device hasn't opened yet says **not opened here**; the first tap asks its Parachute once, for reading. The first change you make asks for writing. Under a vault's name one line says who sees it: **Yours alone**, or **Shared**.
+Tap a vault to open it. One the device hasn't opened yet says **not opened here**; the first tap asks its Parachute once, for reading. The first change you make asks for writing. Under a vault's name one line says who sees it: **Yours**, or **Shared** (and **Yours alone** or the names once its Sharing screen has been opened).
 
 A new note lands in the vault you are in. From the list it goes to your main vault, and the list says so.
 
