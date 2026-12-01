@@ -40,7 +40,8 @@ Everything they write carries the name you gave them, in **Changes** and in each
 - A person on your vault reads, or reads and changes, every record. They can't change types, make keys, invite others or change settings.
 - At most 10 people on one vault, counting invites not taken yet.
 - They sign in by email. If they link their own Parachute key to their Cloud account, their row says "signs in with their key", and an invite to their address reaches that key too.
-- For now a vault shared with you opens in the browser. The phone and Mac apps, and connecting your own AI to a vault shared with you, come next.
+- Your own AI reads a vault shared with you through your one address, and writes there once you allow it for that vault: [Several vaults](/docs/use/several-vaults/).
+- For now a vault shared with you opens in the browser; the phone and Mac apps come next.
 - Your own Cloudflare door can't invite people yet: it sends no mail, and it gets its own gate first (invited people only). A Parachute on your own computer invites by a link you send and the person's own key.
 
 </details>
