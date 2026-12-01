@@ -100,7 +100,7 @@ You can't approve it yourself, and you shouldn't try: tell the person what you m
 ## Change one
 
 - Find it with `query-records { tag: "applet", include_fields: true }` and read it with `query-records { id, include_body: true }`. Change the code that is there; don't start over.
-- The code: `update-record { id, if_updated_at, body_edit: { old_text, new_text } }` for a small change, or `body` for the whole file.
+- The code: `update-record { id, if_updated_at, body_edit: [{ old_text, new_text }, …] }` for small changes (several in one call; the reply shows the changed lines), or `body` for the whole file. To read only part of it: `query-records { id, find: "<a name>" }` or `{ id, lines: { from, to } }`.
 - The manifest: `fields` merge one level deep, so send the **whole** `applet` object every time. A key you leave out is gone, and the applet with it.
 - A reply with a warning `applet_manifest` means the app won't run the record as written; it says why. Fix it before telling the person it is ready.
 - Tell the person what changed and that the card will ask again. Say so when a change widens `access`. Give them the reply's `link` again.

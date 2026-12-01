@@ -38,7 +38,8 @@ update-record { "id": "Books/Piranesi", "fields": { "status": "done" }, "if_upda
 ```
 
 - `fields` merges; `null` removes a field. `types`, `tags` and `links` take `{ "add": [...], "remove": [...] }`.
-- The body: `body` replaces it, `append` / `prepend` add to it, `body_edit` changes one passage (`old_text` must occur once).
+- The body: `body` replaces it, `append` / `prepend` add to it, `body_edit` changes passages in place: a list of `{ "old_text", "new_text" }` (`old_text` must occur once, or pass `"replace_all": true`) or of line ranges `{ "from", "to", "text" }`, all applied or none. The reply shows the changed lines, numbered, not the whole body.
+- A long record reads like a file: `query-records { "id": "…", "lines": { "from": 120, "to": 160 } }` returns those lines numbered and the total, and `{ "id": "…", "find": "some text" }` returns the lines that hold it. An edit by line number needs `if_updated_at`; `force` doesn't cover it.
 - Every change but `append` and `prepend` needs `if_updated_at`: the record's `updatedAt` as you read it. If someone (the person, another AI, an applet) changed the record since, the write is refused and you read it again. `force: true` skips the check.
 
 ## Give the person its link
