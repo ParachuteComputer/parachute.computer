@@ -41,6 +41,6 @@ Everything they write carries the name you gave them, in **Changes** and in each
 - At most 10 people on one vault, counting invites not taken yet.
 - They sign in by email. If they link their own Parachute key to their Cloud account, their row says "signs in with their key", and an invite to their address reaches that key too.
 - For now a vault shared with you opens in the browser. The phone and Mac apps, and connecting your own AI to a vault shared with you, come next.
-- Your own Cloudflare door can't invite people yet: it sends no mail, and it gets a guest list first. A Parachute on your own computer invites by a link you send and the person's own key.
+- Your own Cloudflare door can't invite people yet: it sends no mail, and it gets its own gate first (invited people only). A Parachute on your own computer invites by a link you send and the person's own key.
 
 </details>
