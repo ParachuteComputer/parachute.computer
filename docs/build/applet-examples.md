@@ -3,7 +3,7 @@ title: "Three applets to copy from"
 summary: "Whole applets the Parachute app runs as written: a list you add to and tick, a dashboard with a drawer, a form that logs records."
 door: "build"
 order: 4.1
-checked: "copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at e7a5614 (appletExamples), the text its pages-and-applets skill and its docs tool hand an AI; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)"
+checked: "copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at eea3b44 (appletExamples), the text its pages-and-applets skill and its docs tool hand an AI; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)"
 ---
 Three whole applets, each a record the Parachute app runs as written. Copy the nearest one and change it: the
 folder, the fields (use the vault's own: `list-types`), the words. Every part they use, and the rest: [Components](/docs/build/components/).
@@ -166,12 +166,16 @@ export default function Projects() {
   const save = async (field: string, value: unknown) => {
     if (!open) return;
     try {
-      await vault.updateRecord(open.id, { if_updated_at: open.updatedAt, fields: { [field]: value } });
+      // the saved record comes back: keep it, so the next change carries its new updatedAt
+      const saved: Project = await vault.updateRecord(open.id, { if_updated_at: open.updatedAt, fields: { [field]: value } });
+      setProjects((all) => (all ?? []).map((p) => (p.id === saved.id ? { ...p, ...saved, fields: { ...p.fields, [field]: value } } : p)));
       toast("Saved");
-    } catch {
-      toast("Not saved: it changed somewhere else", { error: true });
+    } catch (e) {
+      const elsewhere = (e as { status?: number }).status === 409;
+      toast(elsewhere ? "Not saved: it changed somewhere else" : "Not saved: try again", { error: true });
+      if (elsewhere) await load();
+      throw e; // Fields puts the old value back
     }
-    await load();
   };
   return (
     <Page title="Projects" onRefresh={load} wide>
@@ -267,10 +271,12 @@ export default function Runs() {
       .then((found: Run[]) => { setRuns(found); setError(null); }, setError);
   useEffect(() => { ready().then(load); }, []);
   const add = async () => {
+    if (!draft.date) { toast("Pick a date first", { error: true }); return; }
     if (!draft.km || draft.km <= 0) { toast("Add a distance first", { error: true }); return; }
     setBusy(true);
     try {
-      await vault.createRecord({ path: `Runs/${draft.date} ${when.stamp(Date.now()).slice(11)}`, body: "", fields: { date: draft.date, km: draft.km, felt: draft.felt } });
+      // a name of its own for each: the run's day, then this moment to the second
+      await vault.createRecord({ path: `Runs/${draft.date} at ${when.path(Date.now(), true).slice(11)}`, body: "", fields: { date: draft.date, km: draft.km, felt: draft.felt } });
       toast("Logged");
       setDraft({ date: today(), km: null, felt: "ok" });
     } catch {

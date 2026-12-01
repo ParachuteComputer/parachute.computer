@@ -108,7 +108,7 @@ use instead, its props and an example. Whole applets to copy from: [Three applet
 | a table | `Table`. |
 | a week, a calendar | A `List` per day, its label `when.day(date)` (it says "Today"), in a `pa-grid`. |
 | tabs, filters | `Tabs`. |
-| "make it pretty", dark, blue, rounded, bigger | The look is the person's, set once for the whole app. Build on the parts, add no colour, font, size, corner or shadow of your own, and say so in one sentence: "It follows your Parachute look; want me to change the look itself?" That is their theme (Settings › Look, or [Change the look](/docs/build/change-the-look/)), and it restyles every applet at once. |
+| "make it pretty", dark, blue, rounded, bigger | The look is the person's, set once for the whole app. Build on the parts, add no colour, font, size, corner or shadow of your own, and say so in one sentence: "It follows your Parachute look; want me to change the look itself?" That is their theme (Settings › Look, or [Change the look](/docs/build/change-the-look/)), and it restyles every applet at once. If they want this one applet alone to differ, set the theme's own variable on a wrapper of yours (`<div style={{ "--accent": "#2f5470" }}>`): the parts inside follow it, and nothing else is restyled by hand. |
 
 Dates: show one with `when.short(t)` or `when.day(t)`. Today as a field holds it is
 `when.stamp(Date.now()).slice(0, 10)` ("2026-12-01"); dates of that shape compare as text. Never `getFullYear`,
