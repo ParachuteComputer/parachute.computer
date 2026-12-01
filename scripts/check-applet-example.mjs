@@ -30,8 +30,23 @@ for (const f of check(rec.body)) problems.push(`kit conformance, line ${f.line}:
 for (const [, i] of rec.body.matchAll(/from\s+"([^"]+)"/g)) if (!["react", "react-dom", "react-dom/client", "parachute"].includes(i)) problems.push(`imports ${i}, which the app doesn't provide`);
 // the laid-out code on the page is the same code
 if (!page.includes(rec.body.trimEnd())) problems.push("the laid-out code on the page differs from the record's body");
+// Three applets to copy from (applet-examples.md): each record with the code under it, held to the same checks
+const examples = readFileSync(join(import.meta.dirname, "..", "docs", "build", "applet-examples.md"), "utf8");
+const records = [...examples.matchAll(/```json\ncreate-record (\{[\s\S]*?\n\})\n```/g)].map((m) => JSON.parse(m[1]));
+const codes = [...examples.matchAll(/```tsx\n([\s\S]*?)```/g)].map((m) => m[1]);
+if (records.length !== 3 || codes.length !== 3) problems.push(`applet-examples.md: ${records.length} records and ${codes.length} code blocks, not 3 and 3`);
+for (const [n, r] of records.entries()) {
+  const at = `applet-examples.md, ${r.path}`, code = codes[n] ?? "";
+  const em = parseManifest(r.fields.applet);
+  if (!em.ok) problems.push(`${at}: manifest refused: ${em.error}`);
+  else if (r.fields.opens !== undefined) { const o = parseOpens(r.fields.opens, em.manifest); if (!o.ok) problems.push(`${at}: opens refused: ${o.error}`); }
+  const et = await transpile(code, "tsx");
+  if (!et.ok) problems.push(`${at}: doesn't transpile: ${et.error}`);
+  for (const f of check(code)) problems.push(`${at}: kit conformance, line ${f.line}: ${f.what} (use ${f.use})`);
+  for (const [, i] of code.matchAll(/from\s+"([^"]+)"/g)) if (!["react", "parachute"].includes(i)) problems.push(`${at}: imports ${i}, which the app doesn't provide`);
+}
 if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join("\n"));
   process.exit(1);
 }
-console.log(`✓ the applet on make-an-applet.md passes the app's manifest, opens, transpile and kit checks (${app})`);
+console.log(`✓ the applet on make-an-applet.md and the three on applet-examples.md pass the app's manifest, opens, transpile and kit checks (${app})`);

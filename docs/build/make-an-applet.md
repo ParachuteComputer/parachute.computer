@@ -82,11 +82,51 @@ export default function Reading() {
 ## The code
 
 - Import only `react`, `react-dom` and `parachute` (the app's kit), and components (`component:<id>`, in [the record reference](/docs/build/reference/applet/)). No npm packages, no network, no storage of your own.
-- Build the screen from the kit's parts: `Page`, `List`, `Field`, `Empty`, `Loading`, `Problem`, `Button`, `Note`, and `when` for every date: `when.short(t)` to show one, `when.stamp(t)` (`2026-11-17 09-41`) to write one into a name or a line. Never format a date yourself. The parts follow the person's theme, so your applet looks like the rest of the app. Each part, drawn in every look with the code that draws it: [Components](/docs/build/components/).
+- Build the screen from the kit's parts: `Page`, `List`, `Field`, `Empty`, `Loading`, `Problem`, `Button`, `Note`, and `when` for every date: `when.short(t)` to show one, `when.stamp(t)` (`2026-11-17 09-41`) to write one into a name or a line. Never format a date yourself. The parts follow the person's theme, so your applet looks like the rest of the app. Every part, with when to use it, its props and an example: [Components](/docs/build/components/). What to build each common ask with is below, under "Make it look like Parachute"; whole applets to copy from: [Three applets to copy from](/docs/build/applet-examples/).
 - Read with `vault.queryRecords`, `vault.getRecord`; write with `vault.createRecord({ path, body, types?, tags?, fields? })` and `vault.updateRecord(id, { if_updated_at, body?, fields?, types?, tags? })`.
 - **Keep state in fields**, not in the body: a box the person ticks is a field (`fields: { book_status: "read" }`), so the vault, the note view and the person's AI read the same value. An applet never deletes, and the only types it gives or takes away are the ones its card names for a folder it `opens`. An app from before this refuses a write with fields, types or tags (`bad_params`): see [the kit](/docs/build/reference/kit/) for older apps.
 - **Opening a record on a tap** takes `"app": ["open"]` in the record's fields and `onPress: () => link.open(book)` on the row (`link` from `"parachute"`). The record opens in the applet that opens its kind (here, this one: it hears it through `onOpen`), else in the plain view. Without `open`, a row with no `onPress` is just text. Say only what your code does.
 - No `<form>` submits (the frame doesn't allow them): use a button's `onClick`.
+
+<!-- look: from parachute-core build-recipes.ts appletLook (npm run docs:sync -- recipes); don't edit between the marks -->
+## Make it look like Parachute
+
+The parts carry the look: the person's colours, type, spacing and motion, light and dark, phone and computer. An
+applet built only from parts looks like the rest of their app with **no CSS at all**, and most applets need none.
+Before you write an element or a style, find the part: [Components](/docs/build/components/) lists every part with when to use it, what to
+use instead, its props and an example. Whole applets to copy from: [Three applets to copy from](/docs/build/applet-examples/).
+
+| They ask for | Build it with |
+|---|---|
+| a status tag, a coloured label, a pill | The status as a word: a row's `aside` ("Active"), or `under` for the one that wants them ("Overdue"). The kit has no pill, and colour alone never carries meaning. |
+| big numbers, a dashboard | `<div className="pa-grid">` of a few `<Card title="Overdue">`, the figure inside; then the `List`. |
+| a progress bar | Words (`aside: "3 of 5"`) and `<Days inline counts={…} />` in the row's `meta`. The kit has no bar. |
+| a board, kanban, columns | `<Page wide>`, a `pa-grid`, one `List` per column; a row's `onPress` opens a `Drawer` that moves it. |
+| a grid of cards | A `pa-grid` of `Card`s for a few things; rows of many things are a `List`. |
+| a detail panel, a popup | `Drawer`. |
+| a form; a date, number or choice to pick | `Fields` (`kind`: `date`, `number`, `choice`, `yesno`, `text`), each changed where it stands. One line with its button: `Field`. Longer text: `Write`. |
+| a table | `Table`. |
+| a week, a calendar | A `List` per day, its label `when.day(date)` (it says "Today"), in a `pa-grid`. |
+| tabs, filters | `Tabs`. |
+| "make it pretty", dark, blue, rounded, bigger | The look is the person's, set once for the whole app. Build on the parts, add no colour, font, size, corner or shadow of your own, and say so in one sentence: "It follows your Parachute look; want me to change the look itself?" That is their theme (Settings › Look, or [Change the look](/docs/build/change-the-look/)), and it restyles every applet at once. |
+
+Dates: show one with `when.short(t)` or `when.day(t)`. Today as a field holds it is
+`when.stamp(Date.now()).slice(0, 10)` ("2026-12-01"); dates of that shape compare as text. Never `getFullYear`,
+`toISOString().slice`, `toLocaleDateString` or `Intl`.
+
+When no part draws it (a chart, a map, a figure set large): a small component of your own in the same file, with one
+`<style>` on the theme's variables and nothing else. Colours `var(--bg)`, `--surface`, `--text`, `--muted`,
+`--line`, `--accent`, `--danger`, `--primary`; text sizes `var(--fs-title)`, `--fs-head`, `--fs-lead`,
+`--fs-body`, `--fs-small`, `--fs-label`; space `var(--pad)`, `var(--gap)`; rules `var(--line-row)`,
+`var(--line-card)`; corners `var(--radius)`, `var(--radius-card)`.
+
+Check before you save. None of these is in the code:
+
+- `<button>`, `<input>`, `<select>`, `<textarea>`, `<ul>`, `<ol>`, `<a>`, `<h1>`, `<main>`: each has a part.
+- a hex, `rgb()` or named colour; a `font-size` or `fontSize` that isn't `var(--fs-…)`; a `font-family`.
+- `border-radius: 999px`; a transition time or curve of your own; an `<img>` without `width` and `height`.
+- your own "Loading…" or error text: `Loading`, `Problem` and `toast` say those.
+<!-- /look -->
 
 ## Get it approved
 
