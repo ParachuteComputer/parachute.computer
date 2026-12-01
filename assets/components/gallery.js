@@ -42,7 +42,7 @@
   var win = document.createElement("div");
   win.className = "pg-window";
   var frame = document.createElement("iframe");
-  frame.title = "Every part, drawn by the app";
+  frame.title = "The main parts, drawn by the app";
   frame.src = link.getAttribute("href");
   win.appendChild(frame);
   var cap = document.createElement("figcaption");
