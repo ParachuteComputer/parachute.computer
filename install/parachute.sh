@@ -326,6 +326,8 @@ else
   install_pkgs_linux ffmpeg || warn "ffmpeg install failed — transcription will be off until you install it"
 fi
 
+EXPOSE_CMD="parachute expose"; VAULT_WHAT="your notes, tags, and attachments"
+
 # ── 2. parachute ─────────────────────────────────────────────────────────────
 # What ran before this run, so an update can restart the hub onto the new version (init won't: it leaves a
 # hub that already answers alone).
@@ -356,6 +358,10 @@ else
   ok "Parachute${INSTALLED_V:+ $INSTALLED_V} installed"
   LINKS="bun parachute parachute-core"
   VAULT_CMD=(parachute vault)
+  # 0.9's names for what this script suggests (old names still run there, with a line saying what replaced them).
+  if line_at_least "${INSTALLED_V##* }" 0.9; then
+    EXPOSE_CMD="parachute setup expose"; VAULT_WHAT="your records, their types, and attachments"
+  fi
   # init's --channel picks the app's dist-tag; the app has no `next`.
   INIT_CHANNEL="latest"
 fi
@@ -484,7 +490,7 @@ elif [ "$PLATFORM" = "linux" ] && [ -z "$PUBLIC_HOST" ]; then
     info "A domain of your own is sturdier: re-run with --domain yours.example.com"
   else
     warn "Couldn't determine a public IP — staying on localhost."
-    warn "Expose it later with: parachute expose tailnet"
+    warn "Expose it later with: ${EXPOSE_CMD} tailnet"
   fi
 elif [ -n "$DOMAIN" ] && [ "$PLATFORM" = "linux" ] && [ -z "${DOMAIN_KEPT:-}" ]; then
   info "Point an A-record for ${DOMAIN} at this box before/while this runs,"
@@ -553,7 +559,7 @@ if [ -n "$PUBLIC_HOST" ] && [ "$PLATFORM" = "linux" ]; then
   else
     warn "https://${DOMAIN} isn't reachable yet (no certificate, or ports 80/443 don't reach this box)."
     warn "Staying on http://127.0.0.1:1939 for now, so setup still works."
-    warn "Behind a home router? Forward ports 80 and 443 here, or use: parachute expose tailnet"
+    warn "Behind a home router? Forward ports 80 and 443 here, or use: ${EXPOSE_CMD} tailnet"
     warn "Have a domain? Point its A record here, then re-run with --domain yours.example.com"
     run parachute hub set-origin "http://127.0.0.1:1939" --no-caddy || warn "couldn't reset the origin — run: parachute hub set-origin http://127.0.0.1:1939 --no-caddy"
     # Stop Caddy too: if the certificate lands later, it would serve a hub whose
@@ -600,11 +606,12 @@ fi
 if [ -z "$V07" ] && [ -z "$DRY_RUN" ]; then
   info "Parachute $(parachute version 2>/dev/null || echo "${INSTALLED_V:-}")"
 fi
+EXPOSE_LINE="$(printf '%-38s%s' "${EXPOSE_CMD} tailnet" "reach it from your phone")"
 cat <<NEXT
 
     What you have:
       hub          the coordinator, on :1939
-      vault        your records, their types, and attachments
+      vault        ${VAULT_WHAT}
       app          the front door — "/" lands here
       transcribe   voice memos become text, locally
 
@@ -612,6 +619,6 @@ cat <<NEXT
       parachute status                      what's installed and running
       parachute doctor                      check health, get the one fix
       ${VAULT_CMD[*]} transcription status  is transcription working
-      parachute expose tailnet              reach it from your phone
+      ${EXPOSE_LINE}
 
 NEXT
