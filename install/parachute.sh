@@ -96,7 +96,7 @@ done
 # with Parachute 0.7"). Moving a running home to 0.8 is a deliberate step, not a side effect of a re-run.
 export BUN_INSTALL="${BUN_INSTALL:-$HOME/.bun}"
 GLOBAL_MODULES="$BUN_INSTALL/install/global/node_modules/@openparachute"
-HAS_07=""; HAS_08=""
+HAS_07=""; HAS_08=""; INSTALLED_CORE=""; WARN_OLDER=""
 [ -d "$GLOBAL_MODULES/hub" ] && HAS_07=1
 [ -d "$GLOBAL_MODULES/core" ] && HAS_08=1
 if [ -n "$V07" ] && [ -n "$HAS_08" ]; then
@@ -125,11 +125,16 @@ else
   # `latest`, so a line someone saved keeps working and never installs an older program.
   # A box already on the next release's pre-releases (0.9 while `latest` is 0.8) stays on `beta` when this line is
   # re-run without a channel, or with the old `next`: `latest` there would put the older program back over a newer
-  # home, which it refuses to open. An explicit `--channel latest` is still honoured. When 0.9.0 is `latest`, drop this.
-  if [ -n "$HAS_08" ] && { [ -z "$CHANNEL" ] || [ "$CHANNEL" = next ]; }; then
-    case "$("$BUN_INSTALL/bin/parachute" --version 2>/dev/null || parachute --version 2>/dev/null || true)" in
-      0.9.*) CHANNEL="beta" ;;
-    esac
+  # home, which it then refuses to open. The version is read from the installed package, not by running `parachute`
+  # (its wrapper needs bun on PATH, which a fresh shell may not have yet). When 0.9.0 is `latest`, drop this.
+  if [ -n "$HAS_08" ]; then
+    INSTALLED_CORE="$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' "$GLOBAL_MODULES/core/package.json" 2>/dev/null | head -1 || true)"
+    if [ -z "$CHANNEL" ] || [ "$CHANNEL" = next ]; then
+      case "$INSTALLED_CORE" in
+        0.9.*) CHANNEL="beta" ;;
+        "") die "can't read which Parachute this box runs ($GLOBAL_MODULES/core/package.json). Say which to install: --channel latest (the current release) or --channel beta (the next one's pre-releases)." ;;
+      esac
+    fi
   fi
   CHANNEL="${CHANNEL:-latest}"
   case "$CHANNEL" in
@@ -166,8 +171,12 @@ if [ "$PLATFORM" = "linux" ] && [ "$(id -u)" -ne 0 ]; then
 fi
 
 if [ -n "$V07" ]; then VERSION_LINE=" 0.7"; else VERSION_LINE=""; fi
+if [ -z "$V07" ] && [ "$CHANNEL" = latest ]; then
+  case "$INSTALLED_CORE" in 0.9.*) WARN_OLDER=1 ;; esac
+fi
 step "Parachute${VERSION_LINE} setup — ${PLATFORM} (${ARCH}), channel ${CHANNEL}"
 [ -n "$DRY_RUN" ] && warn "DRY RUN — nothing will be installed or changed."
+[ -n "$WARN_OLDER" ] && warn "This box runs Parachute ${INSTALLED_CORE}, a pre-release newer than 'latest'. --channel latest installs the older release, which won't open this home; --channel beta keeps it current."
 if [ -n "$STAYING_07" ]; then
   warn "This box already runs Parachute 0.7 (@openparachute/hub), so this run keeps it on 0.7."
   warn "Moving a running box to 0.8 isn't automatic; see https://github.com/ParachuteComputer/parachute-core#install"
@@ -304,7 +313,7 @@ else
     bun remove -g @openparachute/core >/dev/null 2>&1 || true
     die "the @openparachute/core on '${CHANNEL}' can't set up a fresh box yet (it would pull the 0.7 vault from npm). For now, run again with --v07 to install Parachute 0.7."
   fi
-  INSTALLED_V="$(parachute --version 2>/dev/null || true)"
+  INSTALLED_V=""; [ -n "$DRY_RUN" ] || INSTALLED_V="$(parachute --version 2>/dev/null || true)"
   ok "Parachute${INSTALLED_V:+ $INSTALLED_V} installed"
   LINKS="bun parachute parachute-core"
   VAULT_CMD=(parachute vault)

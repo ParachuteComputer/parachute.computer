@@ -28,10 +28,10 @@ It works, with older names for half the commands below: `parachute vault create`
 
 `parachute init` starts the server in the background (launchd on a Mac, systemd on Linux) and prints a setup token; the one-line installer runs it for you. On a machine with neither, `parachute serve` runs it in a terminal and prints the token there.
 
-Open **http://127.0.0.1:1939** in a browser on that machine. Paste the token, choose a username and a password, name your first vault (`home` is a good name) and keep **Just this computer** for now. The last screen gives you your address for an AI.
+Open **http://127.0.0.1:1939** in a browser on that machine. Paste the token, choose a username and a password, name your first vault (`home` is a good name) and keep **Just this computer** for now. The last screen gives you your address for an AI. If `parachute status` says "probe: down", the server isn't started.
 
 ```bash
-parachute status                       # is it up, where, which vaults ("failing, probe: down" means it isn't started)
+parachute status                       # is it up, where, which vaults
 parachute vault new work               # another vault
 ```
 
