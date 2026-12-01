@@ -68,9 +68,9 @@ Advanced: [your own copy of the docs](/docs/run/own-docs/), for your server's AI
 A re-run of the one line leaves a 0.8 box on 0.8. To move it:
 
 1. **Try it on a copy first**, while 0.8 keeps serving: `bunx @openparachute/core@beta upgrade --check`. It changes nothing, and it lists your busy plain tags (on 20 or more notes) with the call that makes one a type.
-2. **Move:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash -s -- --channel beta` (`--channel latest` once 0.9.0 is out), or `bun add -g @openparachute/core@beta` and `parachute restart`. The first start backs the home up beside it (`parachute-upgrade/`) before it serves.
+2. **Move:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash -s -- --channel beta` (`--channel latest` once 0.9.0 is out). Or by hand: `parachute stop`, `bun add -g @openparachute/core@beta`, `parachute start`; 0.9 won't take the step while 0.8 still serves the home. Its first start backs the home up beside it (`parachute-upgrade/`) before it serves.
 3. **What changes:** notes are records and tags with fields are types; every other tag stays a tag, and every query finds what it found. AIs connected on 0.8 keep working on the old tool names, and old commands still run and say what replaced them (`parachute changes`).
-4. **The way back:** stop the server (`parachute stop`), then `parachute upgrade --rollback`. It keeps every write (0.9 moves no schema number) and says what to put back; on an npm or bun install that is `bun add -g @openparachute/core@0.8.0`, then `parachute start`. Details: [UPGRADE-0.9.md](https://github.com/ParachuteComputer/parachute-core/blob/main/docs/UPGRADE-0.9.md).
+4. **The way back:** stop the server (`parachute stop`), then `parachute upgrade --rollback`. It keeps every write (0.9 moves no schema number) and says what to put back; on an npm or bun install that is `bun add -g @openparachute/core@0.8`, then `parachute start`. Details: [UPGRADE-0.9.md](https://github.com/ParachuteComputer/parachute-core/blob/main/docs/UPGRADE-0.9.md).
 
 ## On a box with Parachute 0.7
 

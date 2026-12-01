@@ -399,6 +399,18 @@ if [ "$PLATFORM" = "linux" ]; then
   # `parachute hub set-origin` once the hostname is known.
   INIT_ARGS+=(--no-browser)
 fi
+# A release that moves the home (0.8 → 0.9, or one 0.9 pre-release to the next) backs it up and records the step at
+# its first start, and refuses while the older release still serves it (exit 7). So when the server that answers
+# runs another version than the one now installed, stop it first; init starts it again on the new one.
+NOW_CORE=""; RUNNING_V=""
+if [ -z "$V07" ] && [ -z "$DRY_RUN" ]; then
+  NOW_CORE="$(sed -n 's/^  "version": *"\([^"]*\)".*/\1/p' "$GLOBAL_MODULES/core/package.json" 2>/dev/null | head -1 || true)"
+  RUNNING_V="$(curl -fsS --max-time 3 http://127.0.0.1:1939/health 2>/dev/null | grep -oE '"version":"[^"]+"' | head -1 | cut -d'"' -f4 || true)"
+fi
+if [ -n "$RUNNING_V" ] && [ -n "$NOW_CORE" ] && [ "$NOW_CORE" != "$RUNNING_V" ]; then
+  info "Moving this box from ${RUNNING_V} to ${NOW_CORE}: stopping the server so the new release can take the step"
+  run parachute stop || warn "couldn't stop the server — run: parachute stop, then re-run this line"
+fi
 run parachute init "${INIT_ARGS[@]}"
 AFTER_VERSION="$(installed_versions)"
 if [ -z "$DRY_RUN" ] && [ -n "${BEFORE_VERSION// /}" ] && [ "$BEFORE_VERSION" != "$AFTER_VERSION" ]; then
