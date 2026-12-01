@@ -215,10 +215,10 @@ if [ -n "$STAYING_07" ]; then
 fi
 if [ -n "$STAYING_08" ]; then
   warn "This box runs Parachute ${INSTALLED_CORE}, so this run keeps it on 0.8 (the newest 0.8.x)."
-  warn "Moving it to 0.9 is a step of its own: https://parachute.computer/docs/run/self-host#from-0-8"
+  warn "Moving it to 0.9 is a step of its own: https://parachute.computer/docs/run/self-host/#from-08-to-09"
 fi
 if [ -n "$MOVING_08" ] && line_at_least "$(npm_tag "$CHANNEL")" "$NEWCOMER_LINE"; then
-  info "This box runs Parachute ${INSTALLED_CORE}; --channel ${CHANNEL} moves it to 0.9. Its first start backs the home up, and \`parachute upgrade --rollback\` goes back: https://parachute.computer/docs/run/self-host#from-0-8"
+  info "This box runs Parachute ${INSTALLED_CORE}; --channel ${CHANNEL} moves it to 0.9. Its first start backs the home up, and \`parachute upgrade --rollback\` goes back: https://parachute.computer/docs/run/self-host/#from-08-to-09"
 fi
 [ -n "$DOMAIN" ] && info "Public hostname: ${DOMAIN}"
 
