@@ -4,7 +4,7 @@
 //   Pause holds it, and with reduce-motion nothing plays and the three turns show together;
 // - the homepage has no AI selectors: no button, tab or other control named after an AI, in any mode;
 // - Connect your AI is one flow with no tabs; its notes for some apps open by a tap and by a link to them (the
-//   homepage's included), and say how far each app is tested;
+//   homepage's included), and say how well each app works;
 // - the homepage's three real screens (the app, an applet, a live page) load and fit at each width, a phone gets the
 //   app's phone screen, and Start's three steps link to Cloud sign-up, self-host, Connect your AI and the guide;
 // - the docs page's "All N pages" lists every page of its door;
@@ -95,8 +95,8 @@ await check("home: no AI selectors: one view, and Pause is the stage's only cont
     const found = await aiSelectors(page);
     expect(!found.length, `the home page has a control named after an AI (${JSON.stringify(opts)}): ${found.join("; ")}`);
     const inStage = await page.locator(".stage").locator('button, a, [tabindex], [onclick], select, input, summary').evaluateAll((els) => els.map((el) => el.getAttribute("aria-label") || el.textContent.trim()));
-    // the one link is the caption's, to how far each AI is tested
-    expect(inStage.every((n) => n === "Pause" || n === "Play" || n === "How far each AI is tested"), `the stage has a control besides Pause: ${inStage.join(", ")}`);
+    // the one link is the caption's, to how well each AI works
+    expect(inStage.every((n) => n === "Pause" || n === "Play" || n === "How well each AI works"), `the stage has a control besides Pause: ${inStage.join(", ")}`);
     await close();
   }
 });
@@ -163,11 +163,17 @@ await check("connect: one flow for any AI, with notes for some apps one tap away
   expect(await page.locator(".doc-body .code-frame .copy-btn").first().isVisible(), "the address has no Copy");
   expect((await page.locator(".doc-body > ol").first().locator("> li").count()) === 3, "the flow isn't three steps");
   expect((await page.getByRole("tab").count()) === 0, "there are tabs: the page is one flow");
-  // the notes are folded, and say how far each app is tested
+  // the notes are folded, and say how well each app works
   const notes = page.locator(NOTES);
-  expect(!(await notes.getByText("Tested end to end").isVisible()), "the notes are open before anyone asked");
+  expect(!(await notes.locator("li").first().isVisible()), "the notes are open before anyone asked");
   await notes.locator("summary").click();
-  for (const level of ["Tested end to end", "Still testing", "Works in our runs"]) expect(await notes.getByText(level).isVisible(), `the notes don't say "${level}"`);
+  // one plain line per app on how well it works (T-476: the dated test records are in the page's `checked`, not here)
+  for (const app of ["Claude.", "ChatGPT.", "Local-model apps."]) {
+    const line = notes.locator("li", { has: page.locator("strong", { hasText: app }) }).first();
+    expect(await line.isVisible(), `the notes have no line for ${app}`);
+    expect(/\bWorks\b/.test(await line.innerText()), `the notes don't say how well ${app} works`);
+  }
+  expect(await notes.locator("img").count() >= 3, "the screens aren't in the notes");
   expect(!errors.length, errors[0]);
   await close();
 });
@@ -199,7 +205,7 @@ await check("connect: a bad #fragment harms nothing, and without script the note
   await bad.close();
   const { page, close } = await open(CONNECT, { javaScriptEnabled: false });
   await page.locator(NOTES + " summary").click();
-  expect(await page.locator(NOTES).getByText("Still testing").isVisible(), "the notes don't open without script");
+  expect(await page.locator(NOTES).locator("li").first().isVisible(), "the notes don't open without script");
   await close();
 });
 

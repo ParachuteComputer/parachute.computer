@@ -6,7 +6,7 @@ order: 4.5
 checked: "parachute docs/LOOK.md, docs/DESIGN-RULES.md, docs/THEME.md (motion), docs/WRITE-AN-APPLET.md (Page, Pages, Write, Drawer, toast, still), src/kit/conformance.ts (motion, layout) at the T-476 look (PRs 165, 166, 168)"
 ---
 
-An applet built from the kit's parts (`Page`, `List`, `Field`, `Button`, `Drawer`, `toast` and the rest) already feels
+An applet built from the kit (the parts the app gives every applet: `Page`, `List`, `Field`, `Button`, `Drawer`, `toast` and the rest) already feels
 like the rest of Parachute. A place scrolls, as any phone app's screen does, and a line to write in is pinned at its
 foot. A button gives under a press; a drawer rises from the foot of the screen and follows the
 finger; a toast rises and can be swiped away. Nothing jumps as content loads, and with the device set to reduce

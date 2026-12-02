@@ -15,6 +15,11 @@ this file only carries what the repo can't tell you.
   Blog, GitHub) and Start free, which goes straight to the Cloud sign-in at `https://my.parachute.computer/` (where
   a new email makes an account), as does the homepage's main button; the five-minute guide (`/docs/use/start/`) is linked from the
   homepage's Start steps, the docs page and the footer; the docs' four doors are on `/docs/` and beside every docs page.
+- **Guides are written to a person** (T-476, Aaron's yes of 12-02): "you", the words to ask your AI, a term said plainly
+  or linked to [How it fits together](docs/use/how-it-fits.md) on first use. What only an AI needs (the rule it
+  follows, a template, tool shapes) is in a fold or on a reference page; the twin still carries all of it. Write for
+  today's release; where the app's next release differs, one line "From the app's next release: …", never above the
+  first sentence. A version patch for older servers (*On a 0.8 server:*) goes at the end of the page.
 - **The pages a newcomer reads stay light** (the homepage had grown to several times the old one's length and read as heavy; a
   person should get the information without being buried in it). The homepage shows the product instead of describing it: one sentence
   and a stage where three AIs take turns over one vault (`index.njk`, `assets/home-loop.js`), then three real
@@ -30,9 +35,11 @@ this file only carries what the repo can't tell you.
   either: three AIs take their turn in one flow, and Pause is its only control (with reduce-motion the three turns show
   together as one thread). `npm run check` and `check:pages` fail if a control named after an AI appears on the homepage (a button, tab or picker anywhere, or a link in the stage).
   `docs/use/connect-your-ai.md` is one flow (the address, three steps) with its notes for some apps in one fold: where
-  the menu is in Claude and ChatGPT, how local-model apps connect, and one line each on how far it is tested, with the
-  date. The screens and the fine print are in a second fold, by topic, not by AI. Change a tested line only when a run changes it, and don't claim more for ChatGPT or local models than the
-  page's `checked:` line supports. A link to a fold (`…#notes-for-some-apps`) opens it (`_includes/doc.njk`).
+  the menu is in Claude and ChatGPT, how local-model apps connect, one plain line each on how well it works ("Works",
+  or "Works" and its one known gap), and Claude's screens beside its menu. The dated test record, and what isn't
+  checked yet, is in the page's `checked:` line, not the how-to (a test log reads as doubt to a newcomer). The fine
+  print is in a second fold, by topic, not by AI. Change a works line only when a run changes it, and don't claim more
+  for ChatGPT or local models than the `checked:` line supports. A link to a fold (`…#notes-for-some-apps`) opens it (`_includes/doc.njk`).
 - **The docs are `docs/<door>/<page>.md`** (door: use, build, run, fix), each with `title`,
   `summary`, `door`, `order` and `checked` (the code it was checked against) in its front
   matter. Every page is also served as markdown at `/docs/<door>/<page>.md`
@@ -70,7 +77,9 @@ this file only carries what the repo can't tell you.
   Fraunces for names and the one big line (`--display`), the midday sky at the head of every page and a band of ground
   as the footer. When the app's theme moves (`parachute: src/theme/theme.ts`), move these with it.
 - **Door labels live in `_data/doorPages.json`** (the docs page's cards, the door pages, the list beside every docs
-  page and llms.txt all read them).
+  page and llms.txt all read them). So does each door's `reference` list: hand-written pages (the applet recipe,
+  components, examples, packs) that are listed after the guides, with the generated `reference/` pages, so a person
+  meets the guides first. Addresses don't change.
 
 Architecture design notes live in `design/`; update them when the shape they
 describe changes, not per commit.

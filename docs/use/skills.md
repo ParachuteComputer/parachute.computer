@@ -11,14 +11,23 @@ A **skill** is a record of type `skill`. Its body is instructions, its `descript
 ## How your AI finds them
 
 - **Every AI.** Once your vault has a skill it can see, the connection tells your AI so. It lists them with `query-records { type: "skill" }` and reads the one a task matches before it starts.
-- **Claude Code**, with Skills over MCP on: it lists them as skills (`<connector name>:<skill>`, e.g. `parachute:shop-copy`) and loads one only when a task matches. Beside yours it gets two from Parachute: `vault-guide` (your vault's types and fields, made fresh from the vault) and `pages-and-applets` (how to build a screen over your vault, [a live page or an applet](/docs/build/page-or-applet/), and how to choose). Both come with the next release (Parachute Cloud has both); a 0.8 or 0.9.0-pre.2 server of your own serves only your own skills. Anthropic is rolling this out: on by default for Pro, Max and Ultra; on Team an owner turns it on, and a server you add yourself stays off there unless an admin allows it; Enterprise is coming. `claude -p` gets no skills. Where it isn't on, the way every AI uses (above) works.
-- **claude.ai.** When it connects, it lists your vault's skills beside its own, and Parachute's two. Asked for an applet (2026-11-28), it loaded `pages-and-applets` and its applet recipe by itself. In our runs Claude used one unprompted when a task matched: asked for a product card, it loaded the shop's "Brand Design" skill and wrote in its colours and sign-off; asked "How did my week go?", it followed "Weekly Review" step by step. Duet (claude.ai's agent) finds them as records instead.
+- **Claude Code**, with Skills over MCP on: it lists them as skills (`<connector name>:<skill>`, e.g. `parachute:shop-copy`) and loads one only when a task matches. Beside yours it gets two from Parachute: `vault-guide` (your vault's types and fields, made fresh from the vault) and `pages-and-applets` (how to build a screen over your vault, [a live page or an applet](/docs/build/page-or-applet/), and how to choose). Where it isn't on, the way every AI uses (above) works.
+- **claude.ai.** When it connects, it lists your vault's skills beside its own, and Parachute's two. In our runs Claude used one unprompted when a task matched: asked for a product card, it loaded the shop's "Brand Design" skill and wrote in its colours and sign-off; asked "How did my week go?", it followed "Weekly Review" step by step. Duet (claude.ai's agent) finds them as records instead.
+
+<details>
+<summary>Where this works today</summary>
+
+- Parachute's two skills come with the next release (Parachute Cloud has both); a 0.8 or 0.9.0-pre.2 server of your own serves only your own skills.
+- Skills over MCP in Claude Code: Anthropic is rolling it out. It is on by default for Pro, Max and Ultra; on Team an owner turns it on, and a server you add yourself stays off there unless an admin allows it; Enterprise is coming. `claude -p` gets no skills.
+- Asked for an applet (2026-11-28), claude.ai loaded `pages-and-applets` and its applet recipe by itself.
+
+</details>
 
 ![claude.ai: a product card for Fernhill Pottery's speckled oat mugs, written after Claude read the vault's brand skill, signed "Fired with care."](/assets/shots/claude-skill.webp)
 
 ## Make one
 
-Your AI needs admin on that vault: connect it through the vault's own address and give it admin there. At Write it is refused. Then ask it to write the skill, or write it yourself:
+Your AI needs admin on that vault, the highest of the three levels (read, write, admin) you choose when you connect it ([Keys and what they reach](/docs/build/keys-and-scopes/)): connect it through the vault's own address and give it admin there. At Write it is refused. Then ask it: "Make a skill for how I write product copy: short sentences, say what it's made of and who made it." Or write it yourself:
 
 ```
 create-record {
@@ -36,9 +45,14 @@ create-record {
 
 ## Who may add or change one
 
-Only an admin key, or a pack you install. A skill is instructions every connected AI may follow, so a skill planted by anyone who can write would keep steering your AI. Any other key is refused with `skill_needs_admin`, which says why. That covers making a skill, changing its words or fields, taking the type off, defining the `skill` type itself, and records of a type an admin made under `skill` (`query-records` lists its subtypes with it). An admin key limited to some tags counts as a write key here: a skill reaches every AI on the vault. A rename by a non-admin key never rewrites a skill that links to the renamed record, and a recording attached to a skill never has its transcript written into it.
+Only an admin key, or a pack you install. A skill is instructions every connected AI may follow, so a skill planted by anyone who can write would keep steering your AI. Any other key is refused with `skill_needs_admin`, which says why. Reading and following skills needs no admin. Deleting one is like deleting any record: history keeps it.
 
-Reading and following skills needs no admin. Deleting one is like deleting any record: history keeps it.
+<details>
+<summary>What the admin rule covers</summary>
+
+It covers making a skill, changing its words or fields, taking the type off, defining the `skill` type itself, and records of a type an admin made under `skill` (`query-records` lists its subtypes with it). An admin key limited to some tags counts as a write key here: a skill reaches every AI on the vault. A rename by a non-admin key never rewrites a skill that links to the renamed record, and a recording attached to a skill never has its transcript written into it.
+
+</details>
 
 The generated `vault-guide` shows your types and fields only by name. Anyone who can write may add a type, so it never repeats a type's description as instructions.
 

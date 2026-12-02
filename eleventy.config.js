@@ -92,18 +92,24 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("plainText", (t) => String(t ?? "").replace(/`([^`]+)`/g, "$1"));
   // The docs, in reading order: by door (use, build, run, fix), then `order`.
   const DOORS = ["use", "build", "run", "fix"];
+  // A door's reference: the generated pages (docs/<door>/reference/) and the ones its door names in _data/doorPages.json
+  // (`reference`: every key and part, for builders and their AI). A person reads the guides first; the reference comes
+  // after them, in the door's list and in reading order. Read when the config loads: restart `--serve` after changing it.
+  const REFS = new Set(JSON.parse(fs.readFileSync("./_data/doorPages.json", "utf8")).flatMap((d) => (d.reference ?? []).map((s) => `${d.door}/${s}`)));
+  const slugOfItem = (d) => d.inputPath.replace(/^\.\/docs\//, "").replace(/\.md$/, "");
+  const isRef = (d) => d.inputPath.includes("/reference/") || REFS.has(slugOfItem(d));
   eleventyConfig.addCollection("docs", (api) =>
     api
       .getFilteredByGlob("docs/**/*.md")
-      .sort((a, b) => DOORS.indexOf(a.data.door) - DOORS.indexOf(b.data.door) || (a.data.order ?? 99) - (b.data.order ?? 99)));
+      .sort((a, b) => DOORS.indexOf(a.data.door) - DOORS.indexOf(b.data.door) || isRef(a) - isRef(b) || (a.data.order ?? 99) - (b.data.order ?? 99)));
   eleventyConfig.addFilter("door", (docs, door) => docs.filter((d) => d.data.door === door));
   // One door's labels (_data/doorPages.json) by its name.
   eleventyConfig.addFilter("doorOf", (doorPages, door) => doorPages.find((d) => d.door === door));
   // A reference page's name under the "Reference" heading, without saying "Reference: " again.
   eleventyConfig.addFilter("refName", (t) => { const n = String(t ?? "").replace(/^Reference: /, ""); return n.charAt(0).toUpperCase() + n.slice(1); });
-  // A door's pages in two groups: the guides, then the reference (docs/<door>/reference/, generated).
-  eleventyConfig.addFilter("guides", (docs) => docs.filter((d) => !d.url.includes("/reference/")));
-  eleventyConfig.addFilter("refs", (docs) => docs.filter((d) => d.url.includes("/reference/")));
+  // A door's pages in two groups: the guides, then the reference (above).
+  eleventyConfig.addFilter("guides", (docs) => docs.filter((d) => !isRef(d)));
+  eleventyConfig.addFilter("refs", (docs) => docs.filter((d) => isRef(d)));
   // The pages before and after this one, in reading order (all the doors in a row).
   eleventyConfig.addFilter("pager", (docs, url) => {
     const i = docs.findIndex((d) => d.url === url);
@@ -186,6 +192,8 @@ module.exports = function (eleventyConfig) {
 
   // Ignore non-content files
   eleventyConfig.ignores.add("CLAUDE.md");
+  // A worker's run files at the root (a brief, its progress and report, a walkthrough) are never pages
+  for (const f of ["BRIEF*.md", "PROGRESS.md", "CONVERSATION.md", "WALKTHROUGH.md", "walkthrough/**"]) eleventyConfig.ignores.add(f);
   eleventyConfig.ignores.add("DEPLOY-subscribe.md");
   eleventyConfig.ignores.add("blog/drafts/**");
   eleventyConfig.ignores.add("node_modules/**");
