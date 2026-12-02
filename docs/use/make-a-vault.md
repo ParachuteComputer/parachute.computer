@@ -6,7 +6,7 @@ order: 3.95
 checked: "parachute app next, PRs #287, #289, #291 (src/views/NewVault.tsx, Settings, applets/vault.tsx, docs/VAULT.md, docs/ACCESS.md); parachute-cloud #488 (GET /account/vaults/<vault>/listing)"
 ---
 
-A vault is for an audience: the people, AIs and apps that may see it. A topic is a folder in a vault you have.
+A vault is where your notes live ([how it fits](/docs/use/how-it-fits/)), and each vault is for an audience: the people, AIs and apps that may see it. A topic is a folder in a vault you have.
 
 ## Make a vault
 

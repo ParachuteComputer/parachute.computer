@@ -6,7 +6,7 @@ order: 3
 checked: "parachute docs/NAVIGATION.md (The four rules, Apps, Home, A way back), docs/design/APP-RECORD.md (What an unsigned record can change), src/shell/apps.ts appOf"
 ---
 
-The Parachute app is thin. It holds your key and your sign-ins, and shows what your vault tells it to: which applets you have, which are pinned on the bar, and which one opens first. That choice is a **bundle**: one record in your home vault.
+The Parachute app is thin. It holds your key and your sign-ins, and shows what your vault tells it to: which applets (small screens in the app, [how it fits](/docs/use/how-it-fits/)) you have, which are pinned on the bar, and which one opens first. That choice is a **bundle**: one record in your home vault.
 
 ## What you see
 
@@ -32,7 +32,7 @@ Ask: "Pin my journal and reading list, and open on the journal." Your AI writes 
 
 ## What a bundle can't do
 
-Anyone who can write your vault can change a bundle, so the app takes only three things from it: the home, the pins and the list. None of them runs code. An applet still shows its card the first time you open it, and again when its code changes. A home only opens by itself once you have allowed its code *and* chosen it as home on that device. A bundle can make the app stricter (an idle lock, a passcode), never looser.
+Anyone who can write your vault can change a bundle, so the app takes only three things from it: the home, the pins and the list. None of them runs code. An applet still shows its card (what it asks for, [What Allow means](/docs/use/allowing-applets/)) the first time you open it, and again when its code changes. A home only opens by itself once you have allowed its code *and* chosen it as home on that device. A bundle can make the app stricter (an idle lock, a passcode), never looser.
 
 If a bundle is broken or missing, the app opens on Vault and says *Your bundle didn't load*, with Settings. You are never locked out.
 

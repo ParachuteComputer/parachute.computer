@@ -6,7 +6,7 @@ order: 3.5
 checked: "parachute applets/vault.tsx (Packs, New from the template, Make this a template), docs/PACKS.md, src/kit/packs/*.json, e2e/packs.spec.ts, e2e/start.spec.ts"
 ---
 
-A **pack** adds a set of kinds of record to a vault, each with its fields and a template. A **template** is how a new record starts.
+A **pack** adds a set of kinds of record (*types*: a person, a meeting, a book) to a vault, each with its fields and a template. A **template** is how a new record starts.
 
 ## Add a pack
 

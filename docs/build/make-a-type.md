@@ -8,6 +8,8 @@ checked: "parachute-core next (T-476, 11-30): manage-types, list-types, create-r
 
 A **type** is a kind of record: `book`, `meeting`, `recipe`. It has a description and fields. A record has any number of types (usually one), plus any number of **tags** (plain labels, no fields).
 
+Your AI makes types with the tools below. Ask it, say, "Make a book type with author, status and finished", or run the calls yourself; this page shows what they do.
+
 ## First, look
 
 ```json
@@ -43,7 +45,14 @@ With a connection that can write, `manage-types`:
 - grows any type: a new field, more values in an `enum` (send the field's whole definition, every old value kept), a description it lacks;
 - makes a tag the vault already uses into a type: `"kind": "type"`, no fields in that call.
 
-A field that binds records (`required`, `strict`, a `default`, or a new index) only goes on a type that connection made, whose records are all its own; `published` never. Anything that can lose something needs admin: changing or removing a field, changing its kind, dropping a value from a list, and the actions below. So does `manage-types` at the one address for all vaults (`https://<server>/mcp`): use the vault's own address. It also renames (`action: "rename"`), merges and deletes types, drops unused indexes (`prune`) and changes a field's values (`migrate`); `prune` and `migrate` are dry runs until you pass `"apply": true`.
+Anything that can lose something needs admin: changing or removing a field, changing its kind, dropping a value from a list, and the actions below. So does `manage-types` at the one address for all vaults (`https://<server>/mcp`): use the vault's own address. It also renames (`action: "rename"`), merges and deletes types, drops unused indexes (`prune`) and changes a field's values (`migrate`); `prune` and `migrate` are dry runs until you pass `"apply": true`.
+
+<details>
+<summary>Fields that bind records</summary>
+
+A field that binds records (`required`, `strict`, a `default`, or a new index) only goes on a type that connection made, whose records are all its own; `published` never.
+
+</details>
 
 ## Then write records of it
 

@@ -6,7 +6,7 @@ order: 4
 checked: "parachute docs/WRITE-AN-APPLET.md (What the person sees), docs/design/APP-RECORD.md (Running needs a signed approval, Security levels), docs/design/PERMISSIONS.md"
 ---
 
-An applet is code your AI (or anyone who can write your vault) put there. So the first time you open one, the app shows its **card** and runs nothing until you tap **Allow**.
+An applet is a small screen in the Parachute app. Its code is a record in your vault, which your AI (or anyone who can write your vault) put there ([how it fits](/docs/use/how-it-fits/)). So the first time you open one, the app shows its **card** and runs nothing until you tap **Allow**.
 
 ## The card
 
@@ -26,4 +26,4 @@ On a device that holds your key, **Allow** signs an approval of that exact code 
 
 ## How careful the app is
 
-Settings → **Security** sets, per action, what a tap needs: nothing more, the device unlock, or a **passcode** of your own. Approving code always needs at least the unlock. You can also set an **idle lock**: untouched for so many minutes, Parachute is covered until the device unlock. A bundle can raise these, never lower them.
+Settings → **Security** sets, per action, what a tap needs: nothing more, the device unlock, or a **passcode** of your own. Approving code always needs at least the unlock. You can also set an **idle lock**: untouched for so many minutes, Parachute is covered until the device unlock. A [bundle](/docs/use/your-home/) (the record that says what's on your bar) can raise these, never lower them.
