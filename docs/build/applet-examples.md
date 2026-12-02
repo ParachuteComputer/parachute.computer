@@ -3,7 +3,7 @@ title: "Three applets to copy from"
 summary: "Whole applets the Parachute app runs as written: a list you add to and tick, a dashboard with a drawer, a form that logs records."
 door: "build"
 order: 4.1
-checked: "copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at 8a7c62b (appletExamples; pull request 201, not in a release yet), the text its pages-and-applets skill and its docs tool hand an AI from that release on; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)"
+checked: "copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at 18f180d (appletExamples; pull request 201, not in a release yet), the text its pages-and-applets skill and its docs tool hand an AI from that release on; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)"
 ---
 *On a 0.8 server:* write the same records with `create-note`: `content` for `body`, `metadata` for `fields`.
 
@@ -59,7 +59,7 @@ create-record {
 import { useEffect, useState } from "react";
 import { Empty, Field, List, Loading, Page, Problem, ready, toast, vault, when } from "parachute";
 
-type Task = { id: string; path: string; updatedAt: string; fields?: { status?: string; due?: string } };
+type Task = { id: string; path: string; updatedAt: string | null; fields?: { status?: string; due?: string } };
 
 export default function Tasks() {
   const [tasks, setTasks] = useState<Task[] | null>(null);
@@ -103,7 +103,7 @@ export default function Tasks() {
 
 ## 2. A dashboard with a drawer
 
-It shows figures in `Card`s on a `pa-grid`, a `List` per stage, a status as a word (`under: "Overdue"`), today as a date, and a `Drawer` with `Fields` that changes the record. One rule of CSS, on the theme's variables, for the large figure.
+It shows figures (`Figure`) on a `pa-grid`, a `List` per stage, a status as a word (`under: "Overdue"`), today as a date, and a `Drawer` with `Fields` that changes the record. No CSS.
 
 ```json
 create-record {
@@ -134,7 +134,7 @@ create-record {
         }
       ]
     },
-    "needs": 4
+    "needs": 12
   },
   "body": "<the code below, as one string>"
 }
@@ -142,9 +142,9 @@ create-record {
 
 ```tsx
 import { useEffect, useState } from "react";
-import { Card, Drawer, Empty, Fields, List, Loading, Page, Problem, ready, toast, vault, when } from "parachute";
+import { Drawer, Empty, Fields, Figure, List, Loading, Page, Problem, ready, toast, vault, when } from "parachute";
 
-type Project = { id: string; path: string; updatedAt: string; fields?: { stage?: string; due?: string; budget?: number; client?: string } };
+type Project = { id: string; path: string; updatedAt: string | null; fields?: { stage?: string; due?: string; budget?: number; client?: string } };
 const STAGES = ["idea", "doing", "done"];
 const LABEL: Record<string, string> = { idea: "Ideas", doing: "In progress", done: "Done" };
 const name = (p: Project) => p.path.replace("Projects/", "");
@@ -181,11 +181,10 @@ export default function Projects() {
   };
   return (
     <Page title="Projects" onRefresh={load} wide>
-      <style>{`.figure { margin: 0; font: var(--title-weight) var(--fs-title)/1.1 var(--display); font-variant-numeric: tabular-nums; }`}</style>
       <div className="pa-grid">
-        <Card title="In progress"><p className="figure">{doing.length}</p></Card>
-        <Card title="Overdue"><p className="figure">{projects.filter(late).length}</p></Card>
-        <Card title="Budget in progress"><p className="figure">{budget.toLocaleString()}</p></Card>
+        <Figure label="In progress" value={doing.length} />
+        <Figure label="Overdue" value={projects.filter(late).length} />
+        <Figure label="Budget in progress" value={budget.toLocaleString()} />
       </div>
       {projects.length === 0 ? <Empty>No projects yet. Ask your AI to add one.</Empty>
         : <div className="pa-grid">

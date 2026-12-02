@@ -3,7 +3,7 @@ title: "Make an applet and get it approved"
 summary: "An applet is one record: a manifest in its fields, TSX in its body. Write it, and the person allows it on its card."
 door: build
 order: 4
-checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet); \"Make it look like Parachute\": copied from parachute-core pull request 201 (build-recipes.ts appletLook; not in a release yet) by `npm run docs:sync -- recipes`"
+checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet); \"Make it look like Parachute\": copied from parachute-core at 18f180d (build-recipes.ts appletLook; not in a release yet) by `npm run docs:sync -- recipes`"
 ---
 
 *On a 0.8 server:* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
@@ -98,9 +98,10 @@ use instead, its props and an example. Whole applets to copy from: [Three applet
 
 | They ask for | Build it with |
 |---|---|
-| a status tag, a coloured label, a pill | The status as a word: a row's `aside` ("Active"), or `under` for the one that wants them ("Overdue"). The kit has no pill, and colour alone never carries meaning. |
-| big numbers, a dashboard | `<div className="pa-grid">` of a few `<Card title="Overdue">`, the figure inside; then the `List`. |
-| a progress bar | Words (`aside: "3 of 5"`) and `<Days inline counts={…} />` in the row's `meta`. The kit has no bar. |
+| a status tag, a coloured label, a pill | `<Tag>Active</Tag>` in a row's `meta` or `aside`; `<Tag wants>Overdue</Tag>` for the one that wants them, or `under: "Overdue"` across the foot of a row that wants them as a whole. A tag is always a word: colour alone never carries meaning. |
+| big numbers, a dashboard | `<div className="pa-grid">` of a few `<Figure label="Overdue" value={1} />`; then the `List`. |
+| a progress bar | `<Meter value={3} of={5} label="Stretch: 3 of 5" />`, with the numbers in words beside it (`<Row quiet>`). A run of days is `<Days counts={…} />`. |
+| two things on one line, a word at each end | `<Row>` (`quiet` for the small line under a title). Never a flex box of your own. |
 | a board, kanban, columns | `<Page wide>`, a `pa-grid`, one `List` per column; a row's `onPress` opens a `Drawer` that moves it. |
 | a grid of cards | A `pa-grid` of `Card`s for a few things; rows of many things are a `List`. |
 | a detail panel, a popup | `Drawer`. |
@@ -109,6 +110,9 @@ use instead, its props and an example. Whole applets to copy from: [Three applet
 | a week, a calendar | A `List` per day, its label `when.day(date)` (it says "Today"), in a `pa-grid`. |
 | tabs, filters | `Tabs`. |
 | "make it pretty", dark, blue, rounded, bigger | The look is the person's, set once for the whole app. Build on the parts, add no colour, font, size, corner or shadow of your own, and say so in one sentence: "It follows your Parachute look; want me to change the look itself?" That is their theme (Settings › Look, or [Change the look](/docs/build/change-the-look/)), and it restyles every applet at once. If they want this one applet alone to differ, set the theme's own variables on `body` (under this table), and restyle nothing by hand. |
+
+`Tag`, `Figure`, `Meter` and `Row` are the app's level 12: an applet that uses one gives its record `"needs": 12`,
+so an older app asks the person to update instead of breaking.
 
 One applet's own colour, when the person asks for it: the theme's variables on `body`, in your one `<style>`, a
 plain value first and then one each for light and dark. `--primary` is the main button and what wants the person;
@@ -126,7 +130,7 @@ Dates: show one with `when.short(t)` or `when.day(t)`. Today as a field holds it
 `when.stamp(Date.now()).slice(0, 10)` ("2026-12-01"); dates of that shape compare as text. Never `getFullYear`,
 `toISOString().slice`, `toLocaleDateString` or `Intl`.
 
-When no part draws it (a chart, a map, a figure set large): a small component of your own in the same file, with one
+When no part draws it (a chart, a map): a small component of your own in the same file, with one
 `<style>` on the theme's variables and nothing else. Colours `var(--bg)`, `--surface`, `--text`, `--muted`,
 `--line`, `--accent`, `--danger`, `--primary`; text sizes `var(--fs-title)`, `--fs-head`, `--fs-lead`,
 `--fs-body`, `--fs-small`, `--fs-label`; space `var(--pad)`, `var(--gap)`; rules `var(--line-row)`,
