@@ -166,4 +166,4 @@ Vault, Journal, Capture and Home are Parachute's code, and can't be changed in p
 
 ## More
 
-The applet reference, copied from the app's own guide: [the record](/docs/build/reference/applet/) (search, screens, servers, signals), [the kit](/docs/build/reference/kit/) (every call and part, saved state, links) and [worked examples](/docs/build/reference/applet-examples/).
+The applet reference, copied from the app's own guide: [the record](/docs/build/reference/applet/) (search, screens, servers, signals), [the code](/docs/build/reference/code/) (signals, Settings sections, writing it on the kit), [the kit](/docs/build/reference/kit/) (every call, components and imports), [the kit's parts](/docs/build/reference/kit-parts/) (every part, saved state, links) and [worked examples](/docs/build/reference/applet-examples/).

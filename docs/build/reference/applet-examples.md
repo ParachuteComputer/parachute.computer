@@ -6,7 +6,7 @@ order: 23
 nav: "Reference: worked examples"
 checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at e467a04"
 ---
-*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/e467a048cb40aa920f187e816975c2075d073fbf/docs/WRITE-AN-APPLET.md) at e467a04; a bundle is still called an "app" there. Before: [the kit](/docs/build/reference/kit/).*
+*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/e467a048cb40aa920f187e816975c2075d073fbf/docs/WRITE-AN-APPLET.md) at e467a04; a bundle is still called an "app" there. Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/).*
 
 ## Make it look like Parachute
 
@@ -176,7 +176,7 @@ Then make it the home: write the settings note in the home vault (`Parachute/Set
 The next time the app starts, it opens on Home and shows its card; once the person taps Allow, it opens there by itself.
 They can also long-press it in the list and tap **Open on start**, and pin it first on the bar.
 
-Two home applets ship with the app, in `applets/`: `home` (Parachute's own Home, the starter: a line into `Inbox/`, the
+Two home applets ship with the app, in `applets/`: `home` (Parachute Simplified's starter: a line into `Inbox/`, the
 newest notes, the pins) and `today` (for a person with rooms and a journal: what wants you in your rooms (an open ask, or
 a line that names you since you last read or wrote there, by the read state Rooms keeps), the latest from one key,
 today's journal and a line for it; it reads again each time it is shown; `--set relay=… --set uni=<hex key>`). `app.open` also takes an applet
