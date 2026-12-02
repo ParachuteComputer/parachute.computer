@@ -1,6 +1,6 @@
 ---
 title: "Start on Parachute Cloud"
-nav: "Start here"
+nav: "Five-minute guide"
 summary: "Five minutes: an account, a vault, and your AI connected. Free in the open beta."
 door: use
 order: 1
