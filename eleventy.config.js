@@ -140,9 +140,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("CNAME");
   eleventyConfig.addPassthroughCopy("assets/**/*");
   eleventyConfig.addPassthroughCopy("archive/**/*");
-  // Parachute as an app on Techne: its client metadata, which every sign-in to Techne names as client_id (the
-  // app's src/applet/techne.ts PARACHUTE_CLIENT_ID). Served as it is; GitHub Pages names it application/json.
-  eleventyConfig.addPassthroughCopy("techne/client-metadata.json");
+  // Parachute as an app on Techne: its client metadata, which every sign-in to Techne names as client_id, one file
+  // per Techne instance (techne.computer, and its staging under staging/), each made by the app's
+  // tools/techne-client-metadata.ts. Served as they are; GitHub Pages names them application/json.
+  eleventyConfig.addPassthroughCopy("techne/**/client-metadata.json");
   // Curl-able install scripts (served verbatim, e.g. /install/digitalocean.sh).
   // NB: /install/index.html is a redirect (_data/redirects.json, redirects.njk)
   // — passthrough files and that page land in the same dir without colliding.

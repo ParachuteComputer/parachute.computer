@@ -1,0 +1,22 @@
+{
+  "client_id": "https://parachute.computer/techne/staging/client-metadata.json",
+  "client_name": "Parachute",
+  "client_uri": "https://parachute.computer",
+  "logo_uri": "https://parachute.computer/icon-512.png",
+  "tos_uri": "https://parachute.computer/terms/",
+  "policy_uri": "https://parachute.computer/privacy/",
+  "application_type": "native",
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "redirect_uris": [
+    "computer.parachute:/techne/callback"
+  ],
+  "scope": "atproto rpc:social.scenius.getProfile?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:pub.techne.draft.query.listRecords?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:pub.techne.draft.query.getRecords?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:pub.techne.draft.query.countRecords?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:social.scenius.listCirclePosts?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:social.scenius.getCircleThread?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:social.scenius.listCircleProfiles?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:social.scenius.createCirclePost?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:social.scenius.deleteCirclePost?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview rpc:social.scenius.offerConnection?aud=did:plc:3kq2zbktb5riq7mof3noi5n7%23atproto_appview space:pub.techne.draft.space.circle?authority=*",
+  "token_endpoint_auth_method": "none",
+  "dpop_bound_access_tokens": true
+}
