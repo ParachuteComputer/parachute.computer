@@ -2,7 +2,7 @@
 
 > The applet record in full: the manifest, what it opens, its servers, its signals.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/reference/applet.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/reference/applet.md
 
 *Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md) at f09dfb3; a bundle is still called an "app" there. The short version: [Make an applet](https://parachute.computer/docs/v/0.8/build/make-an-applet.md). Next: [the code](https://parachute.computer/docs/v/0.8/build/reference/code.md).*
 

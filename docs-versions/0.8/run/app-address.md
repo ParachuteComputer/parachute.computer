@@ -2,9 +2,7 @@
 
 > Advanced. After your AI makes or changes something, it hands you a link into your own Parachute app. Parachute Cloud knows where that is; your own server may need `server.app_origin`.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/run/app-address.md
-
-**Next release:** Links from an AI into the Parachute app come with the Parachute release after 0.9.0-pre.2 (parachute-core #181). Until then a write's reply carries no link. Parachute Cloud gets them when it moves to that release.
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/run/app-address.md
 
 After a connected AI creates or changes a record or an applet, its reply carries a ready link, and the AI gives it to
 you. The link opens the thing in your own Parachute app, in a browser:

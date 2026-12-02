@@ -2,7 +2,7 @@
 
 > Whole applets the Parachute app runs as written: a list you add to and tick, a dashboard with a drawer, a form that logs records.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/applet-examples.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/applet-examples.md
 
 *On a 0.8 server:* write the same records with `create-note`: `content` for `body`, `metadata` for `fields`.
 
@@ -312,5 +312,5 @@ Longer ones from the app's own guide (recipe cards, a home applet, an area with 
 ---
 
 For people: https://parachute.computer/docs/build/applet-examples/ · All pages: https://parachute.computer/llms.txt · Search: https://parachute.computer/docs/index.json
-Checked against the code: copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at 18f180d (appletExamples; pull request 201, not in a release yet), the text its pages-and-applets skill and its docs tool hand an AI from that release on; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)
+Checked against the code: copied by scripts/docs-sync.mjs from parachute-core packages/vault/core/src/build-recipes.ts at 18f180d (appletExamples; pull request 201, in 0.9.0), the text its pages-and-applets skill and its docs tool hand an AI from that release on; each example passes the app's manifest check, its transpile and its design rules with no finding (npm run docs:check-applet)
 

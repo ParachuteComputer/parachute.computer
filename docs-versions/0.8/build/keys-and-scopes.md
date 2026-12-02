@@ -2,7 +2,7 @@
 
 > Every connection reaches one vault at one level: read, write or admin. Keys for scripts are made the same way.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/keys-and-scopes.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/keys-and-scopes.md
 
 A connection to a vault (an AI app, a script, the Parachute app) holds a **scope**: `vault:<name>:<level>`.
 

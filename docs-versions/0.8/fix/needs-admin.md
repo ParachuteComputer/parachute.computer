@@ -2,7 +2,7 @@
 
 > Your AI was refused with `insufficient_scope`, `skill_needs_admin`, `tag_scope_violation` or `unknown_tool`: it asked for more than you gave it. What admin is, and how to give it, or not.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/fix/needs-admin.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/fix/needs-admin.md
 
 Every AI connection to a vault has one of three levels, chosen by you on the approval page when it connects:
 

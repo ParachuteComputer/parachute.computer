@@ -2,7 +2,7 @@
 
 > For a practice: your clients, a note for each session, and what you agreed to follow up, each with a template, and a view of open follow-ups. The pack Parachute's app adds with one tap.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/packs/clients.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/packs/clients.md
 
 Clients, a note for each session, and the follow-ups you or a client agreed to. For a coach, a tutor, a therapist, anyone who sees the same people over time. Each has a template (a session starts with How they are, Notes, Agreed and Next time), and the follow-ups have a saved view of the open ones, by client.
 

@@ -2,7 +2,7 @@
 
 > Books you want to read, are reading and have read, with a template for notes and a view of what you're reading now. The pack Parachute's app adds with one tap.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/packs/reading.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/packs/reading.md
 
 Books you want to read, are reading and have read, with the author, a rating and when you finished. A new book starts with Why I picked it, Notes and Quotes, and a saved view shows what you're reading now.
 

@@ -2,7 +2,7 @@
 
 > A type names a kind of record and its fields. Make one before you write records of a new kind.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/make-a-type.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/make-a-type.md
 
 *On a 0.8 server:* `manage-types` is `update-tag` (the same `tag`, `description`, `fields`, `parent_names`), `list-types` is `list-tags`, and `create-record` is `create-note` (types go in `tags`, fields in `metadata`).
 

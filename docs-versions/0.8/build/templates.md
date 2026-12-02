@@ -2,7 +2,7 @@
 
 > A template starts one record; a pack adds types, templates and saved views. Apply a pack so that applying it again changes nothing.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/templates.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/templates.md
 
 Two words. A **template** starts one record. A **pack** adds a set to a vault: types with their fields, a template for each, saved views. The person's app applies Parachute's own packs with one tap (Vault → **Add a pack**). You apply the same packs, by the same rule, when the person asks ("set me up with the core types"), or when their first words fit one: a new vault starts with no types, so someone starting a reading list or keeping a practice's clients gets the pack made for it.
 

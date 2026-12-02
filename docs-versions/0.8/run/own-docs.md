@@ -2,9 +2,7 @@
 
 > Advanced. Your server's AI reads these pages from parachute.computer for its version. Serve your own copy, or turn it off, with `docs.base_url`.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/run/own-docs.md
-
-**Next release:** The docs tool's base_url setting comes with the Parachute release after 0.9.0-pre.2 (core's docs tool, T-476). Until then the tool, where a server has it, reads parachute.computer.
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/run/own-docs.md
 
 An AI connected to your server has a `docs` tool. It reads these pages, for your server's version, from
 parachute.computer, and a refusal points it at the page with the fix. Your server also reads

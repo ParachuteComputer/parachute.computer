@@ -2,18 +2,18 @@
 
 > One program, `parachute`, runs your vaults on a Mac or a Linux box. Install it, make a vault, sign in.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/run/self-host.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/run/self-host.md
 
 Parachute is one program, `parachute` (npm package `@openparachute/core`, source [parachute-core](https://github.com/ParachuteComputer/parachute-core)). It is the server the app and your AI talk to, and it holds your vaults.
 
 ## Install
 
 - **One line, on a fresh Linux box or a Mac:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash`. It installs Parachute 0.9, starts it and, on a Linux box with a public address, sets up HTTPS. Then open the address it prints.
-- **With npm** (needs Bun 1.4 or newer): `npm i -g @openparachute/core@beta`, then `parachute init` (`@latest` once 0.9.0 is out).
+- **With npm** (needs Bun 1.4 or newer): `npm i -g @openparachute/core`, then `parachute init`.
 - **A release bundle** with its own Bun: download `parachute-core-<version>-<platform>.tar.gz` and `SHA256SUMS` from [the releases](https://github.com/ParachuteComputer/parachute-core/releases), check, unpack, run `bin/parachute install`.
 - **An AI doing it for you:** give it the [install runbook](https://parachute.computer/install.md). It is written for an agent, with nothing to type by hand.
 
-**Which version.** This page is 0.9, where notes are records and tags are types. The one line installs the newest 0.9 (a pre-release until 0.9.0 ships), and on a box that already runs 0.8 it keeps 0.8: moving that box is [its own step](#from-08-to-09). npm's `@latest` is still 0.8 until then ([releases](https://github.com/ParachuteComputer/parachute-core/releases)).
+**Which version.** This page is 0.9, where notes are records and tags are types. The one line installs the newest 0.9, and on a box that already runs 0.8 it keeps 0.8: moving that box is [its own step](#from-08-to-09). To keep a 0.8 box on 0.8 by hand: `bun add -g @openparachute/core@~0.8.0`.
 
 **On 0.8**
 
@@ -62,8 +62,8 @@ Advanced: [your own copy of the docs](https://parachute.computer/docs/v/0.8/run/
 
 A re-run of the one line leaves a 0.8 box on 0.8. To move it:
 
-1. **Try it on a copy first**, while 0.8 keeps serving: `bunx @openparachute/core@beta upgrade --check`. It changes nothing, and it lists your busy plain tags (on 20 or more notes) with the call that makes one a type.
-2. **Move:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash -s -- --channel beta` (`--channel latest` once 0.9.0 is out). Or by hand: `parachute stop`, `bun add -g @openparachute/core@beta`, `parachute start`; 0.9 won't take the step while 0.8 still serves the home. Its first start backs the home up beside it (`parachute-upgrade/`) before it serves.
+1. **Try it on a copy first**, while 0.8 keeps serving: `bunx @openparachute/core@latest upgrade --check`. It changes nothing, and it lists your busy plain tags (on 20 or more notes) with the call that makes one a type.
+2. **Move:** `curl -fsSL https://parachute.computer/install/parachute.sh | bash -s -- --channel latest`. Or by hand: `parachute stop`, `bun add -g @openparachute/core@latest`, `parachute start`; 0.9 won't take the step while 0.8 still serves the home. Its first start backs the home up beside it (`parachute-upgrade/`) before it serves.
 3. **What changes:** notes are records and tags with fields are types; every other tag stays a tag, and every query finds what it found. AIs connected on 0.8 keep working on the old tool names, and old commands still run and say what replaced them (`parachute changes`).
 4. **The way back:** stop the server (`parachute stop`), then `parachute upgrade --rollback`. It keeps every write (0.9 moves no schema number) and says what to put back; on an npm or bun install that is `bun add -g @openparachute/core@0.8`, then `parachute start`. Details: [UPGRADE-0.9.md](https://github.com/ParachuteComputer/parachute-core/blob/main/docs/UPGRADE-0.9.md).
 

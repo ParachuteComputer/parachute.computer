@@ -2,7 +2,7 @@
 
 > One record says what the app shows: which applets, which are pinned, which opens first.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/make-a-bundle.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/make-a-bundle.md
 
 *On a 0.8 server:* `create-note`, with `metadata.app` for `fields.app`.
 

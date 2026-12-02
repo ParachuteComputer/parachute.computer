@@ -2,7 +2,7 @@
 
 > People, projects, meetings and tasks, linked to each other, each with a template, and a view of open tasks. The pack Parachute's app adds with one tap.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/packs/core-types.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/packs/core-types.md
 
 People, projects, meetings and tasks, linked to each other. Each has a template (a meeting starts with Attendees, Notes, Decisions and Actions), and tasks have a saved view of the open ones.
 

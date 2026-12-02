@@ -2,7 +2,7 @@
 
 > One address for whatever AI you use: paste it into any app that takes an MCP connector. Tested end to end in Claude; ChatGPT and local-model apps not as far yet.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/use/connect-your-ai.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/use/connect-your-ai.md
 
 Whatever AI you use, connecting is the same: give it your vault's address.
 

@@ -2,7 +2,7 @@
 
 > Everything the MCP tools do is also plain HTTP, for a script, a cron job or your own app.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/scripts.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/scripts.md
 
 Every vault answers REST at `<server>/vault/<vault>/api/`, with a key as `Authorization: Bearer <key>` ([make one](https://parachute.computer/docs/v/0.8/build/keys-and-scopes.md)). On Parachute Cloud the server is `https://my.parachute.computer`.
 

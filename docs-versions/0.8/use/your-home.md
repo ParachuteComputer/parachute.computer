@@ -2,7 +2,7 @@
 
 > What the app shows is a bundle, one record in your home vault, which you and your AI can change. A new person has none until they pin something.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/use/your-home.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/use/your-home.md
 
 The Parachute app is thin. It holds your key and your sign-ins, and shows what your vault tells it to: which applets you have, which are pinned on the bar, and which one opens first. That choice is a **bundle**: one record in your home vault.
 

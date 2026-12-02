@@ -2,7 +2,7 @@
 
 > Build from the kit's parts and the applet feels like the rest of the app: calm, quick, nothing jumping. The short rules, for you and your AI.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/make-it-feel-good.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/make-it-feel-good.md
 
 An applet built from the kit's parts (`Page`, `List`, `Field`, `Button`, `Drawer`, `toast` and the rest) already feels
 like the rest of Parachute. A place scrolls, as any phone app's screen does, and a line to write in is pinned at its

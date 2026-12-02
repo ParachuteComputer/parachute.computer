@@ -2,7 +2,7 @@
 
 > Create, find and change records over MCP, without overwriting what someone else changed.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/write-records.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/write-records.md
 
 *On a 0.8 server:* the tools are `create-note`, `query-notes`, `update-note`, `delete-note`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.
 
@@ -41,7 +41,7 @@ update-record { "id": "Books/Piranesi", "fields": { "status": "done" }, "if_upda
 
 ## Give the person its link
 
-After you create or change a record, the reply carries `link` (from the release after 0.9.0-pre.2): its address in the person's own Parachute app. Give it to them as it is; never build one.
+After you create or change a record, the reply carries `link`: its address in the person's own Parachute app. Give it to them as it is; never build one.
 
 ```json
 { "id": "01KA…", "path": "Books/Piranesi", "link": "https://my.parachute.computer/v/home/n/01KA…",
@@ -66,5 +66,5 @@ The tool list is short on purpose. `vault-info { "help": "query-records" }` retu
 ---
 
 For people: https://parachute.computer/docs/build/write-records/ · All pages: https://parachute.computer/llms.txt · Search: https://parachute.computer/docs/index.json
-Checked against the code: parachute-core MCP on 0.9.0-pre.1 (tools/list descriptions of query-records, create-record, update-record, delete-record); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet)
+Checked against the code: parachute-core MCP on 0.9.0-pre.1 (tools/list descriptions of query-records, create-record, update-record, delete-record); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; in 0.9.0)
 

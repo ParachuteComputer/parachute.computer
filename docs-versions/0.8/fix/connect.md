@@ -2,7 +2,7 @@
 
 > The connector says it can't reach Parachute, sign-in goes round in a loop, or your AI doesn't see your vault. What each means and the fix, as we've seen them in Claude.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/fix/connect.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/fix/connect.md
 
 Start with the address. It ends in `/mcp`, with nothing after it:
 
@@ -31,7 +31,7 @@ It connected at **Read only**. Remove the connector and add it again, and on the
 
 ## It says Parachute refused it
 
-Each refusal names its reason (`error_type`), and from the next release the page with the fix (`docs`): [It needs admin](https://parachute.computer/docs/v/0.8/fix/needs-admin.md), [A type or field isn't there](https://parachute.computer/docs/v/0.8/fix/unknown-type.md), [A file is too big](https://parachute.computer/docs/v/0.8/fix/file-too-large.md), and [every refusal](https://parachute.computer/docs/v/0.8/fix/refusals.md).
+Each refusal names its reason (`error_type`), and from 0.9.0 the page with the fix (`docs`): [It needs admin](https://parachute.computer/docs/v/0.8/fix/needs-admin.md), [A type or field isn't there](https://parachute.computer/docs/v/0.8/fix/unknown-type.md), [A file is too big](https://parachute.computer/docs/v/0.8/fix/file-too-large.md), and [every refusal](https://parachute.computer/docs/v/0.8/fix/refusals.md).
 
 ## Claude doesn't see a new skill, or an edited one
 

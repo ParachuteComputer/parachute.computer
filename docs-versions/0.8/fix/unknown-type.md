@@ -2,7 +2,7 @@
 
 > Your AI asked for a type the vault doesn't have, used a plain tag as a type, or wrote a field that doesn't fit. How to tell which, and the fix.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/fix/unknown-type.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/fix/unknown-type.md
 
 A **type** says what a record is (`book`, `task`, `person`) and which fields it has. Your AI learns the vault's types
 when it connects (`list-types`, and the `vault-guide` skill where skills work). When it guesses a name instead, one of

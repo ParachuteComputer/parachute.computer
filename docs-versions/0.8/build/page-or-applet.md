@@ -2,9 +2,9 @@
 
 > Two ways to give someone a screen over their records: a live page in the chat (an artifact) or an applet in the Parachute app. How to choose, and the recipe for each.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/page-or-applet.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/page-or-applet.md
 
-*On a 0.8 server:* the tools are `create-note`, `update-note` and `query-notes` (`content` for `body`, `metadata` for `fields`). *On 0.8 and 0.9.0-pre.2:* there is no `pages-and-applets` skill or `applet_manifest` warning yet (they come with the next release; Parachute Cloud has both), so give your AI this page, and don't read a reply without a warning as proof an applet will run.
+*On a 0.8 server:* the tools are `create-note`, `update-note` and `query-notes` (`content` for `body`, `metadata` for `fields`). *On 0.8, 0.9.0-pre.1 and pre.2:* there is no `pages-and-applets` skill or `applet_manifest` warning (they come with 0.9.0), so give your AI this page, and don't read a reply without a warning as proof an applet will run.
 
 There are two ways to give someone a screen over their records. Both read and write the same records, so choosing one never locks them in.
 
@@ -52,5 +52,5 @@ If a write leaves the record in a shape the app can't run, the reply carries a w
 ---
 
 For people: https://parachute.computer/docs/build/page-or-applet/ · All pages: https://parachute.computer/llms.txt · Search: https://parachute.computer/docs/index.json
-Checked against the code: parachute-core pull request #180 (not in a release yet): packages/vault/core/src/build-recipes.ts (the text an AI is given: the pages-and-applets skill and the docs tool's own copy), core/src/applet-record.ts (the warning), contracts/suites/door/skills.test.ts and applets.test.ts; runs of 2026-11-28 on a test vault: claude.ai (it loaded the skill, made an applet, changed it in a second chat, and built a live page) and Claude Code with Haiku and Sonnet (five asks; every applet passed the app's checker and ran in the Parachute app after Allow)
+Checked against the code: parachute-core pull request #180 (in 0.9.0): packages/vault/core/src/build-recipes.ts (the text an AI is given: the pages-and-applets skill and the docs tool's own copy), core/src/applet-record.ts (the warning), contracts/suites/door/skills.test.ts and applets.test.ts; runs of 2026-11-28 on a test vault: claude.ai (it loaded the skill, made an applet, changed it in a second chat, and built a live page) and Claude Code with Haiku and Sonnet (five asks; every applet passed the app's checker and ran in the Parachute app after Allow)
 

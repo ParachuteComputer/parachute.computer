@@ -17,7 +17,7 @@ A **skill** is a record of type `skill`. Its body is instructions, its `descript
 <details>
 <summary>Where this works today</summary>
 
-- Parachute's two skills come with the next release (Parachute Cloud has both); a 0.8 or 0.9.0-pre.2 server of your own serves only your own skills.
+- Parachute's two skills come with 0.9.0 (and 0.9.0-pre.3); a 0.8, 0.9.0-pre.1 or pre.2 server of your own serves only your own skills.
 - Skills over MCP in Claude Code: Anthropic is rolling it out. It is on by default for Pro, Max and Ultra; on Team an owner turns it on, and a server you add yourself stays off there unless an admin allows it; Enterprise is coming. `claude -p` gets no skills.
 - Asked for an applet (2026-11-28), claude.ai loaded `pages-and-applets` and its applet recipe by itself.
 

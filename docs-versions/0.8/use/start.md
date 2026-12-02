@@ -2,7 +2,7 @@
 
 > Five minutes: an account, a vault, and your AI connected. Free in the open beta.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/use/start.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/use/start.md
 
 A **vault** is where Parachute keeps what you and your AI write. Any AI you connect reads and writes it, so what you
 tell one, the others know. Three steps on **Parachute Cloud**, where we run the server

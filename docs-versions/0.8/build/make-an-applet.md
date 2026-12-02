@@ -2,7 +2,7 @@
 
 > An applet is one record: a manifest in its fields, TSX in its body. Write it, and the person allows it on its card.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/make-an-applet.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/make-an-applet.md
 
 *On a 0.8 server:* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
 
@@ -173,5 +173,5 @@ The applet reference, copied from the app's own guide: [the record](https://para
 ---
 
 For people: https://parachute.computer/docs/build/make-an-applet/ · All pages: https://parachute.computer/llms.txt · Search: https://parachute.computer/docs/index.json
-Checked against the code: "Change one": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet); "Make it look like Parachute": copied from parachute-core at 18f180d (build-recipes.ts appletLook; not in a release yet) by `npm run docs:sync -- recipes`
+Checked against the code: "Change one": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; in 0.9.0). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet); "Make it look like Parachute": copied from parachute-core at 18f180d (build-recipes.ts appletLook; not in a release yet) by `npm run docs:sync -- recipes`
 

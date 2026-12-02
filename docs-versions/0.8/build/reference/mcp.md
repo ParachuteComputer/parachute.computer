@@ -2,7 +2,7 @@
 
 > Every tool the Parachute MCP lists, with what it needs and every parameter. Generated from a running server.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/reference/mcp.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/reference/mcp.md
 
 The tools a connection sees depend on its level ([Keys](https://parachute.computer/docs/v/0.8/build/keys-and-scopes.md)). Descriptions are the server's own words; the parameter tables come from `vault-info { "help": "<tool>" }`.
 

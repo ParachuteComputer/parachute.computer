@@ -2,7 +2,7 @@
 
 > Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/build/components.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/components.md
 
 *Made from the kit itself, in the app's repository, where a part can't be in the kit and missing from this list.*
 

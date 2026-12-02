@@ -2,7 +2,7 @@
 
 > `conflict`, `precondition_required` or `transition_conflict`: the record changed after your AI read it, so nothing was overwritten. Read it again and redo the change.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/fix/conflict.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/fix/conflict.md
 
 You, another AI or a live page changed the record between your AI reading it and writing it. Parachute refused the
 write rather than lose the other change. Nothing was changed.

@@ -2,7 +2,7 @@
 
 > We run the server; your vaults are yours to export. Sign up with an email.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/run/cloud.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/run/cloud.md
 
 **Cloud runs the 0.9 engine.** Its MCP tools have the record names (`create-record`, `query-records`, `update-record`, `manage-types`), REST is `/api/records`, and it has the `docs` tool and the built-in skills. The 0.8 note names and `/api/notes` still work there, and go in 1.0. The [build pages](https://parachute.computer/docs/build/) use 0.9's words; each says the 0.8 name where it differs, for a 0.8 server of your own.
 

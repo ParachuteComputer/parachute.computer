@@ -2,7 +2,7 @@
 
 > Claude can store a small file in one call, about 20 KB in practice. For anything bigger, put it in from the app, or let Claude's sandbox reach your Parachute. And when Claude can't read a file that's there.
 
-**Parachute 0.8:** Written for 0.9, which Parachute Cloud runs. Where 0.8 differs (note tools and /api/notes instead of record tools and /api/records), the page says so. Latest: https://parachute.computer/docs/fix/file-too-large.md
+**Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/fix/file-too-large.md
 
 ## In a chat with Claude
 
