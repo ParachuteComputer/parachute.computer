@@ -66,7 +66,11 @@ for (const f of files.filter(LIVE)) {
     for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       let href = m[1].replace(/&amp;/g, "&");
       // an anchor on the same page lands on one of its ids
-      if (href.startsWith("#")) { const id = decodeURIComponent(href.slice(1)); if (id && !idsIn(f).has(id)) fail(`${f}: no ${href} on the page`); continue; }
+      if (href.startsWith("#")) {
+        let id; try { id = decodeURIComponent(href.slice(1)); } catch { fail(`${f}: ${href} is not a valid anchor`); continue; }
+        if (id && !idsIn(f).has(id)) fail(`${f}: no ${href} on the page`);
+        continue;
+      }
       if (/^(mailto|tel|javascript|data):/.test(href)) continue;
       if (!href.startsWith("/") && !href.startsWith(ORIGIN)) {
         if (/^[a-z]+:/i.test(href)) continue;

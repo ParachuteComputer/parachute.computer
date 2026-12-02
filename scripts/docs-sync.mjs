@@ -142,12 +142,17 @@ async function applet() {
   ];
   // the guide links its own headings (`#links`); once cut, a heading may be on another page, so such a link goes there
   // (the ids as the site gives them, eleventy.config.js)
-  const slug = (t) => t.replace(/`/g, "").toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replace(/ /g, "-");
+  const slug = (t) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/`/g, "").toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replace(/ /g, "-");
+  const prose = (t) => t.replace(/```[\s\S]*?```/g, ""); // a `# comment` in a code block is no heading
   const sections = pages.map(([file, , , , , from, to]) => [file, cut(from, to)]);
-  const home = {};
-  for (const [file, section] of sections) for (const m of section.matchAll(/^#+ (.+)$/gm)) home[slug(m[1])] ??= file;
+  const ids = new Map(sections.map(([file, section]) => [file, new Set([...prose(section).matchAll(/^#+ (.+)$/gm)].map((m) => slug(m[1])))]));
+  const homeOf = (id, file) => ids.get(file).has(id) ? file : sections.map(([f]) => f).find((f) => ids.get(f).has(id));
   for (const [i, [file, title, summary, order, nav, , , links]] of pages.entries()) {
-    const section = sections[i][1].replace(/\]\(#([^)\s]+)\)/g, (m, id) => home[id] && home[id] !== file ? `](/docs/build/reference/${home[id]}/#${id})` : m);
+    // outside code blocks (a fence is kept as it is)
+    const section = sections[i][1].split(/(```[\s\S]*?```)/).map((part, k) => k % 2 ? part : part.replace(/\]\(#([^)\s]+)\)/g, (m, id) => {
+      const home = homeOf(id, file);
+      return home && home !== file ? `](/docs/build/reference/${home}/#${id})` : m;
+    })).join("");
     const text = front({ title, summary, door: "build", order, nav, checked: `copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at ${sha.slice(0, 7)}` }) + note(links) + section;
     if (text.length > 40000) throw new Error(`${file}.md is ${text.length} characters: too long for one tool result; cut it again`);
     writeFileSync(join(OUT, `${file}.md`), text);
