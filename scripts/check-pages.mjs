@@ -246,6 +246,10 @@ for (const width of [320, 390, 1280]) {
       await page.locator(".see-loop").click();
       await page.waitForFunction(() => { const v = document.querySelector(".see-loop"); return !v.paused && v.currentTime > 0.2; }, null, { timeout: 8000 });
     }
+    // Start goes to the sign-up, not to a docs page (T-476: Aaron's Start kept landing on the guide)
+    for (const sel of [".site-nav a.btn-primary", ".hero-actions a.btn-primary"])
+      expect(await page.locator(sel).getAttribute("href") === "https://my.parachute.computer/", `${sel} doesn't go to the Cloud sign-up`);
+    expect(await page.locator(".hero-actions a.link-arrow").getAttribute("href") === "/docs/run/self-host/", "self-host isn't beside Start");
     const hrefs = await page.locator(".home-start .steps a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     for (const h of ["https://my.parachute.computer", "/docs/run/self-host/", "/docs/use/connect-your-ai/", "/docs/use/start/"])
       expect(hrefs.includes(h), `Start has no link to ${h}`);

@@ -12,7 +12,9 @@ this file only carries what the repo can't tell you.
   US timezones — the off-by-one is silent and only visible on the rendered site.
 - **One layout, one nav** (`_includes/base.njk`), the homepage included (since T-476; the
   2026-07 self-contained landing is archived at `archive/home-v2/`). The nav is four plain words (Docs, Pricing,
-  Blog, GitHub) and Start free; the docs' four doors are on `/docs/` and beside every docs page.
+  Blog, GitHub) and Start free, which goes straight to the Cloud sign-in at `https://my.parachute.computer/` (where
+  a new email makes an account), as does the homepage's main button; the five-minute guide (`/docs/use/start/`) is linked from the
+  homepage's Start steps, the docs page and the footer; the docs' four doors are on `/docs/` and beside every docs page.
 - **The pages a newcomer reads stay light** (the homepage had grown to several times the old one's length and read as heavy; a
   person should get the information without being buried in it). The homepage shows the product instead of describing it: one sentence
   and a stage where three AIs take turns over one vault (`index.njk`, `assets/home-loop.js`), then three real
