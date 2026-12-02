@@ -139,3 +139,43 @@ Built in the prototype: **bold**. The rest is the plan.
 The picture page replaces the layer table's job as the place that explains the pieces (how-it-works keeps the walk).
 "Your first applet" replaces make-an-applet as the person's entry; make-an-applet stays as the AI's recipe. No new
 mechanism: reference grouping reuses the existing Guides/Reference split, widened from `reference/` to a list.
+
+## 4. Built, and walked again (12-02, after Aaron's yes to the nine calls)
+
+Aaron said yes to all nine leans. Built on top of the prototype: Connect your AI (step one generic, one plain "Works"
+line per app, the dated test record in `checked`, Claude's screens beside its menu, own-server words in the fine
+print); Live pages (the person's half first; the rules and the template in a fold, still at `use/claude-artifacts`
+because core's docs tool and its contract test read the template there, so it did not move to Build's reference);
+A page or an applet (the AI's rule in a fold); How it works (the table points to the picture; written to "you"); the
+version patches at the end of every page; the pack's shelf words everywhere; the Build guides that told an AI what to do
+now say what your AI does; a light pass on the Use guides. Follow-ups: the form contradiction and `fields.app` are
+written for today's app with one next-release line (today's `main` has 7 words and no form submit; `next` has 12 and
+forms); the Components "Older apps" pointer was already fixed upstream (it links the app's guide, which has the
+section); the generated applet reference now says it describes the next release and that today's app is level 1.
+
+**The re-walk.** Same three readers and the control, with prompts rebuilt from §1's method (the original transcripts
+weren't reachable), run on `main` (before) and on this branch (after), each a fresh model reading only the built site.
+
+| Run | Maya | Dev | Sam | Total |
+|---|---|---|---|---|
+| main, first run | 15 | 16 | 16 | 47 |
+| main, second run | 29 | 25 | 20 | 74 |
+| branch, before the re-walk fixes | 28 | 17 | 15 | 60 |
+| branch, final | 14 | 17 | 18 | 49 |
+
+The same site walked twice gave 47 and 74, so a single count says little; the study's 72 used other prompts. What
+moved is clearer than the totals:
+
+- **Dev**: on `main` both runs named the same worst place, "mark read" answered both ways (How it works vs Make an
+  applet) and the pack's shelf words not matching the example. On the branch the answer is one ("not in today's app;
+  from the next release"), said right after the ask; the shelf words match. His walks still want a picture of the card.
+- **Sam**: on `main` his four questions were answered partly, partly, partly, not, all from the reference. On the
+  branch: answered, partly, answered, answered, from one guide. Left: no way for an applet to summarise (no model of its
+  own), whether an applet runs unattended, the Techne method table and how to find a circle's id are off-site.
+- **Maya**: the ChatGPT test log and the self-host words inside her steps are gone. Left: ChatGPT has no menu path
+  (not walked step by step: it says so in `checked`), "MCP connector" on the homepage, and How it fits reads as builder
+  material to her.
+- **The control** (a fresh AI, docs only): first applet 75% on today's app for everything but the tap, which it now
+  knows fails today (5%), and 75–80% on the next release; Buzz + Techne 3–5% on today's app (correctly: Techne is in
+  the next release and a browser can't sign), 40–45% on the next release, against 10% in the study. Its guesses left:
+  the relay event's shape, whether `access: []` is valid, the room and circle ids.
