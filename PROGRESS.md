@@ -4,4 +4,4 @@
 - [x] Causes with counts, proposal, outline
 - [x] Pages: how-it-fits (new), first-applet (new), other-services (new), start (revised), how-it-works (contradiction fixed), reference grouping
 - [x] CONVERSATION.md, WALKTHROUGH.md
-- [ ] Prototype on :8444: this sandbox can't see ~/.local/share/uni/videos; prefixed build left for Uni to copy
+- [x] Prototype built + tested under its prefix; humandocs-355041f.tar.gz in the worktree. Copy to ~/.local/share/uni/videos/ is for Uni (this sandbox cannot see that folder)
