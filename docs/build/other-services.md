@@ -72,8 +72,11 @@ The **Rooms** applet that comes with the app is a whole one: read state, picture
   "at": "https://techne.computer/",
   "can": ["read", "post"],
   "circles": [{ "id": "did:plc:<the circle's id>", "name": "Garden circle" }]
-}
+},
+"needs": 8
 ```
+
+`needs` (beside `applet`) makes an app too old for Techne say "Update Parachute" instead of failing at the first call.
 
 ```tsx
 import { techne } from "parachute";

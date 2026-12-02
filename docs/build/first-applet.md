@@ -88,7 +88,7 @@ export default function ReadingList() {
   const markRead = async (b: Book) => {
     // today's app refuses a write with fields (bad_params): say so rather than doing nothing
     try { await vault.updateRecord(b.id, { if_updated_at: b.updatedAt, fields: { status: READ } }); }
-    catch { toast("Couldn't mark it read here. Ask your AI to move it.", { error: true }); }
+    catch { toast("Couldn't mark it read here. Ask your AI to.", { error: true }); }
     await load();
   };
   const title = (b: Book) => b.path.replace("Books/", "");

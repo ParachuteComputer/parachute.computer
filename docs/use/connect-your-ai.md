@@ -25,15 +25,17 @@ That is Parachute Cloud's, the same for every account.
 - **Claude.** In a chat, press **+**, then **Plugins › Manage plugins › Add › Add custom connector**. Name it
   `Parachute`, paste the address, press **Continue**, then **Add**. Works.
 - **ChatGPT.** Add it in ChatGPT's settings (it may call it a plugin or an app; its menus change), then set its
-  permission to **Allow read-only tools**, so it reads without asking each time (it still asks before it saves). Works.
-  One known gap, only on a server of your own still on Parachute 0.8: it can't read one note by its name.
+  permission to **Allow read-only tools**, so it reads without asking each time (it still asks before it saves). Works
+  on a server of ours; not yet tried on Parachute Cloud. On a server of your own still on Parachute 0.8 it can't read
+  one note by its name.
 - **Local-model apps.** Use an app that speaks MCP and a model that can call tools. Add an MCP server over HTTP: one
   vault's own address, with a [key](/docs/build/keys-and-scopes/). Works this way; signing in from a local app is
   untried.
 - **Claude Code, Codex, Cursor and others.** The same address, as an MCP server over HTTP. In Claude Code,
   `claude mcp add --transport http parachute https://my.parachute.computer/mcp`, then `/mcp` to sign in. Claude Code
   and Codex work.
-- **More than one AI.** Each gets the same records, so what one writes the other can read.
+- **More than one AI.** Each gets the same records. We haven't yet recorded a run of one AI writing while another
+  reads.
 
 In Claude, step by step:
 
