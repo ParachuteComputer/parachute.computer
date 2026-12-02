@@ -165,9 +165,15 @@ await check("connect: one flow for any AI, with notes for some apps one tap away
   expect((await page.getByRole("tab").count()) === 0, "there are tabs: the page is one flow");
   // the notes are folded, and say how far each app is tested
   const notes = page.locator(NOTES);
-  expect(!(await notes.getByText("Tested end to end").isVisible()), "the notes are open before anyone asked");
+  expect(!(await notes.locator("li").first().isVisible()), "the notes are open before anyone asked");
   await notes.locator("summary").click();
-  for (const level of ["Tested end to end", "Still testing", "Works in our runs"]) expect(await notes.getByText(level).isVisible(), `the notes don't say "${level}"`);
+  // one plain line per app on how well it works (T-476: the dated test records are in the page's `checked`, not here)
+  for (const app of ["Claude.", "ChatGPT.", "Local-model apps."]) {
+    const line = notes.locator("li", { has: page.locator("strong", { hasText: app }) }).first();
+    expect(await line.isVisible(), `the notes have no line for ${app}`);
+    expect(/\bWorks\b/.test(await line.innerText()), `the notes don't say how well ${app} works`);
+  }
+  expect(await notes.locator("img").count() >= 3, "the screens aren't in the notes");
   expect(!errors.length, errors[0]);
   await close();
 });
@@ -199,7 +205,7 @@ await check("connect: a bad #fragment harms nothing, and without script the note
   await bad.close();
   const { page, close } = await open(CONNECT, { javaScriptEnabled: false });
   await page.locator(NOTES + " summary").click();
-  expect(await page.locator(NOTES).getByText("Still testing").isVisible(), "the notes don't open without script");
+  expect(await page.locator(NOTES).locator("li").first().isVisible(), "the notes don't open without script");
   await close();
 });
 
