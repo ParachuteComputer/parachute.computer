@@ -98,9 +98,10 @@ use instead, its props and an example. Whole applets to copy from: [Three applet
 
 | They ask for | Build it with |
 |---|---|
-| a status tag, a coloured label, a pill | The status as a word: a row's `aside` ("Active"), or `under` for the one that wants them ("Overdue"). The kit has no pill, and colour alone never carries meaning. |
-| big numbers, a dashboard | `<div className="pa-grid">` of a few `<Card title="Overdue">`, the figure inside; then the `List`. |
-| a progress bar | Words (`aside: "3 of 5"`) and `<Days inline counts={…} />` in the row's `meta`. The kit has no bar. |
+| a status tag, a coloured label, a pill | `<Tag>Active</Tag>` in a row's `meta` or `aside`; `<Tag wants>Overdue</Tag>` for the one that wants them. A tag is always a word: colour alone never carries meaning. |
+| big numbers, a dashboard | `<div className="pa-grid">` of a few `<Figure label="Overdue" value={1} />`; then the `List`. |
+| a progress bar | `<Meter value={3} of={5} label="Stretch: 3 of 5" />`, with the numbers in words beside it (`<Row quiet>`). A run of days is `<Days counts={…} />`. |
+| two things on one line, a word at each end | `<Row>` (`quiet` for the small line under a title). Never a flex box of your own. |
 | a board, kanban, columns | `<Page wide>`, a `pa-grid`, one `List` per column; a row's `onPress` opens a `Drawer` that moves it. |
 | a grid of cards | A `pa-grid` of `Card`s for a few things; rows of many things are a `List`. |
 | a detail panel, a popup | `Drawer`. |
