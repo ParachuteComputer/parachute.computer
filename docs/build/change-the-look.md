@@ -6,8 +6,6 @@ order: 6
 checked: "parachute docs/LOOK.md, docs/THEME.md, docs/CHANGE-YOUR-FRAME.md, docs/WRITE-AN-APPLET.md and src/theme/theme.ts (LOOKS, STYLE_TOKENS, MOTION) at the T-476 look (PRs 165, 166, 168)"
 ---
 
-*On a 0.8 server:* `create-note`, with `metadata.theme` for `fields.theme`.
-
 The whole app (its own screens, the list, every applet) takes its look from one record: `Parachute/Theme` in the home vault, tagged `parachute-theme`, with the theme in `fields.theme`. With none, the built-in theme: the Paper look under the hour's sky, coral for the one thing to do next, Fraunces for a place's name, Literata for reading and Instrument Sans for the app's own words. Why it looks and moves as it does: [LOOK.md](https://github.com/ParachuteComputer/parachute/blob/next/docs/LOOK.md).
 
 ## The looks
@@ -101,3 +99,5 @@ An embed in someone else's page gets the same look, with each colour as `#rrggbb
 ## The screens around the notes
 
 The list, a vault and a note are drawn by the **frame**, which is itself code the person can own: a record tagged `parachute-frame` in the home vault runs in place of the built-in one, after they allow it, as an applet is allowed. Settings → Frame → **Make this mine** copies the built-in frame into the vault to start from. The bar stays the app's.
+
+*On a 0.8 server:* `create-note`, with `metadata.theme` for `fields.theme`.

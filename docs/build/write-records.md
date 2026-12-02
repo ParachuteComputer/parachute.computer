@@ -6,8 +6,6 @@ order: 3
 checked: "parachute-core MCP on 0.9.0-pre.1 (tools/list descriptions of query-records, create-record, update-record, delete-record); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet)"
 ---
 
-*On a 0.8 server:* the tools are `create-note`, `query-notes`, `update-note`, `delete-note`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.
-
 A **record** has a `path` (like `Books/Piranesi`), `types`, `tags`, `fields` and a markdown `body`. `[[Wikilinks]]` in the body become links between records. Always give a path: a record without one has no name in the app. What goes where: [Shape a vault](/docs/build/shape-a-vault/).
 
 ## Create
@@ -34,7 +32,7 @@ Lists leave the body out unless you pass `include_body: true`. Field operators: 
 ## Change
 
 ```json
-update-record { "id": "Books/Piranesi", "fields": { "status": "done" }, "if_updated_at": "<its updatedAt as you read it>" }
+update-record { "id": "Books/Piranesi", "fields": { "status": "read" }, "if_updated_at": "<its updatedAt as you read it>" }
 ```
 
 - `fields` merges; `null` removes a field. `types`, `tags` and `links` take `{ "add": [...], "remove": [...] }`.
@@ -64,3 +62,5 @@ The addresses are stable: one written into a chat or a note keeps working.
 ## Every parameter
 
 The tool list is short on purpose. `vault-info { "help": "query-records" }` returns any tool's full reference. All of them: [MCP tools](/docs/build/reference/mcp/).
+
+*On a 0.8 server:* the tools are `create-note`, `query-notes`, `update-note`, `delete-note`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.

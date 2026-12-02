@@ -6,8 +6,6 @@ order: 1.5
 checked: "parachute-core next (create-record, manage-types, list-types, doctor); simulated on throwaway vaults (parachute-core contracts/evals/shape); core/src/type-write.ts and type-declare.ts (T-476, 11-30)"
 ---
 
-*On a 0.8 server (Parachute Cloud today):* `create-record` is `create-note`, `manage-types` is `update-tag`, `list-types` is `list-tags`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.
-
 A vault takes any shape. These are the choices that kept vaults easy to use a week later, when another chat, another AI or the person's own app came back to them.
 
 First of all: when the person tells you something to keep, write it down in the same turn. A kind reply with nothing saved was the most common way a vault failed.
@@ -50,3 +48,5 @@ Declare a type before its first record when you can ([Make a type](/docs/build/m
 ## What the person sees
 
 In the app a type is a table: one row per record, a column per field, the record's body beside it. The person never needs the words type, field or tag from their AI. "I'll keep each book as its own note, with author, status and rating" says it.
+
+*On a 0.8 server:* `create-record` is `create-note`, `manage-types` is `update-tag`, `list-types` is `list-tags`; a record's `body` is `content` and its `fields` are `metadata`; types go in `tags`.

@@ -1,31 +1,57 @@
 ---
-title: "Use Claude artifacts as Parachute surfaces"
+title: "Live pages in your chat"
 nav: "Live pages (in Claude)"
-summary: "Ask Claude for a live page over your vault, like a task list or a reading tracker. It reads and writes your records each time someone opens it."
+summary: "Ask Claude for a live page over your vault, like a task list or a reading tracker. It reads and writes your records each time someone opens it. The rules and a template, for your AI, are folded at the end."
 door: use
 order: 2.5
 checked: "claude.ai runs of 2026-11-25 (T-476 claudereal RESULTS2 §3: four pages built unprompted, the one Allow sheet, the conflict line, Duet) and of 2026-11-27 (T-476 livedemo FINDINGS: how a page refreshes, measured with a probe page and the server's request log; how a refusal reaches a page; this template published as it is, with only the connector's name set to the test connector's, and exercised: a change made elsewhere, a tick, a conflict, Refresh); parachute-core packages/vault/core/src/vault-projection.ts (LIVE_PAGE_BLOCK), core/src/mcp-records.ts (query-records, update-record), core/src/build-recipes.ts (the live-page recipe; in the pages-and-applets skill from pull request #180), contracts/suites/door/records.test.ts; the default changed 2026-11-28 (T-476): a Refresh, the interval only on request; the template and two pages Claude wrote from the connector's words alone, run in a harness that mimics claude.ai's artifact runtime (contract 0.2.96)"
 ---
 
-*On a 0.8 server:* the page calls `query-notes` and `update-note`; a record's `body` and `fields` are `content` and `metadata`, types go in `tags`, and `include_body` is `include_content`. Change the template's names to match. A 0.8 refusal carries no `structuredContent`; the template then knows a conflict by its word and shows a plain line for the rest.
-
-**Tested in claude.ai.** Asked in plain words, Claude built a task board, a reading tracker, a people list and a journal page over a test vault, each reading and writing it, and Duet did the same. The template below was published there as it is and exercised. Those runs used Parachute's next release on a test server; on Parachute Cloud pages aren't tried in claude.ai yet.
-
 ![claude.ai: "Make me a live board of my open tasks from Parachute test that I can tick off", and the board it built beside the chat, tasks grouped by project](/assets/shots/claude-live-board.webp)
 
-A Claude artifact can call your connectors every time someone opens it. Over Parachute that makes a small live page: your open tasks, a reading list, a people directory. It reads and writes your vault on the viewer's own connection. The page never sees a key, and no model runs when it opens.
+A **live page** is a small screen beside your chat that reads your vault each time you open it: your open tasks, a
+reading list, the people you work with. Tick a task there and it's ticked in your vault. Claude makes them (it calls
+them artifacts); other chat apps don't yet.
 
-You need Parachute [connected on claude.ai](/docs/use/connect-your-ai/) (**+ › Plugins**): a page calls your claude.ai connectors, not a server you added only to Claude Code. You also need a Pro, Max, Ultra, Team or Enterprise plan, on the web or the desktop app. Each viewer sees their own vault, through their own connection; people share a list only when they're connected to the same vault.
+You need Parachute [connected on claude.ai](/docs/use/connect-your-ai/) and a paid plan (Pro, Max, Ultra, Team or
+Enterprise), on the web or the desktop app. A connector you added only to Claude Code doesn't count.
 
 ## Ask for one
 
-Ask in a claude.ai chat. Plain words are enough ("make me a live board of my open tasks in Parachute that I can tick off"); this asks for more:
+In a claude.ai chat, say what you want in plain words:
 
-> Using my Parachute connector, make me a live page (an artifact) of my open tasks, earliest due first, with a way to tick one done and change its date. Look at the vault first so it uses my own types and fields.
+> Using my Parachute connector, make me a live page of my open tasks, earliest due first, with a way to tick one done
+> and change its date. Look at my vault first so it uses my own types and fields.
 
-Claude looks at your vault's types, writes the page, and publishes it once you say yes. The page declares the tools it calls: `query-records` to read, `update-record` to change, and `create-record` if it adds records. Ask for changes in plain words ("group them by project", "show the notes").
+Claude looks at your vault, writes the page, and shows it beside the chat. Ask for changes the same way ("group them
+by project", "show the notes"). You don't need to explain Parachute: the connector tells Claude how.
 
-You don't need to explain Parachute to Claude. The connector tells it how to build a page that works:
+## What you'll see
+
+- The first time, one sheet: "This artifact uses connectors — Parachute — Can read and make changes — 2 tools", and **Allow**. After that, ticks and edits write without asking (even on claude.ai's Manual setting, which asks before every tool in a chat).
+- A tick is written at once. Another page, chat or app on the same vault sees it the next time it reads: a live page when you press Refresh (or within 30 seconds, if it refreshes by itself and is on screen), a chat when it next looks. The page says "Updated just now" and has a Refresh.
+- If someone changed that task elsewhere first, the page says so and shows the new version ("This task changed somewhere else — showing the latest. Try again." in our run). Nothing is overwritten.
+- A viewer who hasn't connected Parachute, or said no, sees the page with empty sections and a line saying why.
+
+The page reads when it opens and when you press **Refresh**; it isn't told when something changes elsewhere. To have it
+refresh by itself every 30 seconds while it's on screen, ask: Claude checks with you first, since each refresh is a call.
+
+## Limits
+
+- **In the chat, Claude asks before each tool** on the Manual setting, reads included, while it looks at your vault and builds the page. Inside the page, the one Allow covers it.
+- **Each viewer uses their own connection**, at their own level. A viewer whose connection only reads sees the page but can't tick.
+- **Only while it's open and on screen.** A hidden tab reads nothing and catches up when you return. No offline, no notifications, nothing in the background. The Parachute app does those.
+- **Your records pass through claude.ai** to the page, and reads are cached in the viewer's browser.
+- **Parachute can tell an artifact called, not which one.**
+- **Phones:** Anthropic lists the web and desktop apps; it doesn't say whether phones run artifact connector calls.
+- **Tried on a server of ours**, in claude.ai; not yet on Parachute Cloud.
+
+Want it in the Parachute app instead, on your phone and with any AI? [A page or an applet](/docs/build/page-or-applet/).
+
+<details>
+<summary>For your AI, or to build one yourself: the rules and a template</summary>
+
+The connector tells Claude how to build a page that works. It declares only the tools the page calls (`query-records` to read, `update-record` to change, `create-record` if it adds), and:
 
 - read with `watchTool` on `query-records`, filtered by `type`, `path_prefix` or `fields`;
 - the reply is one record, a list, or `{records, next_cursor}` when it pages; a record's name is the last part of its `path`;
@@ -34,9 +60,7 @@ You don't need to explain Parachute to Claude. The connector tells it how to bui
 - if the record changed elsewhere in the meantime, read it again and show it; never overwrite;
 - if the page will sit open while other chats, AIs or devices change the same records (a shared board, a todo list you're working through in another chat), offer to refresh it by itself every 30 seconds, say what that costs, and wait for your yes.
 
-## The template
-
-A tested page: your vault's tasks, earliest due first; tick one done, change its date, edit its note. Its top line says how old the list is ("4 open · Updated just now · Refresh"). It reads when it opens and when you press Refresh; to make it refresh by itself, set `AUTO_REFRESH` near the top to `true`. Hand it to Claude ("start from this page and make it a reading tracker") or publish it as it is. It expects records of type `task` with `status`, `due` and `project` fields, where a finished task's status is `done`; change `QUERY`, `OPEN` and the fields it shows to fit your types.
+**The template.** A tested page: your vault's tasks, earliest due first; tick one done, change its date, edit its note. Its top line says how old the list is ("4 open · Updated just now · Refresh"). It reads when it opens and when you press Refresh; to make it refresh by itself, set `AUTO_REFRESH` near the top to `true`. Hand it to Claude ("start from this page and make it a reading tracker") or publish it as it is. It expects records of type `task` with `status`, `due` and `project` fields, where a finished task's status is `done`; change `QUERY`, `OPEN` and the fields it shows to fit your types.
 
 It declares two tools for the connector named `Parachute` (the name you gave it in Claude):
 
@@ -284,7 +308,12 @@ Published in claude.ai as it is (2026-11-27; only the connector's name was set t
 
 Earlier, in a harness that copies claude.ai's side: the approval shows; open tasks sort by due date; a date and a note edit land; two edits in a row on one task both land; and a refresh while typing keeps the note and the cursor.
 
-## How a page stays current
+The same recipe, for an AI that supports skills, is `live-page.md` in the [`pages-and-applets` skill](/docs/use/skills/).
+
+</details>
+
+<details>
+<summary>How a page stays current, measured</summary>
 
 A page in Claude isn't told when a record changes somewhere else: another chat, the Parachute app, another AI. It sees the change when it reads again. We measured when that happens in claude.ai (2026-11-27), with a test page and the vault's own request log:
 
@@ -308,20 +337,6 @@ That is usually enough. Auto-refresh suits a page left open while other chats, A
 
 There is no way to push a change into a page: an artifact can only call tools. Thirty seconds is as live as Claude allows, and the page only gets there if it asks for it.
 
-## What a viewer sees
+</details>
 
-- The first time, one sheet: "This artifact uses connectors — Parachute — Can read and make changes — 2 tools", and **Allow**. After that, ticks and edits write without asking (even on claude.ai's Manual setting, which asks before every tool in a chat).
-- A tick is written at once. Another page, chat or app on the same vault sees it the next time it reads: a live page when you press Refresh (or within 30 seconds, if it refreshes by itself and is on screen), a chat when it next looks. The page says "Updated just now" and has a Refresh.
-- If someone changed that task elsewhere first, the page says so and shows the new version ("This task changed somewhere else — showing the latest. Try again." in our run). Nothing is overwritten.
-- A viewer who hasn't connected Parachute, or said no, sees the page with empty sections and a line saying why.
-
-## Limits
-
-- **In the chat, Claude asks before each tool** on the Manual setting, reads included, while it looks at your vault and builds the page. Inside the page, the one Allow covers it.
-- **Each viewer uses their own connection**, at their own level. A viewer whose connection only reads sees the page but can't tick.
-- **Only while it's open and on screen.** A hidden tab reads nothing and catches up when you return. No offline, no notifications, nothing in the background. The Parachute app does those.
-- **Your records pass through claude.ai** to the page, and reads are cached in the viewer's browser.
-- **Parachute can tell an artifact called, not which one.**
-- **Phones:** Anthropic lists the web and desktop apps; it doesn't say whether phones run artifact connector calls.
-
-The same recipe, for an AI that supports skills, is `live-page.md` in the [`pages-and-applets` skill](/docs/use/skills/). Want it in the Parachute app instead of the chat? [A page or an applet](/docs/build/page-or-applet/).
+*On a 0.8 server:* the page calls `query-notes` and `update-note`; a record's `body` and `fields` are `content` and `metadata`, types go in `tags`, and `include_body` is `include_content`. Change the template's names to match. A 0.8 refusal carries no `structuredContent`; the template then knows a conflict by its word and shows a plain line for the rest.

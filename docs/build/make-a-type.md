@@ -6,8 +6,6 @@ order: 2
 checked: "parachute-core next (T-476, 11-30): manage-types, list-types, create-record; core/src/type-write.ts (what write may do), core/src/type-declare.ts (fields a new type takes from its records)"
 ---
 
-*On a 0.8 server:* `manage-types` is `update-tag` (the same `tag`, `description`, `fields`, `parent_names`), `list-types` is `list-tags`, and `create-record` is `create-note` (types go in `tags`, fields in `metadata`).
-
 A **type** is a kind of record: `book`, `meeting`, `recipe`. It has a description and fields. A record has any number of types (usually one), plus any number of **tags** (plain labels, no fields).
 
 ## First, look
@@ -26,7 +24,7 @@ manage-types {
   "description": "A book I am reading or have read",
   "fields": {
     "author": { "type": "string" },
-    "status": { "type": "string", "enum": ["want", "reading", "done"], "default": "want", "indexed": true },
+    "status": { "type": "string", "enum": ["want to read", "reading", "read"], "default": "want to read", "indexed": true },
     "finished": { "type": "string" }
   }
 }
@@ -53,8 +51,10 @@ A field that binds records (`required`, `strict`, a `default`, or a new index) o
 create-record { "path": "Books/Piranesi", "types": ["book"], "fields": { "author": "Susanna Clarke" } }
 ```
 
-`status` comes back as `want`, the default. Next: [Write records](/docs/build/write-records/).
+`status` comes back as `want to read`, the default. Next: [Write records](/docs/build/write-records/).
 
 ## If you skip this step
 
 A record written with a type that declares no fields yet declares the fields it carries, each kind read off its value: text, number, date (`YYYY-MM-DD`) or yes/no. The reply says what was declared. A list of values isn't guessed: declare a status's `enum` yourself. The first record sets each kind for the whole vault, so write `"rating": 4`, not `"4 stars"`. With write access you can add fields later, not change a kind: a connection with admin converts the values and changes it (`manage-types { "action": "migrate" }`, then the update).
+
+*On a 0.8 server:* `manage-types` is `update-tag` (the same `tag`, `description`, `fields`, `parent_names`), `list-types` is `list-tags`, and `create-record` is `create-note` (types go in `tags`, fields in `metadata`).
