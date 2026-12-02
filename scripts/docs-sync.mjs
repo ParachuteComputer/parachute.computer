@@ -148,8 +148,8 @@ async function applet() {
   const ids = new Map(sections.map(([file, section]) => [file, new Set([...prose(section).matchAll(/^#+ (.+)$/gm)].map((m) => slug(m[1])))]));
   const homeOf = (id, file) => ids.get(file).has(id) ? file : sections.map(([f]) => f).find((f) => ids.get(f).has(id));
   for (const [i, [file, title, summary, order, nav, , , links]] of pages.entries()) {
-    // outside code blocks (a fence is kept as it is)
-    const section = sections[i][1].split(/(```[\s\S]*?```)/).map((part, k) => k % 2 ? part : part.replace(/\]\(#([^)\s]+)\)/g, (m, id) => {
+    // outside code (a fence or an inline span is kept as it is)
+    const section = sections[i][1].split(/(```[\s\S]*?```|`[^`\n]*`)/).map((part, k) => k % 2 ? part : part.replace(/\]\(#([^)\s]+)\)/g, (m, id) => {
       const home = homeOf(id, file);
       return home && home !== file ? `](/docs/build/reference/${home}/#${id})` : m;
     })).join("");
