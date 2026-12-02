@@ -39,9 +39,9 @@ Where the menu is in some apps: [notes for some apps](/docs/use/connect-your-ai/
 
 - "Remember this in Parachute: the seed library box goes by the garden gate. Ask Maya if the garden will host it."
 - In a new chat: "What did I tell you about the garden this month?"
-- "Make me a live board of my open tasks in Parachute that I can tick off."
+- In Claude: "Make me a live board of my open tasks that I can tick off."
 
-What it writes is in your vault, for any chat later and any AI you connect.
+What it writes is in your vault (see it at my.parachute.computer), for any AI you connect.
 
 Next: [live pages](/docs/use/claude-artifacts/), and [skills](/docs/use/skills/) that teach your AI how you do
 things. Stuck? [Your AI won't connect](/docs/fix/connect/), and [every fix](/docs/fix/).

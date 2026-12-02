@@ -4,30 +4,34 @@ nav: "Buzz, Techne and other servers"
 summary: "An applet can read a Buzz room, post to a Techne circle, or call any https server. It never reaches them itself: the Parachute app talks for it, signs as you, and asks you first."
 door: build
 order: 0.6
-checked: "parachute (the app) next 2026-12-02: docs/design/SERVICES.md, docs/design/TECHNE.md, docs/WRITE-AN-APPLET.md, src/applet/services.ts and techne.ts (the declarations below pass parseServices and parseTechne), src-tauri/src/services.rs (a token goes as Authorization: Bearer), applets/room.tsx and techne.tsx, src/services/native.ts (a browser has no key); Techne is on next only, the rest on main"
+checked: "parachute (the app) next 2026-12-02: docs/design/SERVICES.md, docs/design/TECHNE.md (Settings › Techne shows the key and links to Techne; a write asks once), main src/key/KeySettings.tsx (Settings › Your key, its npub), docs/WRITE-AN-APPLET.md, src/applet/services.ts and techne.ts (the declarations below pass parseServices and parseTechne), src-tauri/src/services.rs (a token goes as Authorization: Bearer), applets/room.tsx and techne.tsx, src/services/native.ts (a browser has no key); Techne is on next only, the rest on main"
 ---
 
 An applet has no network of its own. It names the servers it wants on its record; the app shows them on its card; once
 you press **Allow**, the app makes each call for it and signs as you where the server asks. The applet never sees your
 key, a token or a password.
 
+Your key is the one the Parachute app keeps on your phone or Mac. It never leaves the device; Settings › **Your key**
+shows its ID (an *npub*, a Nostr public key) so you can match it elsewhere.
+
 Three kinds are built in:
 
 | To reach | The record names it in | How the app signs in there |
 |---|---|---|
-| A **Buzz room** (any Nostr relay) | `fields.services`, kind `nostr-relay` | It answers the relay's sign-in with your key. |
+| A **Buzz room** (Buzz is chat in rooms, on a Nostr relay; any relay works) | `fields.services`, kind `nostr-relay` | It answers the relay's sign-in with your key. |
 | **Any https server** | `fields.services`, kind `http` | Not at all; or each request signed with your key; or a token you give the app. |
-| A **Techne circle** | `fields.techne` | Techne's own sign-in for programs, with your key. From the app's next release. |
+| A **Techne circle** (a group's shared posts on Techne) | `fields.techne` | Techne's own sign-in for programs, with your key. From the app's next release. |
 
-Signing needs the app on a device that holds your key (Android or a Mac); a browser tab has none, so calls
-that sign are refused there.
+**Where it works:** calls that sign (a relay, Techne, `nip98`) need the app on Android or a Mac, which hold your key
+(no public release yet). In a browser tab, my.parachute.computer included, there is no key, so they are refused.
 
-## What the person sees
+## What you see
 
 1. **The card** has a line for each server: where it is, what the app will sign there as you, and that what the applet
    reads could reach it.
 2. **Allow** lets it run. A new server, a changed address or a new kind asks again.
-3. **A write on Techne** (posting, following) asks once more, the first time, on the app's own sheet.
+3. **A write on Techne** (posting, following) asks once more, the first time, on the app's own sheet. After that yes it
+   doesn't ask again.
 4. **A token** is typed on the app's own sheet (Settings, or **Give it a token** on the card). It is sealed on the
    device and sent only to that server, for that applet.
 5. **Every signature is logged.** The applet's settings page shows its own.
@@ -74,6 +78,7 @@ The **Rooms** applet that comes with the app is a whole one: read state, picture
 ```tsx
 import { techne } from "parachute";
 
+const CIRCLE = "did:plc:<the circle's id>";           // one of the circles named above
 const me = await techne.me();                       // { did, handle }
 const { records } = await techne.call("social.scenius.listCirclePosts", { params: { collective: CIRCLE } });
 await techne.call("social.scenius.createCirclePost", {
@@ -81,9 +86,9 @@ await techne.call("social.scenius.createCirclePost", {
 });
 ```
 
-Once, on Techne, the person adds this key to their account and turns on **Programs can sign in with this key**
-(Settings › Techne in the app links there). On the card they tick which circles the applet may use. It can delete only
-posts it made.
+Once, on Techne, you add your key (its npub; Settings › Techne in the app links there) to your account and
+turn on **Programs can sign in with this key**. On the card you tick which circles the applet may use. It can delete
+only posts it made.
 
 <details>
 <summary>What an applet may call on Techne</summary>
@@ -107,7 +112,7 @@ const r = await services.fetch("weather", "forecast?city=Boulder", { as: "json" 
 ```
 
 Requests stay under the `url`. `auth` is `none` (the default), `nip98` (each request signed with your key, for servers
-that take Nostr sign-in) or `token` (one the person gives the app; it goes as `Authorization: Bearer`). A Parachute
+that take Nostr sign-in) or `token` (one you give the app; it goes as `Authorization: Bearer`). A Parachute
 server can't be one of these: an applet reaches vaults only through its card's folders.
 
 ## Is a new integration as easy as a component?

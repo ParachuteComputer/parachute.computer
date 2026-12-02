@@ -6,7 +6,7 @@ order: 23
 nav: "Reference: worked examples"
 checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at f09dfb3"
 ---
-*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md) at f09dfb3; a bundle is still called an "app" there. Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/).*
+*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md) at f09dfb3; a bundle is still called an "app" there. It describes the app's next release; where today's app differs, [Make an applet](/docs/build/make-an-applet/) says so, and a part's *level* is the app's version that has it (an applet that uses one gives its record `"needs": <level>`). Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/).*
 
 ## Make it look like Parachute
 

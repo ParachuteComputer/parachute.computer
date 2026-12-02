@@ -1,6 +1,6 @@
 ---
 title: "Connect your AI"
-summary: "One address for whatever AI you use: paste it into any app that takes an MCP connector. Works in Claude; ChatGPT and local-model apps work with known gaps."
+summary: "One address for whatever AI you use: paste it into any app that takes a connector. Where the menu is in Claude, ChatGPT and others is one tap away."
 door: use
 order: 2
 checked: "claude.ai runs of 2026-11-25 (T-476 claudereal RESULTS2: + › Plugins › Manage plugins, Add › Add custom connector, step 2 Sign in now / Register automatically, OAuth, the tool approval card, Always allow); ChatGPT sessions of 2026-11-12 (a paid account, OAuth sign-in, writes and reads on a server of ours; a read by id failed until parachute-core #100 (in 0.9's pre-releases, not in 0.8), after which reads run without asking at Allow read-only tools once the tools are refreshed; on 0.8 every read asked; not run on Parachute Cloud); a local model through an agent app on a throwaway vault, 2026-11-20 (a key on the vault's own address over loopback HTTP); parachute-core contracts/evals/mcp-tasks (Claude Code, Codex CLI); parachute-cloud workers/identity/src/ui.ts (consent, the vault picker on /mcp), console.ts; parachute-core packages/hub/src/oauth-ui.ts renderVaultLevels, contracts/suites/door/one-address.test.ts. Not checked as of 2026-12-02: ChatGPT on Parachute Cloud, its free plan (our runs used a paid account), its menu path step by step and whether it asks for Developer mode; the steps in each local-model app; Claude's free plan (Parachute Cloud's account page says it allows one custom connector); Cursor, Grok, Muse; one AI writing while another reads the same vault"
@@ -12,13 +12,12 @@ Whatever AI you use, connecting is the same: give it your vault's address.
 https://my.parachute.computer/mcp
 ```
 
-That is Parachute Cloud's, the same for every account. On your own server it is `https://<your server>/mcp`.
+That is Parachute Cloud's, the same for every account.
 
 1. In your AI app's settings, find its connectors (some apps say MCP server, or plugin), add one, and paste the
    address.
 2. Parachute's page opens. Sign in and pick your vault.
-3. Choose **Read & write** (**Write** on your own server), so it can save what you tell it, and press **Allow**
-   (**Approve** there).
+3. Choose **Read & write**, so it can save what you tell it, and press **Allow**.
 
 <details id="notes-for-some-apps">
 <summary>Where the menu is in some apps, and how well each works</summary>
@@ -26,8 +25,8 @@ That is Parachute Cloud's, the same for every account. On your own server it is 
 - **Claude.** In a chat, press **+**, then **Plugins › Manage plugins › Add › Add custom connector**. Name it
   `Parachute`, paste the address, press **Continue**, then **Add**. Works.
 - **ChatGPT.** Add it in ChatGPT's settings (it may call it a plugin or an app; its menus change), then set its
-  permission to **Allow read-only tools**. Works, with one known gap on a server still on 0.8: it can't read one note
-  by its name.
+  permission to **Allow read-only tools**, so it reads without asking each time (it still asks before it saves). Works.
+  One known gap, only on a server of your own still on Parachute 0.8: it can't read one note by its name.
 - **Local-model apps.** Use an app that speaks MCP and a model that can call tools. Add an MCP server over HTTP: one
   vault's own address, with a [key](/docs/build/keys-and-scopes/). Works this way; signing in from a local app is
   untried.
@@ -54,6 +53,8 @@ test server, with the name and address changed to Parachute Cloud's.)*
 <details>
 <summary>The fine print</summary>
 
+- **On your own server.** The address is `https://<your server>/mcp`; on its page choose **Write** and press
+  **Approve**.
 - **Signing in.** On Parachute Cloud, with the link or the 6-digit code it emails you.
 - **The approval page.** On Parachute Cloud it asks which vault, and for an app that asks to write (Claude does)
   **Read & write** is chosen already; leave **Full admin** unchosen. On your own server choose **Write** for each
@@ -89,7 +90,8 @@ Your AI starts each conversation knowing your vault's name and the kinds of thin
   fields to any type). It never reaches a vault you left out.
 - **It connects as itself, not as you.** On your own server the app lists it under Vault, your vault, **Sharing**, and
   **End** there takes it back.
-- **To change what it may do** (read only, or read and write), remove the connector and add it again.
+- **To change what it may do** (read only, or read and write), remove the connector in your AI app's settings and
+  add it again.
 - **It can't make an applet run:** you allow each one in the app ([What Allow means](/docs/use/allowing-applets/)).
 
 Stuck? [Your AI won't connect](/docs/fix/connect/) has the fixes we know.

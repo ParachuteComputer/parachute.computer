@@ -96,7 +96,7 @@ await check("home: no AI selectors: one view, and Pause is the stage's only cont
     expect(!found.length, `the home page has a control named after an AI (${JSON.stringify(opts)}): ${found.join("; ")}`);
     const inStage = await page.locator(".stage").locator('button, a, [tabindex], [onclick], select, input, summary').evaluateAll((els) => els.map((el) => el.getAttribute("aria-label") || el.textContent.trim()));
     // the one link is the caption's, to how far each AI is tested
-    expect(inStage.every((n) => n === "Pause" || n === "Play" || n === "How far each AI is tested"), `the stage has a control besides Pause: ${inStage.join(", ")}`);
+    expect(inStage.every((n) => n === "Pause" || n === "Play" || n === "How well each AI works"), `the stage has a control besides Pause: ${inStage.join(", ")}`);
     await close();
   }
 });

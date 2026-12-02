@@ -27,7 +27,7 @@ manage-types {
   "fields": {
     "author": { "type": "string" },
     "status": { "type": "string", "enum": ["want to read", "reading", "read"], "default": "want to read", "indexed": true },
-    "finished": { "type": "string" }
+    "finished": { "type": "date" }
   }
 }
 ```

@@ -21,14 +21,20 @@ Say to your AI:
 > Make me a Parachute applet called Reading list: my books from Books/, grouped by shelf (want to read, reading, read),
 > a box to add a book, and a tap on a book to mark it read. Use my book type if I have one.
 
-Your AI reads how in these docs, makes a *book* type if your vault has none, and saves the applet. It gives you a link.
+Your AI reads how in these docs, makes a *book* type if your vault has none (or add the
+[Reading list pack](/docs/build/packs/reading/) first: Vault, your vault, **Add a pack**), and saves the applet. It
+gives you a link.
+
+Today's app lets an applet change only a record's text, so the tap to mark a book read says to ask your AI instead
+("mark Piranesi read"). From the app's next release the tap does it.
 
 ## 2. Read its card, then Allow
 
 Open the link, or **Applets** in the app, where it is marked **New**. Before it runs, the app shows its card: what it
 asks for, in words. This one should ask to read, add and change notes in Books/, and nothing else.
 
-Press **Allow**. It runs, and stays on your bar until you pin it or say **Not now**.
+Press **Allow**. It runs, and stays on your bar until you pin it or say **Not now**
+([your bar](/docs/use/your-home/)).
 
 A card that asks for more than the applet needs (every folder, a server, your files) is your cue to say **Not now** and
 ask your AI why. [What Allow means](/docs/use/allowing-applets/).
@@ -38,16 +44,14 @@ ask your AI why. [What Allow means](/docs/use/allowing-applets/).
 Ask in plain words: "In Reading list, show the author under each title." Your AI saves the new code, and the app asks
 you again before it runs changed code. Read the card, press **Allow**.
 
-Marking a book read changes a field (its *status*). The app does that from its next release; today's app lets an
-applet change only a record's text, so until then ask your AI to move the book.
 
 <details>
 <summary>Write it yourself: the record, laid out</summary>
 
 An applet is one record: at `Applets/<Name>`, with the extension `tsx` and the tag `applet`. Its card is in
 `fields.applet`, and its code, React with the app's kit (`parachute`), is the record's text. This one uses the shelves
-of the [Reading list pack](/docs/build/packs/reading/); if your *book* type has other words (How it works uses
-`want`, `reading`, `done`), change `SHELVES` and `READ`.
+of the [Reading list pack](/docs/build/packs/reading/); if your *book* type has other words, change `SHELVES` and
+`READ`.
 
 ```json
 {
@@ -109,5 +113,5 @@ key the record may hold: [the whole recipe](/docs/build/make-an-applet/). The pa
 
 </details>
 
-Next: [connect an applet to other services](/docs/build/other-services/), or copy from
-[three applets](/docs/build/applet-examples/).
+Next: [make it feel good](/docs/build/make-it-feel-good/), [connect an applet to other services](/docs/build/other-services/),
+or copy from [three applets](/docs/build/applet-examples/).
