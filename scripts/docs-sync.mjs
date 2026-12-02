@@ -184,9 +184,12 @@ async function components() {
   body = body
     // "the applet guide, linked below": here, the kit reference page
     .replace("are in the applet guide, linked below.)", "are in [the kit reference](/docs/build/reference/kit/).)")
+    // "Its parts table": the guide's table of every part's finer points is, here, on the kit reference page
+    .replace(/Its parts\s+table has each part's finer points/, "[The kit reference](/docs/build/reference/kit/) has each part's finer points")
     .replace(/\[([^\]]+)\]\((?!https?:|mailto:|#|\/)([^)#]+)(#[^)]*)?\)/g, (_m, label, p, h = "") => (OURS[p] ? `[${OURS[p][0]}](${OURS[p][1]})` : `[${label}](${blob(p)}${h})`));
   must(body, /^## Find a part\n/m, 'no "Find a part": is it made by npm run catalogue?');
   must(body, /are in \[the kit reference\]/, 'its sentence about "the applet guide, linked below" changed');
+  must(body, /\[The kit reference\]\(\/docs\/build\/reference\/kit\/\) has each part's finer points/, 'its sentence about the guide\'s parts table changed');
   const page = front({
     title: "Components",
     summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example.",

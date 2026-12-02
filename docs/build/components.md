@@ -3,7 +3,7 @@ title: "Components"
 summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example."
 door: "build"
 order: 4.2
-checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at 179daa9 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
+checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at 0b64cb6 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
 gallery: true
 ---
 *Made from the kit itself, in the app's repository, where a part can't be in the kit and missing from this list.*
@@ -15,8 +15,9 @@ an example. Build from these and an applet looks like the rest of Parachute, in 
 a phone and a computer, with no CSS of its own. (The calls that read and write, `vault`, `app`, `ready` and the rest,
 are in [the kit reference](/docs/build/reference/kit/).)
 
-- **Live:** the app draws most of these examples in your own look: Settings › Your AI › Parts for building applets. (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.
-- **How an applet is made** (the record, the manifest, the calls): [Make an applet](/docs/build/make-an-applet/).
+- **Live:** the app draws most of these examples in your own look: Applets › Parts for building applets. (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.
+- **How an applet is made** (the record, the manifest, the calls): [Make an applet](/docs/build/make-an-applet/). [The kit reference](/docs/build/reference/kit/) has each part's finer points, made from the same catalogue. (This page stays short enough for an AI to read
+  in one go.)
 - **The look and its tokens**, for what no part draws: [Change the look](/docs/build/change-the-look/). **The rules:** [Make it feel good](/docs/build/make-it-feel-good/).
 
 ## Find a part
@@ -32,12 +33,18 @@ are in [the kit reference](/docs/build/reference/kit/).)
 | Records as rows and columns. The first column stays in view; a header can sort | [`Table`](#table) |
 | A record's fields, name and value, each changed where it stands | [`Fields`](#fields) |
 | What happened, a day at a time: a strip of marks, weeks set apart, today marked | [`Days`](#days) |
+| A figure that matters, with its name: a count, a total | [`Figure`](#figure) |
+| A status as a word in a quiet box | [`Tag`](#tag) |
+| How far along, as a bar | [`Meter`](#meter) |
+| Things on one line, apart, wrapping when there is no room | [`Row`](#row) |
 | One line to write on, with its one action | [`Field`](#field) |
 | A box to write in, and its action | [`Write`](#write) |
 | A search box. Enter searches; emptying it searches for nothing | [`Search`](#search) |
 | The microphone button: the app's own recorder | [`Record`](#record) |
 | A button in the app's look | [`Button`](#button) |
 | A short word after an action, rising at the foot of the screen and gone by itself | [`toast`](#toast) |
+| One of two to four, side by side, with a line under it saying what the chosen one does | [`Choice`](#choice) |
+| The one line that says what a tap just did, under the thing tapped | [`Said`](#said) |
 | What shows when there is nothing yet: a sprig and a line | [`Empty`](#empty) |
 | The quiet line while something is read | [`Loading`](#loading) |
 | What went wrong, said once, with Try again | [`Problem`](#problem) |
@@ -170,9 +177,9 @@ Level 7: an older app doesn't have it. Fall back for it, or give the record `"ne
 
 Things of a kind, as rows under a label.
 
-**When.** Any list: tasks, clients, books, orders. A row has a title, a line under it (`meta`), a word at the right (`aside`), a mark (`glyph`), a box to tick (`check`), a count (`badge`), and words across its foot for what wants the person (`under`). A row with `onPress` is a button.
+**When.** Any list: tasks, clients, books, orders. A row has a title, a line under it (`meta`), a word at the right (`aside`), a mark (`glyph`), a box to tick (`check`), a count (`badge`), and words across its foot for what wants the person (`under`). A row with `onPress` is a button; one that opens a page of its own says so with `go` (a ›), and its `aside` says what is set there now.
 
-**Instead.** Never a list element of your own, and never one `Card` per row. A status is a word in `aside` or `meta`, not a coloured pill.
+**Instead.** Never a list element of your own, and never one `Card` per row. A status is a word: in `aside`, or a `Tag` in `meta` or `aside`, never a colour of your own.
 
 ```tsx
 <List label="Reading · 2" rows={[
@@ -201,6 +208,7 @@ Things of a kind, as rows under a label.
 | `rows[].under?` | `ReactNode` |
 | `rows[].label?` | `string` |
 | `rows[].data?` | `Record<string, string>` |
+| `rows[].go?` | `boolean` |
 
 ### Card
 
@@ -208,7 +216,7 @@ A block that stands apart from the rows around it, with a title.
 
 **When.** A summary, the one thing to decide, a figure that matters. Buttons in it go in a `pa-actions` row.
 
-**Instead.** Use few: rows are a `List`, not cards. For cards side by side, put them in a `pa-grid`.
+**Instead.** Use few: rows are a `List`, not cards. A figure that matters is a `Figure`. For cards side by side, put them in a `pa-grid`.
 
 ```tsx
 <Card title="Seed order">
@@ -280,7 +288,7 @@ What happened, a day at a time: a strip of marks, weeks set apart, today marked.
 
 **When.** A habit's last four weeks, a streak, how often something was written. Give `counts` (one number a day, today last) or `times`. With `inline` it sits in a row's `meta`.
 
-**Instead.** It shows; it is not a control. The kit has no progress bar: say progress in words ("3 of 5 this week") or with `Days`.
+**Instead.** It shows; it is not a control. How far along toward one goal (3 of 5 this week) is a `Meter`.
 
 ```tsx
 <Days counts={[1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1]} label="Stretching, the last four weeks" />
@@ -293,6 +301,96 @@ What happened, a day at a time: a strip of marks, weeks set apart, today marked.
 | `days?` | `number` |
 | `label?` | `string` |
 | `inline?` | `boolean` |
+
+### Figure
+
+A figure that matters, with its name: a count, a total.
+
+**When.** The few numbers at the head of a dashboard (in progress, overdue, budget). Several side by side go in a `pa-grid`; `note` is a quiet line under the figure.
+
+**Instead.** Never a font size of your own for a big number. Rows of things are a `List`.
+
+```tsx
+<div className="pa-grid">
+  <Figure label="In progress" value={2} />
+  <Figure label="Overdue" value={1} note="Seed swap poster" />
+  <Figure label="Budget" value="4,500" />
+</div>
+```
+
+| Prop | Type |
+|---|---|
+| `label` | `ReactNode` |
+| `value` | `ReactNode` |
+| `note?` | `ReactNode` |
+
+Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+
+### Tag
+
+A status as a word in a quiet box.
+
+**When.** A record's state beside its name (Active, Paused, Done): in a row's `meta` or `aside`, or in a `Row`. `wants` marks the one that wants the person (Overdue).
+
+**Instead.** Never a coloured pill, and never colour alone: the word says it. Something new is a row's `badge`.
+
+```tsx
+<List label="Clients" rows={[
+  { key: "1", title: "Dana Whitlow", meta: <Tag>Active</Tag>, aside: "Fri" },
+  { key: "2", title: "Priya Raman", meta: <Tag>Paused</Tag>, aside: "Oct 30" },
+  { key: "3", title: "Seed swap poster", meta: <Tag wants>Overdue</Tag>, aside: "Sat" },
+]} />
+```
+
+| Prop | Type |
+|---|---|
+| `wants?` | `boolean` |
+| `children?` | `ReactNode` |
+
+Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+
+### Meter
+
+How far along, as a bar.
+
+**When.** Progress toward one number: 3 of 5 this week, 212 of 502 pages. `label` is what a screen reader says; say the numbers in words beside it too.
+
+**Instead.** It shows; it is not a control. A run of days is `Days`; a choice of how much is `Fields` with a number.
+
+```tsx
+<Card title="Stretch">
+  <Row quiet><span>3 of 5 this week</span><Tag>12-day streak</Tag></Row>
+  <Meter value={3} of={5} label="Stretch: 3 of 5 this week" />
+</Card>
+```
+
+| Prop | Type |
+|---|---|
+| `value` | `number` |
+| `of` | `number` |
+| `label` | `string` |
+
+Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+
+### Row
+
+Things on one line, apart, wrapping when there is no room.
+
+**When.** A line inside a `Card` or a `Drawer`: a word at each end (3 of 5 this week · a streak). `quiet` draws it in the small quiet text, as a line under a title.
+
+**Instead.** Never a flex box of your own. Buttons side by side are `pa-actions`; rows of things are a `List`.
+
+```tsx
+<Row><strong>The Overstory</strong><Tag>Reading</Tag></Row>
+<Row quiet><span>Richard Powers</span><span>p. 212 of 502</span></Row>
+```
+
+| Prop | Type |
+|---|---|
+| `quiet?` | `boolean` |
+| `children?` | `ReactNode` |
+
+Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
 
 ## Taking words
 
@@ -445,6 +543,57 @@ A short word after an action, rising at the foot of the screen and gone by itsel
 ```ts
 toast(text: string, opts?: { error?: boolean }): void
 ```
+
+### Choice
+
+One of two to four, side by side, with a line under it saying what the chosen one does.
+
+**When.** A setting: light or dark, how often, which view. Each option may say what it does (`says`), so the choice explains itself before and after the tap.
+
+**Instead.** More than four, or options with long words: a `List` of rows with `check`. Never radios of your own.
+
+```tsx
+const [motion, setMotion] = useState<"flowing" | "still">("flowing");
+
+<Choice label="Motion" value={motion} onChange={setMotion} options={[
+  { value: "flowing", label: "Flowing", says: "Sheets rise and pages ease in, briefly." },
+  { value: "still", label: "Still", says: "Nothing moves." },
+]} />
+```
+
+| Prop | Type |
+|---|---|
+| `label` | `string` |
+| `options` | `readonly { value: T; label: string; says?: ReactNode }[]` |
+| `value` | `T` |
+| `onChange` | `(value: T) => void` |
+| `disabled?` | `boolean` |
+
+Level 10: an older app doesn't have it. Fall back for it, or give the record `"needs": 10` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+
+### Said
+
+The one line that says what a tap just did, under the thing tapped.
+
+**When.** After a change that stays on the screen: a setting, a form you keep using. In ink with a tick; `then` says what follows, quieter.
+
+**Instead.** After an action that leaves the screen or finishes a task, `toast`. While reading, `Loading`. Never a status line of your own.
+
+```tsx
+const [said, setSaid] = useState("");
+
+<div>
+  <Button onClick={() => setSaid("Saved to Inbox.")}>Keep it</Button>
+  <Said then="It shows in Vault.">{said}</Said>
+</div>
+```
+
+| Prop | Type |
+|---|---|
+| `children?` | `ReactNode` |
+| `then?` | `ReactNode` |
+
+Level 10: an older app doesn't have it. Fall back for it, or give the record `"needs": 10` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
 
 ## States
 
@@ -698,7 +847,7 @@ A recording made a note: the record is created, the sound attached, the hub aske
 Not drawn in the app's Parts page, because it writes a record and attaches the recording, so it needs a vault.
 
 ```ts
-voiceNote(recording: { bytes: ArrayBuffer; type: string; duration: number }, create: (body: string) => Promise<{ id: string; updatedAt?: string | null }>): Promise<unknown>
+voiceNote(recording: { bytes: ArrayBuffer; type: string; duration: number }, create: (body: string) => Promise<{ id: string; updatedAt?: string | null; body_rev?: string | null }>): Promise<unknown>
 ```
 
 ### useTranscripts
@@ -737,9 +886,8 @@ Lists or cards side by side when there is room (about 280 px each), one under an
 
 ```tsx
 <div className="pa-grid">
-  <Card title="In progress"><p>2 projects</p></Card>
-  <Card title="Overdue"><p>1 project</p></Card>
-  <Card title="Budget"><p>4,500</p></Card>
+  <List label="Doing" rows={[{ key: "1", title: "Seed swap poster" }, { key: "2", title: "Fernhill shop rebrand" }]} />
+  <List label="Ideas" rows={[{ key: "3", title: "Cargo bike zine" }, { key: "4", title: "Hall signage" }]} />
 </div>
 ```
 
