@@ -1,0 +1,131 @@
+---
+title: "Connect an applet to other services"
+nav: "Buzz, Techne and other servers"
+summary: "An applet can read a Buzz room, post to a Techne circle, or call any https server. It never reaches them itself: the Parachute app talks for it, signs as you, and asks you first."
+door: build
+order: 0.6
+checked: "parachute (the app) next 2026-12-02: docs/design/SERVICES.md, docs/design/TECHNE.md, docs/WRITE-AN-APPLET.md, src/applet/services.ts and techne.ts (the declarations below pass parseServices and parseTechne), src-tauri/src/services.rs (a token goes as Authorization: Bearer), applets/room.tsx and techne.tsx, src/services/native.ts (a browser has no key); Techne is on next only, the rest on main"
+---
+
+An applet has no network of its own. It names the servers it wants on its record; the app shows them on its card; once
+you press **Allow**, the app makes each call for it and signs as you where the server asks. The applet never sees your
+key, a token or a password.
+
+Three kinds are built in:
+
+| To reach | The record names it in | How the app signs in there |
+|---|---|---|
+| A **Buzz room** (any Nostr relay) | `fields.services`, kind `nostr-relay` | It answers the relay's sign-in with your key. |
+| **Any https server** | `fields.services`, kind `http` | Not at all; or each request signed with your key; or a token you give the app. |
+| A **Techne circle** | `fields.techne` | Techne's own sign-in for programs, with your key. From the app's next release. |
+
+Signing needs the app on a device that holds your key (Android or a Mac); a browser tab has none, so calls
+that sign are refused there.
+
+## What the person sees
+
+1. **The card** has a line for each server: where it is, what the app will sign there as you, and that what the applet
+   reads could reach it.
+2. **Allow** lets it run. A new server, a changed address or a new kind asks again.
+3. **A write on Techne** (posting, following) asks once more, the first time, on the app's own sheet.
+4. **A token** is typed on the app's own sheet (Settings, or **Give it a token** on the card). It is sealed on the
+   device and sent only to that server, for that applet.
+5. **Every signature is logged.** The applet's settings page shows its own.
+
+## A Buzz room
+
+A Buzz room is a group on a Nostr relay. Name the relay and the room on the record:
+
+```json
+"services": [{
+  "id": "buzz", "kind": "nostr-relay", "url": "wss://buzz.example.org",
+  "publish": [9],
+  "rooms": [{ "id": "garden", "name": "Garden" }]
+}]
+```
+
+`publish` lists what the app may post as you there (9 is a message). With `rooms`, everything it reads and posts stays
+in those rooms. Then, in the code:
+
+```tsx
+import { services } from "parachute";
+
+const relay = services.relay("buzz");
+// the latest 20 messages, then each new one; returns the function that stops it
+const stop = relay.subscribe([{ kinds: [9], "#h": ["garden"], limit: 20 }], (events) => show(events));
+// a message of your own: the app signs it as you
+await relay.publish({ kind: 9, content: "Box is up by the gate.", tags: [["h", "garden"]] });
+```
+
+The **Rooms** applet that comes with the app is a whole one: read state, pictures, typing, replies.
+
+## A Techne circle
+
+*From the app's next release.* Name Techne, what the applet may do, and the circles it works in:
+
+```json
+"techne": {
+  "at": "https://techne.computer/",
+  "can": ["read", "post"],
+  "circles": [{ "id": "did:plc:<the circle's id>", "name": "Garden circle" }]
+}
+```
+
+```tsx
+import { techne } from "parachute";
+
+const me = await techne.me();                       // { did, handle }
+const { records } = await techne.call("social.scenius.listCirclePosts", { params: { collective: CIRCLE } });
+await techne.call("social.scenius.createCirclePost", {
+  input: { collective: CIRCLE, post: { text: "Box is up by the gate.", createdAt: new Date().toISOString() } },
+});
+```
+
+Once, on Techne, the person adds this key to their account and turns on **Programs can sign in with this key**
+(Settings › Techne in the app links there). On the card they tick which circles the applet may use. It can delete only
+posts it made.
+
+<details>
+<summary>What an applet may call on Techne</summary>
+
+Reading (on the card): `social.scenius.getProfile`, `listCirclePosts`, `getCircleThread`, `listCircleProfiles`, and
+`pub.techne.draft.query.listRecords`, `getRecords`, `countRecords`. Posting (asked the first time):
+`social.scenius.createCirclePost`, `deleteCirclePost` (its own posts only). Following: `social.scenius.offerConnection`.
+Any other method is refused for every applet.
+
+</details>
+
+## Any https server
+
+```json
+"services": [{ "id": "weather", "kind": "http", "url": "https://api.example.com/v1/", "auth": "token" }]
+```
+
+```tsx
+const r = await services.fetch("weather", "forecast?city=Boulder", { as: "json" });
+// r is { status, headers, body }
+```
+
+Requests stay under the `url`. `auth` is `none` (the default), `nip98` (each request signed with your key, for servers
+that take Nostr sign-in) or `token` (one the person gives the app; it goes as `Authorization: Bearer`). A Parachute
+server can't be one of these: an applet reaches vaults only through its card's folders.
+
+## Is a new integration as easy as a component?
+
+- **A new server of a kind above: yes.** It is a few lines on the applet's record, like using a
+  [component](/docs/build/components/). Nothing in the app changes.
+- **A new kind: no, on purpose.** A new protocol or a new way to sign in (as Techne's was) is a change to the app
+  itself: its code that signs (in Rust, on the device), the card's words, tests, then a release. The app is what holds
+  your key, so every way it signs lives in its own code, where it can be checked. An applet can't teach it a new one.
+  To ask for one, open an issue on [the app's repository](https://github.com/ParachuteComputer/parachute/issues).
+
+<details>
+<summary>More: limits, the deny list, mail and approvals</summary>
+
+An applet names at most six services. A relay may also carry files (`media`), notes sealed to your key (`private`),
+answers to Uni's cards (`approvals`) and pushed mentions (`notify`). Some kinds are never signed for any applet,
+declared or not: your profile, contacts, plain-text DMs, wallets, zaps, room and relay admin, Buzz's commands, and the
+app's own approvals. Every key, with its exact rules: [the applet record](/docs/build/reference/applet/#its-servers-fieldsservices),
+and the calls: [the kit](/docs/build/reference/kit/).
+
+</details>

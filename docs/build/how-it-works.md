@@ -6,7 +6,7 @@ order: 1
 checked: "a run on a parachute-core 0.9.0-pre.1 hub (manage-types, create-record, query-records, POST /api/notes); parachute docs/WRITE-AN-APPLET.md, docs/NAVIGATION.md, src/applet/modules/vault.ts"
 ---
 
-Parachute has four layers: a vault, and three kinds of record in it. Here is one person's reading tracker passing through all four.
+Parachute has four layers: a vault, and three kinds of record in it. Here is one person's reading tracker passing through all four. (The whole picture, with the app and the services an applet may talk to: [how it fits together](/docs/use/how-it-fits/).)
 
 | Layer | What it is | The reading tracker |
 |---|---|---|
@@ -60,4 +60,4 @@ The AI pins Reading on the bar by writing the bundle record. The next time the p
 
 ## What an applet can't do, and who does it instead
 
-An applet writes **only a record's body**, in the folders on its card; never fields, types or tags, and never deletes. So the person's AI moves a book to *Read* (`update-record` with `"fields": {"status": "done"}`), or the applet keeps that state in the body. Plan for it when you design one.
+An applet never deletes, and writes only in the folders on its card. In today's app it writes **only a record's body**, never fields, types or tags: so the person's AI moves a book to *Read* (`update-record` with `"fields": {"status": "done"}`), or the applet keeps that state in the body. From the app's next release it changes fields, types and tags too (`vault.updateRecord`, [the kit](/docs/build/reference/kit/)), so a tap can move the book. Plan for the app your people have.

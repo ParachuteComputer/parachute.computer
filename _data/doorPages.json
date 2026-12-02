@@ -11,11 +11,19 @@
   {
     "door": "build",
     "title": "Build on Parachute",
-    "who": "For builders and their AI. Types, records, applets and bundles are all records in a vault; these pages say how to write each one.",
+    "who": "For builders and their AI. Start with your first applet; the reference at the end has every key and part, for when you or your AI need it.",
     "name": "Build",
     "label": "Build: for builders and their AI",
-    "short": "For builders and their AI: types, records, applets, bundles.",
-    "card": "Make types, records and small screens, with your AI."
+    "short": "For builders and their AI: your first applet, other services, then the reference.",
+    "card": "Make small screens in your app, with your AI.",
+    "reference": [
+      "make-an-applet",
+      "applet-examples",
+      "components",
+      "packs/core-types",
+      "packs/clients",
+      "packs/reading"
+    ]
   },
   {
     "door": "run",

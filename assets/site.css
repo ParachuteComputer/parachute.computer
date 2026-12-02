@@ -565,3 +565,6 @@ main :not(pre) > code { color: var(--text); }
 .doc-body details.checked > summary::after { margin-left: .5rem; padding-left: 0; }
 .doc-body details.checked p { margin: 0 0 1rem; font: var(--fs-label)/1.6 var(--sans); color: var(--muted); }
 .doc-body details.checked code { white-space: normal; overflow-wrap: anywhere; }
+
+/* The picture on "How it fits together": one column, at most its own width (T-476). */
+.doc-body img.fits { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto 1.5rem; }

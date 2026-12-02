@@ -1,5 +1,6 @@
 ---
 title: "Make an applet and get it approved"
+nav: "Applet recipe, in full"
 summary: "An applet is one record: a manifest in its fields, TSX in its body. Write it, and the person allows it on its card."
 door: build
 order: 4
@@ -81,7 +82,7 @@ export default function Reading() {
 
 ## The code
 
-- Import only `react`, `react-dom` and `parachute` (the app's kit), and components (`component:<id>`, in [the record reference](/docs/build/reference/applet/)). No npm packages, no network, no storage of your own.
+- Import only `react`, `react-dom` and `parachute` (the app's kit), and components (`component:<id>`, in [the record reference](/docs/build/reference/applet/)). No npm packages, no network or storage of your own: a server it talks to goes through the app ([other services](/docs/build/other-services/)).
 - Build the screen from the kit's parts: `Page`, `List`, `Field`, `Empty`, `Loading`, `Problem`, `Button`, `Note`, and `when` for every date: `when.short(t)` to show one, `when.stamp(t)` (`2026-11-17 09-41`) to write one into a name or a line. Never format a date yourself. The parts follow the person's theme, so your applet looks like the rest of the app. Every part, with when to use it, its props and an example: [Components](/docs/build/components/). What to build each common ask with is below, under "Make it look like Parachute"; whole applets to copy from: [Three applets to copy from](/docs/build/applet-examples/).
 - Read with `vault.queryRecords`, `vault.getRecord`; write with `vault.createRecord({ path, body, types?, tags?, fields? })` and `vault.updateRecord(id, { if_updated_at, body?, fields?, types?, tags? })`.
 - **Keep state in fields**, not in the body: a box the person ticks is a field (`fields: { book_status: "read" }`), so the vault, the note view and the person's AI read the same value. An applet never deletes, and the only types it gives or takes away are the ones its card names for a folder it `opens`. An app from before this refuses a write with fields, types or tags (`bad_params`): see [the kit](/docs/build/reference/kit/) for older apps.

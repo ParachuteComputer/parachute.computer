@@ -70,7 +70,9 @@ this file only carries what the repo can't tell you.
   Fraunces for names and the one big line (`--display`), the midday sky at the head of every page and a band of ground
   as the footer. When the app's theme moves (`parachute: src/theme/theme.ts`), move these with it.
 - **Door labels live in `_data/doorPages.json`** (the docs page's cards, the door pages, the list beside every docs
-  page and llms.txt all read them).
+  page and llms.txt all read them). So does each door's `reference` list: hand-written pages (the applet recipe,
+  components, examples, packs) that are listed after the guides, with the generated `reference/` pages, so a person
+  meets the guides first. Addresses don't change.
 
 Architecture design notes live in `design/`; update them when the shape they
 describe changes, not per commit.
