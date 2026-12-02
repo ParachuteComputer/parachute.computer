@@ -65,7 +65,13 @@ for (const f of files.filter(LIVE)) {
     if (html.includes('http-equiv="refresh"')) continue; // a redirect page: its target is checked below
     for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       let href = m[1].replace(/&amp;/g, "&");
-      if (href.startsWith("#") || /^(mailto|tel|javascript|data):/.test(href)) continue;
+      // an anchor on the same page lands on one of its ids
+      if (href.startsWith("#")) {
+        let id; try { id = decodeURIComponent(href.slice(1)); } catch { fail(`${f}: ${href} is not a valid anchor`); continue; }
+        if (id && !idsIn(f).has(id)) fail(`${f}: no ${href} on the page`);
+        continue;
+      }
+      if (/^(mailto|tel|javascript|data):/.test(href)) continue;
       if (!href.startsWith("/") && !href.startsWith(ORIGIN)) {
         if (/^[a-z]+:/i.test(href)) continue;
         href = path.posix.join("/" + path.relative(SITE, path.dirname(f)), href);
@@ -73,7 +79,7 @@ for (const f of files.filter(LIVE)) {
       checkLink(f, href);
     }
   } else if (f.endsWith(".md") || f.endsWith(".txt")) {
-    const text = fs.readFileSync(f, "utf8").replace(/```[\s\S]*?```/g, "");
+    const text = fs.readFileSync(f, "utf8").replace(/```[\s\S]*?```/g, "").replace(/``[^\n]*?``/g, "").replace(/`[^`\n]*`/g, "");
     for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) checkLink(f, m[1]);
   }
 }

@@ -4,41 +4,138 @@ summary: "Make it look like Parachute, then three whole applets: recipe cards, a
 door: "build"
 order: 23
 nav: "Reference: worked examples"
-checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at e467a04"
+checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at f09dfb3"
 ---
-*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/e467a048cb40aa920f187e816975c2075d073fbf/docs/WRITE-AN-APPLET.md) at e467a04; a bundle is still called an "app" there. Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/).*
+*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md) at f09dfb3; a bundle is still called an "app" there. Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/).*
 
 ## Make it look like Parachute
 
 An applet looks like the rest of Parachute without any CSS of its own. Three steps, in this order:
 
-1. **Draw it with the parts.** `Page` is the screen (its title, width and margins). `List` holds rows, `Card` a block
+1. **Draw it with the parts.** `Page` is the screen: its title in the hour's sky, its width and margins, a column
+   that scrolls ([LOOK.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/LOOK.md)); a line to write in is pinned at its foot (`Write dock`). `List` holds rows, `Card` a block
    that stands apart, `Field`, `Search` and `Write` take words, `Button` acts (one `primary` on a screen), `Tabs`
    switch places, `Table` and `Fields` show records, `Empty`, `Loading` and `Problem` say what state it is in,
    `Drawer` holds a detail or a short form, and `toast` says what an action did. Each part follows the person's
    theme and their look (paper, almanac, book, daylight), light and dark, on a phone and a computer. Every part,
-   drawn live with the code that draws it: [Components](/docs/build/components/).
+   with when to use it and the code that draws it: [Components](/docs/build/components/); drawn live in the app at
+   Applets › Parts for building applets.
 2. **Plain HTML is drawn too.** `<h1>`, `<p>`, `<ul>`, `<table>`, `<blockquote>`, `<button>`, `<input>` and
-   `<select>` come out in the theme. In an HTML applet, the parts' classes give the same look as the parts:
-   `<button class="pa-button pa-primary">`, `<div class="pa-card">`.
+   `<select>` come out in the theme. That is for an applet written as an HTML page, where the parts' classes give
+   the same look as the parts (`<button class="pa-button pa-primary">`, `<div class="pa-card">`), and for text in
+   TSX (a heading, a paragraph). In TSX, what a part draws (a button, an input, a list, a link) is the part.
 3. **Your own CSS only for what is yours** (a board, a chart, a grid of days), written on the tokens, never on fixed
    values: colours `var(--text)`, `var(--muted)`, `var(--line)`, `var(--accent)`, `var(--surface)`; space
    `var(--pad)` and `var(--gap)`; rules `var(--line-row)` and `var(--line-head)`; corners `var(--radius-card)`,
-   `var(--radius-field)`; type `var(--fs-title)` … `var(--fs-label)` in `var(--serif)` or `var(--sans)`. A fixed
-   colour or size breaks in dark mode and on an e-paper screen. The tokens: [THEME.md](https://github.com/ParachuteComputer/parachute/blob/e467a048cb40aa920f187e816975c2075d073fbf/docs/THEME.md#in-an-applet).
-   What you write wins over the kit's own rules ([THEME.md](https://github.com/ParachuteComputer/parachute/blob/e467a048cb40aa920f187e816975c2075d073fbf/docs/THEME.md#the-order-of-styles)).
+   `var(--radius-field)`; type `var(--fs-display)` … `var(--fs-label)` in `var(--display)`, `var(--serif)` or `var(--sans)`. A fixed
+   colour or size breaks in dark mode and on an e-paper screen. The tokens: [THEME.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/THEME.md#in-an-applet).
+   What you write wins over the kit's own rules ([THEME.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/THEME.md#the-order-of-styles)).
 
 Before you hand it over, check it the way a person sees it:
 
 - One title (the `Page`'s, the applet's own name), and the content starts at the top of the screen: no empty hero, no
   big gaps.
-- One main action, as `kind="primary"`; the rest plain or quiet.
+- One main action, as `kind="primary"` (it is the coral on the screen); the rest plain or quiet.
+- A place scrolls, as on any phone: the `Page` holds the column; what the person writes in as they read (a chat's
+  reply, a line for today) is a `Write dock`, pinned at the foot. Motion of your own asks `still()`.
 - Rows, not boxes: a `List` for things of a kind; a `Card` only for a block that stands apart.
 - Every state has words: `Loading` while reading, `Empty` with what to do next, `Problem` with Try again, a `toast`
   after an action.
-- It works at 390 px (a phone) and 1600 px (a computer): `Page` holds the width; `wide` lets a board grow on a
-  computer, and `pa-grid` makes its columns.
+- It works at 390 px (a phone) and 1600 px (a computer): `Page` holds the width at a reading measure; `wide` lets a
+  board grow there, and `pa-grid` makes its columns.
 - No fixed colour, size or font anywhere: it reads in light, in dark and on the Daylight's black and white.
+
+## Start from the template, check before it goes in
+
+With this repo checked out, the shortest way in is to copy the starter and check it before it goes into a vault:
+
+- `applets/starter.json` and `applets/starter.tsx`: a small applet that lists, searches, adds, opens and edits notes in
+  `Notes/`, and draws the pictures attached to them (`<Note id={…} />`). Change its `path` (two applets can't share one), its id and name, and its folder, which is written in three
+  places: `FOLDER` in the `.tsx`, the `access` rule's `path`, and the `opens` entry's `path`. Its name is `NAME` in the
+  `.tsx`, the same as the `.json`'s `name`. `e2e/starter.spec.ts` runs
+  it as shipped, against a real hub.
+- `applets/parachute.d.ts`: types for `import { … } from "parachute"`, for an editor (a test holds it to the kit's parts
+  and type-checks the starter against it).
+- `npx vite-node scripts/check-applet.ts applets/<name> [--strict]`: reads the record as the app does (the manifest and
+  each field it may leave out), compiles the code with the app's compiler, refuses what the frame won't load (an npm
+  package, a relative file), and says which parts need a higher `needs` and what the kit would draw instead.
+  `--strict` fails on a warning too.
+
+## An applet of several files
+
+A small applet is one record. A big one (a few hundred lines and up) can be a folder: its main record, and files of
+its own beside it, each a record in the folder named after it. The main record imports them by path:
+
+```
+Applets/Reading                 the applet: tagged applet, its manifest in fields, its main module in body
+Applets/Reading/books           extension tsx: what a book is, the one read the screens share
+Applets/Reading/shelf           extension tsx: a part of its own
+Applets/Reading/styles          extension css: its own CSS, on the theme's variables
+```
+
+```tsx
+import { Shelf } from "./shelf";
+import { useBooks } from "./books";
+import "./styles.css";
+```
+
+- A file is `./name` (a TSX or JSX module) or `./name.css` (CSS); `name` is lower-case letters, digits and dashes, 40
+  at most. Only its own folder, one level: no `../`, no `./a/b`. 24 files at most, and keep nothing else in the folder.
+  A file carries no tags (a record there tagged `applet` or `component` is that, not a file).
+- A file may import what the main record may (`react`, `parachute`) and the applet's other files; only the main record
+  imports a component (`component:<id>`).
+- The files are the applet's code. Its hash covers every file, so a change to any one is a change to the applet: the
+  card asks again before the new version runs (always: the quiet line for a change your AI made is for applets of one
+  record), lists the files ("Has 4 files of its own in its folder") and names the file that changed. A file written
+  while the applet is open is seen at once, as a change to its record is. Vault's list of applets says the same.
+- They are the app's own records, as the applet's is: no applet writes one, and they don't show among a vault's notes.
+  That holds for every record with the extension `css`: a vault keeps CSS only as an applet's.
+- Give the record `"needs": 13`: an older app can't load the files, and says "Update Parachute" instead.
+- Write each file with `create-record` (`path: "Applets/Reading/shelf"`, `extension: "tsx"`, no tags), and change one
+  with `update-record`, as for the main record. Check the whole folder first: `npx vite-node scripts/check-applet.ts
+  <stem> --strict` reads the files from a folder named `<stem>` beside `<stem>.json`.
+
+Parachute's own applets are one record each, and bring in nothing from a vault: a copy made with Make it mine is one
+record too, until Parachute's own are folders.
+
+## A project of many files
+
+An applet is one record of code, but it needn't be written as one file. A React project of many files (its own
+modules, a context, npm packages) becomes one record with:
+
+```bash
+# from this repo; the paths are your project's
+npx vite-node scripts/bundle-applet.ts ../my-applet/src/main.tsx --record ../my-applet/applet.json [--out dir] [--minify]
+```
+
+`applet.json` is the record's `path`, `tags` and `fields`, as `applets/starter.json`. It writes `<stem>.bundled.json`
+and `<stem>.bundled.jsx` (one ES module, JSX already compiled) and checks them as `check-applet.ts` does. What the frame
+gives stays an import: `react`, `react-dom`, `react-dom/client`, `react/jsx-runtime`, `parachute` and `component:<id>`.
+Everything else is folded in, built for production; any other path into those packages (`react-dom/server`) is refused,
+as the frame would refuse it. Each import is said once at the top of the file, where the frame reads them. A stylesheet
+or a picture is refused, with the reason: an applet draws with the kit and its theme's CSS variables. It may `await`
+at its top level. `e2e/fixtures/bundled` is a small project done this way, and `e2e/bundled.spec.ts` runs it.
+
+How big it may be:
+- Opened from someone else's vault, the code may be 200 KB at most (`MAX_CODE_CHARS`). From your own, the app sets none.
+- The device keeps an applet compiled when its compiled code is 250 KB or less (`KEEP_ONE_CHARS`, a quarter of the
+  1 MB kept). A bigger one still runs, but it is compiled again on each open. `--minify` is the first thing to try.
+
+## As a website
+
+The same code, unchanged, can be a website people link their Parachute to (`packages/applet-kit`):
+
+```bash
+APPLET=applets/starter npx vite --config packages/applet-kit/site/vite.config.ts
+```
+
+The page asks for a Parachute's address and a vault, and the hub asks its person to approve the website for that
+vault's read and write. Then the applet runs on it, in the app's look and fonts. What a folder applet uses crosses: the
+kit's parts, `vault`, `useSaved` and `saved` (kept in this browser, per linked vault, forgotten on Unlink) and
+`theme`. `app` only opens a web link. `vaults`, `services`, `storage`, `voice` and `signal` read as `undefined`, so
+the applet still builds and can fall back; `component:` imports are the app's. A project of many files serves the
+same way from its bundle: `APPLET=applets/applet.bundled`. On the website the scope is the whole vault the person approved, not the folders the card names, so a website
+is for applets people trust with that vault. `e2e/website.spec.ts` links the starter to a real hub this way.
 
 ## A worked example
 
@@ -137,7 +234,7 @@ export default function RecipeCards() {
 
 ## A home applet
 
-The applet the app opens on start, which the person or their agent chooses ([NAVIGATION.md](https://github.com/ParachuteComputer/parachute/blob/e467a048cb40aa920f187e816975c2075d073fbf/docs/NAVIGATION.md)). Any
+The applet the app opens on start, which the person or their agent chooses ([NAVIGATION.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/NAVIGATION.md)). Any
 applet can be one; this one shows what changed lately across all the person's vaults, a day at a time, and their
 pinned applets. It reads no folder of its own vault, so it has no `access`; it asks the app for the three things in
 `fields.app`, and its card says so. Create it with `create-record`:
@@ -167,16 +264,18 @@ pinned applets. It reads no folder of its own vault, so it has no `access`; it a
 }
 ```
 
-Then make it the home: write the settings note in the home vault (`Parachute/Settings`, tagged `parachute-settings`):
+Then make it the first screen: set `start` in the open bundle's record (`Parachute/Bundles/<id>`,
+[NAVIGATION.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/NAVIGATION.md#bundles)):
 
 ```json
-{ "fields": { "parachute": { "start": { "vault": "<the vault's name>", "applet": "Applets/Home" } } } }
+"start": { "vault": "<the vault's name>", "applet": "Applets/Home" }
 ```
 
 The next time the app starts, it opens on Home and shows its card; once the person taps Allow, it opens there by itself.
-They can also long-press it in the list and tap **Open on start**, and pin it first on the bar.
+They can also choose it in Settings → **Your bar** → **Opens on** (it lists the applets on the bar), or long-press it in Applets
+and tap **Open on start**, and pin it first on the bar.
 
-Two home applets ship with the app, in `applets/`: `home` (Parachute Simplified's starter: a line into `Inbox/`, the
+Two home applets ship with the app, in `applets/`: `home` (the starting layout's starter: a line into `Inbox/`, the
 newest notes, the pins) and `today` (for a person with rooms and a journal: what wants you in your rooms (an open ask, or
 a line that names you since you last read or wrote there, by the read state Rooms keeps), the latest from one key,
 today's journal and a line for it; it reads again each time it is shown; `--set relay=… --set uni=<hex key>`). `app.open` also takes an applet
@@ -286,7 +385,7 @@ the page keeps nothing of its own that could drift from its card.
 ### What the card says
 
 The card's face says it short, by what it means to a person (one line per server, the approval key on its own line,
-the small asks on one "Also" line: [design/PERMISSIONS.md](https://github.com/ParachuteComputer/parachute/blob/e467a048cb40aa920f187e816975c2075d073fbf/docs/design/PERMISSIONS.md)). Under **Show details**, each line
+the small asks on one "Also" line: [design/PERMISSIONS.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/design/PERMISSIONS.md)). Under **Show details**, each line
 in the app's own words, from the declaration:
 
 > Read notes outside its own folder, in Areas/Garden/ ·
@@ -317,14 +416,36 @@ empty, and the page says what to write first.
 
 ## What the person sees
 
-1. The applet shows in the vault, beside its name and glyph.
+1. The applet shows in Applets, beside its name and glyph.
 2. The first time they open it, a card says what it asks for ("Read and add notes in Recipes/", "Open recipe notes in
    Recipes/ when you tap one"). Nothing runs until they tap **Allow**.
 3. The app turns the TSX into JavaScript the first time that version is opened (before the card), and keeps it.
-4. When you change the code or what it asks for, the card shows again before the new version runs.
+4. When you change the code or what it asks for, the card shows again before the new version runs (on Parachute Cloud a
+   change of code alone, in an applet that reaches only its own vault, runs at once with a quiet line instead).
 
 If the code doesn't compile, the app says so, with the reason, and runs nothing. If it imports something the app doesn't
 provide, or throws while starting, the applet shows one line saying why.
 
+## Changing one of Parachute's own
+
+Vault, Journal, Capture, Recorder and Home are Parachute's, and their code is the app's: an AI can't edit them in place. When a
+person asks you to change Parachute's Vault (or Journal, Capture, Recorder, Home), ask them to tap **Make it mine** (on the applet's ⋯
+menu, or its row in Applets). That writes a copy of their own, `Applets/<Name>` in the home vault. Change that copy.
+Vault is a folder (its main record and its own files, `Applets/Vault/helpers`, `…/sharing`, `…/styles` …): the copy
+is too, so change the file that holds what you're changing, as for any [applet of several files](#an-applet-of-several-files).
+
+The copy's record carries `copied_from`, in its fields, beside `applet`:
+
+```json
+"copied_from": { "publisher": "https://parachute.computer/applets/", "applet": "vault", "version": 5, "at": "2026-11-30T09:00:00Z" }
+```
+
+Leave it as it is. While the copy's code, its files and its fields (all but `copied_from`) are exactly what the app ships, it runs as
+Parachute's own, with no card. Your first change makes it an ordinary applet, so its card asks once, as for any applet
+you write; allowed, it runs. It stops following Parachute's updates: when Parachute's is newer, Applets says so, with
+**Go back**, which puts Parachute's on the bar again and leaves the copy where it is. A record that says `copied_from` but
+isn't Parachute's code gains nothing from it: it is an ordinary applet and its card asks
+([design/PARACHUTE-SOURCE.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/design/PARACHUTE-SOURCE.md#make-it-mine)).
+
 To change the screens around the notes instead (the list, a vault, a note), see
-[CHANGE-YOUR-FRAME.md](https://github.com/ParachuteComputer/parachute/blob/e467a048cb40aa920f187e816975c2075d073fbf/docs/CHANGE-YOUR-FRAME.md).
+[CHANGE-YOUR-FRAME.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/CHANGE-YOUR-FRAME.md).

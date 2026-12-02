@@ -120,7 +120,7 @@ async function applet() {
     .replace(/\[COMPONENTS\.md\]\(\/docs\/build\/components\/\)/g, "[Components](/docs/build/components/)")
     // and paths in backticks that name files stay as text
     ;
-  // Three pages, cut at the guide's own headings, so each fits in one tool result for an AI (the docs tool hands over
+  // Five pages, cut at the guide's own headings, so each fits in one tool result for an AI (the docs tool hands over
   // one page at a time, and a client keeps a result to about 25k tokens).
   // a heading of the guide's, `## <text>` or `### <text…>` (a `###` one by how its text starts)
   const at = (h) => { const two = body.indexOf(`\n## ${h}\n`); return two >= 0 ? two : body.indexOf(`\n### ${h}`); };
@@ -140,8 +140,20 @@ async function applet() {
     ["kit-parts", "Applet reference: the kit's parts", "Every part an applet imports, saved state, and links.", 22.5, "Reference: the kit's parts", "The parts", "Make it look like Parachute", "Before: [the kit](/docs/build/reference/kit/). Next: [worked examples](/docs/build/reference/applet-examples/)."],
     ["applet-examples", "Applet reference: worked examples", "Make it look like Parachute, then three whole applets: recipe cards, a home applet, and an area with its room.", 23, "Reference: worked examples", "Make it look like Parachute", null, "Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/)."],
   ];
-  for (const [file, title, summary, order, nav, from, to, links] of pages) {
-    const text = front({ title, summary, door: "build", order, nav, checked: `copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at ${sha.slice(0, 7)}` }) + note(links) + cut(from, to);
+  // the guide links its own headings (`#links`); once cut, a heading may be on another page, so such a link goes there
+  // (the ids as the site gives them, eleventy.config.js)
+  const slug = (t) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/`/g, "").toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replace(/ /g, "-");
+  const prose = (t) => t.replace(/```[\s\S]*?```/g, ""); // a `# comment` in a code block is no heading
+  const sections = pages.map(([file, , , , , from, to]) => [file, cut(from, to)]);
+  const ids = new Map(sections.map(([file, section]) => [file, new Set([...prose(section).matchAll(/^#+ (.+)$/gm)].map((m) => slug(m[1])))]));
+  const homeOf = (id, file) => ids.get(file).has(id) ? file : sections.map(([f]) => f).find((f) => ids.get(f).has(id));
+  for (const [i, [file, title, summary, order, nav, , , links]] of pages.entries()) {
+    // outside code (a fence or an inline span is kept as it is)
+    const section = sections[i][1].split(/(```[\s\S]*?```|`[^`\n]*`)/).map((part, k) => k % 2 ? part : part.replace(/\]\(#([^)\s]+)\)/g, (m, id) => {
+      const home = homeOf(id, file);
+      return home && home !== file ? `](/docs/build/reference/${home}/#${id})` : m;
+    })).join("");
+    const text = front({ title, summary, door: "build", order, nav, checked: `copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at ${sha.slice(0, 7)}` }) + note(links) + section;
     if (text.length > 40000) throw new Error(`${file}.md is ${text.length} characters: too long for one tool result; cut it again`);
     writeFileSync(join(OUT, `${file}.md`), text);
   }
