@@ -3,8 +3,6 @@ title: "Your own copy of the docs"
 summary: "Advanced. Your server's AI reads these pages from parachute.computer for its version. Serve your own copy, or turn it off, with `docs.base_url`."
 door: run
 order: 9
-status: next
-status_note: "The docs tool's base_url setting comes with the Parachute release after 0.9.0-pre.2 (core's docs tool, T-476). Until then the tool, where a server has it, reads parachute.computer."
 checked: "agentdocs DESIGN.md §1, §5 (T-476: the docs tool, docs.base_url, PARACHUTE_DOCS_URL, latest.json every six hours); this site's _data/site.js (SITE_ORIGIN), _data/versions.json, docs-versioned.njk, docs-index-json.njk, latest-json.njk"
 ---
 

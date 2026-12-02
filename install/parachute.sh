@@ -25,9 +25,9 @@
 #
 # Options (flags or env — flags win):
 #   --domain <host>        PARACHUTE_DOMAIN      public hostname; enables Caddy (Linux)
-#   --channel <tag>        PARACHUTE_CHANNEL     npm dist-tag: latest (the current release) or beta (the
-#                                                next release's pre-releases). Default: the newest 0.9 or
-#                                                later (beta until 0.9.0 is latest); a 0.8 box keeps 0.8.
+#   --channel <tag>        PARACHUTE_CHANNEL     npm dist-tag: latest (the current release) or beta (a
+#                                                later line's pre-releases). Default: the newest 0.9 or
+#                                                later; a 0.8 box keeps 0.8.
 #                                                latest or rc with --v07
 #   --v07                  PARACHUTE_V07=1       install 0.7 (@openparachute/hub + vault) instead
 #   --no-transcription     PARACHUTE_NO_TRANSCRIPTION=1

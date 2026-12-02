@@ -43,7 +43,7 @@ update-record { "id": "Books/Piranesi", "fields": { "status": "read" }, "if_upda
 
 ## Give the person its link
 
-After your AI creates or changes a record, the reply carries `link` (from the release after 0.9.0-pre.2): its address in your own Parachute app. Your AI gives it to you as it is, and never builds one.
+After your AI creates or changes a record, the reply carries `link`: its address in your own Parachute app. Your AI gives it to you as it is, and never builds one.
 
 ```json
 { "id": "01KA…", "path": "Books/Piranesi", "link": "https://my.parachute.computer/v/home/n/01KA…",
