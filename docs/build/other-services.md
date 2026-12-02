@@ -30,15 +30,15 @@ Three kinds are built in:
 1. **The card** has a line for each server: where it is, what the app will sign there as you, and that what the applet
    reads could reach it.
 2. **Allow** lets it run. A new server, a changed address or a new kind asks again.
-3. **A write on Techne** (posting, following) asks once more, the first time, on the app's own sheet. After that yes it
-   doesn't ask again.
+3. **A write on Techne** (posting, following) asks once more, the first time, on the app's own sheet. Once you've said yes,
+   it doesn't ask again.
 4. **A token** is typed on the app's own sheet (Settings, or **Give it a token** on the card). It is sealed on the
    device and sent only to that server, for that applet.
 5. **Every signature is logged.** The applet's settings page shows its own.
 
 ## A Buzz room
 
-A Buzz room is a group on a Nostr relay. Name the relay and the room on the record:
+A Buzz room is a group on a Nostr relay. Name the relay and the room in the applet record's `fields`:
 
 ```json
 "services": [{
@@ -65,7 +65,7 @@ The **Rooms** applet that comes with the app is a whole one: read state, picture
 
 ## A Techne circle
 
-*From the app's next release.* Name Techne, what the applet may do, and the circles it works in:
+*From the app's next release.* Name Techne, what the applet may do, and the circles it works in, in the record's `fields`:
 
 ```json
 "techne": {

@@ -131,7 +131,7 @@ async function applet() {
     return body.slice(i, j).trim() + "\n";
   };
   // AT THE APP'S RELEASE that carries this guide: say "today's app" instead of "the app's next release" here (T-476).
-  const note = (short) => `*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](${blob("docs/WRITE-AN-APPLET.md")}) at ${sha.slice(0, 7)}; a bundle is still called an "app" there. It describes the app's next release; where today's app differs, [Make an applet](/docs/build/make-an-applet/) says so, and a part's *level* is the app's version that has it (an applet that uses one gives its record \`"needs": <level>\`). ${short}*\n\n`;
+  const note = (short) => `*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](${blob("docs/WRITE-AN-APPLET.md")}) at ${sha.slice(0, 7)}; a bundle is still called an "app" there. It describes the app's next release; where today's app differs, [Make an applet](/docs/build/make-an-applet/) says so, and a part's *level* is the app's version that has it (an applet that uses one gives its record \`"needs": <level>\`; today's app is level 1). ${short}*\n\n`;
   const pages = [
     ["applet", "Applet reference: the record", "The applet record in full: the manifest, what it opens, its servers, its signals.", 21, "Reference: the applet record", null, "The code", "The short version: [Make an applet](/docs/build/make-an-applet/). Next: [the code](/docs/build/reference/code/)."],
     // the code in three, at the guide's own headings (as one page the kit went over the limit below): writing it, the

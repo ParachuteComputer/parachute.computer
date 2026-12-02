@@ -87,7 +87,7 @@ export default function Reading() {
 - **Opening a record on a tap** takes `"app": ["open"]` in the record's fields and `onPress: () => link.open(book)` on the row (`link` from `"parachute"`). The record opens in the applet that opens its kind (here, this one: it hears it through `onOpen`), else in the plain view. Without `open`, a row with no `onPress` is just text. Say only what your code does.
 - No `<form>` submits (the frame doesn't allow them): use a button's `onClick`.
 
-From the app's next release: `createRecord` and `updateRecord` take `fields`, `types` and `tags` too, so a tap can keep state in a field (`fields: { status: "read" }`; the only types an applet gives or takes away are the ones its card names for a folder it `opens`); a `<form>` works, its submit sent to your `onSubmit`. [The kit](/docs/build/reference/kit/) has both, and how to fall back for older apps.
+From the app's next release: `createRecord` and `updateRecord` take `fields`, `types` and `tags` too, so a tap can keep state in a field (`fields: { status: "read" }`; the only types an applet gives or takes away are the ones its card names for a folder it `opens`); a `<form>` works, its submit sent to your `onSubmit`. [The kit](/docs/build/reference/kit/) has both, and how to fall back for older apps. Today's app is level 1 and doesn't read `needs`; every part or call the reference gives a higher level comes with the next release.
 
 <!-- look: from parachute-core build-recipes.ts appletLook (npm run docs:sync -- recipes); don't edit between the marks -->
 ## Make it look like Parachute

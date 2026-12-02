@@ -12,7 +12,7 @@ or build: your AI writes the record, and the app runs it once you allow it
 ([how it fits together](/docs/use/how-it-fits/)).
 
 You need a vault, your AI connected with **Read & write** ([five-minute guide](/docs/use/start/)), and the Parachute app
-open.
+open (in your browser at my.parachute.computer).
 
 ## 1. Ask for it
 
@@ -33,7 +33,7 @@ Today's app lets an applet change only a record's text, so the tap to mark a boo
 Open the link, or **Applets** in the app, where it is marked **New**. Before it runs, the app shows its card: what it
 asks for, in words. This one should ask to read, add and change notes in Books/, and nothing else.
 
-Press **Allow**. It runs, and stays on your bar until you pin it or say **Not now**
+Press **Allow** and it runs. A new applet sits on your bar by itself; pin it to keep it there, or say **Not now**
 ([your bar](/docs/use/your-home/)).
 
 A card that asks for more than the applet needs (every folder, a server, your files) is your cue to say **Not now** and
