@@ -122,24 +122,30 @@ async function applet() {
     ;
   // Three pages, cut at the guide's own headings, so each fits in one tool result for an AI (the docs tool hands over
   // one page at a time, and a client keeps a result to about 25k tokens).
+  // a heading of the guide's, `## <text>` or `### <text…>` (a `###` one by how its text starts)
+  const at = (h) => { const two = body.indexOf(`\n## ${h}\n`); return two >= 0 ? two : body.indexOf(`\n### ${h}`); };
   const cut = (from, to) => {
-    const i = from ? body.indexOf(`\n## ${from}\n`) : 0;
-    const j = to ? body.indexOf(`\n## ${to}\n`) : body.length;
+    const i = from ? at(from) : 0;
+    const j = to ? at(to) : body.length;
     if (i < 0 || j < 0) throw new Error(`WRITE-AN-APPLET.md at ${sha} has no heading "${i < 0 ? from : to}": update the cuts`);
     return body.slice(i, j).trim() + "\n";
   };
   const note = (short) => `*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](${blob("docs/WRITE-AN-APPLET.md")}) at ${sha.slice(0, 7)}; a bundle is still called an "app" there. ${short}*\n\n`;
   const pages = [
-    ["applet", "Applet reference: the record", "The applet record in full: the manifest, what it opens, its servers, its signals.", 21, "Reference: the applet record", null, "The code", "The short version: [Make an applet](/docs/build/make-an-applet/). Next: [the kit](/docs/build/reference/kit/)."],
-    ["kit", "Applet reference: the kit", "Every call and part an applet imports, saved state, and links.", 22, "Reference: the kit", "The code", "Make it look like Parachute", "Before: [the record](/docs/build/reference/applet/). Next: [worked examples](/docs/build/reference/applet-examples/)."],
-    ["applet-examples", "Applet reference: worked examples", "Make it look like Parachute, then three whole applets: recipe cards, a home applet, and an area with its room.", 23, "Reference: worked examples", "Make it look like Parachute", null, "Before: [the kit](/docs/build/reference/kit/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/)."],
+    ["applet", "Applet reference: the record", "The applet record in full: the manifest, what it opens, its servers, its signals.", 21, "Reference: the applet record", null, "The code", "The short version: [Make an applet](/docs/build/make-an-applet/). Next: [the code](/docs/build/reference/code/)."],
+    // the code in three, at the guide's own headings (as one page the kit went over the limit below): writing it, the
+    // kit's calls, the kit's parts
+    ["code", "Applet reference: the code", "The applet's code: something for the person, a section of Settings, and writing it on the kit.", 21.5, "Reference: the code", "The code", "The kit's calls", "Before: [the record](/docs/build/reference/applet/). Next: [the kit](/docs/build/reference/kit/)."],
+    ["kit", "Applet reference: the kit", "Every call an applet makes on the kit; components, embeds and imports.", 22, "Reference: the kit", "The kit's calls", "The parts", "Before: [the code](/docs/build/reference/code/). Next: [the kit's parts](/docs/build/reference/kit-parts/)."],
+    ["kit-parts", "Applet reference: the kit's parts", "Every part an applet imports, saved state, and links.", 22.5, "Reference: the kit's parts", "The parts", "Make it look like Parachute", "Before: [the kit](/docs/build/reference/kit/). Next: [worked examples](/docs/build/reference/applet-examples/)."],
+    ["applet-examples", "Applet reference: worked examples", "Make it look like Parachute, then three whole applets: recipe cards, a home applet, and an area with its room.", 23, "Reference: worked examples", "Make it look like Parachute", null, "Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/)."],
   ];
   for (const [file, title, summary, order, nav, from, to, links] of pages) {
     const text = front({ title, summary, door: "build", order, nav, checked: `copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at ${sha.slice(0, 7)}` }) + note(links) + cut(from, to);
     if (text.length > 40000) throw new Error(`${file}.md is ${text.length} characters: too long for one tool result; cut it again`);
     writeFileSync(join(OUT, `${file}.md`), text);
   }
-  console.log(`docs/build/reference/{applet,kit,applet-examples}.md: from ${sha}`);
+  console.log(`docs/build/reference/{applet,code,kit,kit-parts,applet-examples}.md: from ${sha}`);
 }
 
 /** A file of ParachuteComputer/parachute and the commit it is at: from a local checkout (PARACHUTE_APP_DIR), else GitHub at PARACHUTE_APP_REF. */
