@@ -3,7 +3,7 @@ title: "Make an applet and get it approved"
 summary: "An applet is one record: a manifest in its fields, TSX in its body. Write it, and the person allows it on its card."
 door: build
 order: 4
-checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet); \"Make it look like Parachute\": copied from parachute-core pull request 201 (build-recipes.ts appletLook; not in a release yet) by `npm run docs:sync -- recipes`"
+checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; not in a release yet). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet); \"Make it look like Parachute\": copied from parachute-core at 75f74a4 (build-recipes.ts appletLook; not in a release yet) by `npm run docs:sync -- recipes`"
 ---
 
 *On a 0.8 server:* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.

@@ -16,7 +16,7 @@ a phone and a computer, with no CSS of its own. (The calls that read and write, 
 are in [the kit reference](/docs/build/reference/kit/).)
 
 - **Live:** the app draws most of these examples in your own look: Applets › Parts for building applets. (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.
-- **How an applet is made** (the record, the manifest, the calls): [Make an applet](/docs/build/make-an-applet/). [The kit reference](/docs/build/reference/kit/) has each part's finer points, made from the same catalogue. (This page stays short enough for an AI to read
+- **How an applet is made** (the record, the manifest, the calls): [Make an applet](/docs/build/make-an-applet/). The parts table in the app's own guide ([WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)) has each part's finer points, made from the same catalogue. (This page stays short enough for an AI to read
   in one go.)
 - **The look and its tokens**, for what no part draws: [Change the look](/docs/build/change-the-look/). **The rules:** [Make it feel good](/docs/build/make-it-feel-good/).
 
@@ -145,7 +145,7 @@ const [open, setOpen] = useState(false);
 | `label?` | `string` |
 | `children?` | `ReactNode` |
 
-Level 4: an older app doesn't have it. Fall back for it, or give the record `"needs": 4` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 4: an older app doesn't have it. Fall back for it, or give the record `"needs": 4` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### Pages
 
@@ -169,7 +169,7 @@ Not drawn in the app's Parts page, because it fills the room its box gives it, s
 | `className?` | `string` |
 | `children?` | `ReactNode` |
 
-Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ## Showing things
 
@@ -256,7 +256,7 @@ Records as rows and columns. The first column stays in view; a header can sort.
 | `onSort?` | `(key: string) => void` |
 | `more?` | `{ label: string; onPress: () => void; busy?: boolean }` |
 
-Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### Fields
 
@@ -280,7 +280,7 @@ A record's fields, name and value, each changed where it stands.
 | `fields` | `readonly { name: string; label?: ReactNode; kind?: "text" \| "number" \| "yesno" \| "choice" \| "date" \| "list" \| "long"; choices?: readonly string[]; value: unknown; readOnly?: boolean }[]` |
 | `onSave?` | `(name: string, value: unknown) => Promise<unknown> \| void` |
 
-Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### Days
 
@@ -324,7 +324,7 @@ A figure that matters, with its name: a count, a total.
 | `value` | `ReactNode` |
 | `note?` | `ReactNode` |
 
-Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### Tag
 
@@ -347,7 +347,7 @@ A status as a word in a quiet box.
 | `wants?` | `boolean` |
 | `children?` | `ReactNode` |
 
-Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### Meter
 
@@ -370,7 +370,7 @@ How far along, as a bar.
 | `of` | `number` |
 | `label` | `string` |
 
-Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### Row
 
@@ -390,7 +390,7 @@ Things on one line, apart, wrapping when there is no room.
 | `quiet?` | `boolean` |
 | `children?` | `ReactNode` |
 
-Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ## Taking words
 
@@ -569,7 +569,7 @@ const [motion, setMotion] = useState<"flowing" | "still">("flowing");
 | `onChange` | `(value: T) => void` |
 | `disabled?` | `boolean` |
 
-Level 10: an older app doesn't have it. Fall back for it, or give the record `"needs": 10` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 10: an older app doesn't have it. Fall back for it, or give the record `"needs": 10` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### Said
 
@@ -593,7 +593,7 @@ const [said, setSaid] = useState("");
 | `children?` | `ReactNode` |
 | `then?` | `ReactNode` |
 
-Level 10: an older app doesn't have it. Fall back for it, or give the record `"needs": 10` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 10: an older app doesn't have it. Fall back for it, or give the record `"needs": 10` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ## States
 
@@ -687,7 +687,7 @@ A message's body as a good mail app draws it, its HTML made safe.
 | `onShowPictures?` | `() => void` |
 | `inline?` | `(cid: string) => Promise<Blob \| null>` |
 
-Level 9: an older app doesn't have it. Fall back for it, or give the record `"needs": 9` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 9: an older app doesn't have it. Fall back for it, or give the record `"needs": 9` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### Link
 
@@ -832,7 +832,7 @@ Whether nothing should move now: reduced motion, an e-paper screen, a still them
 still(): boolean
 ```
 
-Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ([Make an applet](/docs/build/make-an-applet/), "Older apps").
+Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/0b64cb6181de0eded6c36bb7e106c41bac87b845/docs/WRITE-AN-APPLET.md)).
 
 ### voiceNote
 

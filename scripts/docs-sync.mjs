@@ -184,12 +184,16 @@ async function components() {
   body = body
     // "the applet guide, linked below": here, the kit reference page
     .replace("are in the applet guide, linked below.)", "are in [the kit reference](/docs/build/reference/kit/).)")
-    // "Its parts table": the guide's table of every part's finer points is, here, on the kit reference page
-    .replace(/Its parts\s+table has each part's finer points/, "[The kit reference](/docs/build/reference/kit/) has each part's finer points")
+    // "Its parts table" and "Older apps": the app's own guide, at this commit (the kit reference here is synced apart,
+    // and may be older than this page)
+    .replace(/\[WRITE-AN-APPLET\.md\]\(WRITE-AN-APPLET\.md\)\. Its parts\s+table has each part's finer points/,
+      `[Make an applet](/docs/build/make-an-applet/). The parts table in the app's own guide ([WRITE-AN-APPLET.md](${blob("WRITE-AN-APPLET.md")})) has each part's finer points`)
+    .replaceAll('[WRITE-AN-APPLET.md](WRITE-AN-APPLET.md), "Older apps"', `"Older apps" in [the app's own guide](${blob("WRITE-AN-APPLET.md")})`)
     .replace(/\[([^\]]+)\]\((?!https?:|mailto:|#|\/)([^)#]+)(#[^)]*)?\)/g, (_m, label, p, h = "") => (OURS[p] ? `[${OURS[p][0]}](${OURS[p][1]})` : `[${label}](${blob(p)}${h})`));
   must(body, /^## Find a part\n/m, 'no "Find a part": is it made by npm run catalogue?');
   must(body, /are in \[the kit reference\]/, 'its sentence about "the applet guide, linked below" changed');
-  must(body, /\[The kit reference\]\(\/docs\/build\/reference\/kit\/\) has each part's finer points/, 'its sentence about the guide\'s parts table changed');
+  must(body, /The parts table in the app's own guide \(\[WRITE-AN-APPLET\.md\]\(https:/, 'its sentence about the guide\'s parts table changed');
+  if (/\[Make an applet\]\([^)]*\), "Older apps"/.test(body)) throw new Error('docs/COMPONENTS.md: an "Older apps" link changed its words; update scripts/docs-sync.mjs');
   const page = front({
     title: "Components",
     summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example.",
@@ -220,7 +224,10 @@ async function recipes() {
   const START = "<!-- look: from parachute-core build-recipes.ts appletLook (npm run docs:sync -- recipes); don't edit between the marks -->", END = "<!-- /look -->";
   const i = page.indexOf(START), j = page.indexOf(END);
   if (i < 0 || j < i) throw new Error("make-an-applet.md has no look marks");
-  writeFileSync(at, page.slice(0, i) + START + "\n" + onSite(appletLook(links)).trim() + "\n" + page.slice(j));
+  // the page's `checked` names the core commit its look section was copied at
+  const CHECKED = /("Make it look like Parachute\\": copied from parachute-core )[^(]*\(/;
+  if (!CHECKED.test(page)) throw new Error('make-an-applet.md: its checked line no longer names where "Make it look like Parachute" came from');
+  writeFileSync(at, (page.slice(0, i) + START + "\n" + onSite(appletLook(links)).trim() + "\n" + page.slice(j)).replace(CHECKED, `$1at ${sha.slice(0, 7)} (`));
   const examples = front({
     title: "Three applets to copy from",
     summary: "Whole applets the Parachute app runs as written: a list you add to and tick, a dashboard with a drawer, a form that logs records.",
