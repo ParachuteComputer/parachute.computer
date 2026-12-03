@@ -4,8 +4,6 @@
 
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/make-an-applet.md
 
-*On a 0.8 server:* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
-
 An **applet** is a small screen in the Parachute app, and it is **one record** in a vault. (A screen in the chat instead is a live page: [A page or an applet](https://parachute.computer/docs/v/0.8/build/page-or-applet.md).) You make one with `create-record` and change it with `update-record`. There is no build step: the app reads the record, shows the person what it asks for, and runs it after they allow it.
 
 ## The record
@@ -17,7 +15,7 @@ An **applet** is a small screen in the Parachute app, and it is **one record** i
 | `tags` | `["applet"]`: that tag makes it an applet. |
 | `fields.applet` | The manifest: its id, name and what it may do. |
 | `fields.opens` | Optional: which kind of record opens in it when the person taps one. |
-| `fields.app` | Optional: what it asks of the app: `recent`, `pins`, `open`, `links`, `save`, `attach`, `storage`. |
+| `fields.app` | Optional: what it asks of the app: `recent`, `pins`, `open`, `links`, `save`, `attach`, `storage`. From the app's next release also `pictures`, `vaults`, `sharing`, `copy`, `changes` ([the record](https://parachute.computer/docs/v/0.8/build/reference/applet.md)). |
 | `body` | The code: one TSX module whose default export is a React component. |
 
 ## A whole one
@@ -36,7 +34,7 @@ create-record {
     },
     "opens": [{ "type": "book", "path": "Books/" }]
   },
-  "body": "import { useEffect, useState } from \"react\";\nimport { Empty, Field, List, Loading, Page, ready, vault } from \"parachute\";\n\ntype Book = { id: string; path: string; fields?: { author?: string; status?: string } };\nconst SHELVES = [[\"reading\", \"Reading\"], [\"want\", \"Want to read\"], [\"done\", \"Read\"]];\n\nexport default function Reading() {\n  const [books, setBooks] = useState<Book[] | null>(null);\n  const load = () => vault.queryRecords({ pathPrefix: \"Books/\", tag: \"book\", includeFields: true }).then(setBooks);\n  useEffect(() => { ready().then(load); }, []);\n  const add = async (title: string) => {\n    await vault.createRecord({ path: `Books/${title}`, body: \"\" });\n    await load();\n  };\n  const title = (b: Book) => b.path.replace(\"Books/\", \"\");\n  return (\n    <Page title=\"Reading\" onRefresh={load}>\n      <Field label=\"Add a book\" placeholder=\"A title\" action=\"Add\" onAction={add} />\n      {books === null ? <Loading /> : books.length === 0 ? <Empty>No books yet. Add one above, or ask your AI.</Empty>\n        : SHELVES.map(([status, label]) => {\n            const shelf = books.filter((b) => (b.fields?.status ?? \"want\") === status);\n            return shelf.length ? <List key={status} label={label} rows={shelf.map((b) => ({ key: b.id, title: title(b), meta: b.fields?.author }))} /> : null;\n          })}\n    </Page>\n  );\n}\n"
+  "body": "import { useEffect, useState } from \"react\";\nimport { Empty, Field, List, Loading, Page, ready, vault } from \"parachute\";\n\ntype Book = { id: string; path: string; fields?: { author?: string; status?: string } };\nconst SHELVES = [[\"reading\", \"Reading\"], [\"want to read\", \"Want to read\"], [\"read\", \"Read\"]];\n\nexport default function Reading() {\n  const [books, setBooks] = useState<Book[] | null>(null);\n  const load = () => vault.queryRecords({ pathPrefix: \"Books/\", tag: \"book\", includeFields: true }).then(setBooks);\n  useEffect(() => { ready().then(load); }, []);\n  const add = async (title: string) => {\n    await vault.createRecord({ path: `Books/${title}`, body: \"\" });\n    await load();\n  };\n  const title = (b: Book) => b.path.replace(\"Books/\", \"\");\n  return (\n    <Page title=\"Reading\" onRefresh={load}>\n      <Field label=\"Add a book\" placeholder=\"A title\" action=\"Add\" onAction={add} />\n      {books === null ? <Loading /> : books.length === 0 ? <Empty>No books yet. Add one above, or ask your AI.</Empty>\n        : SHELVES.map(([status, label]) => {\n            const shelf = books.filter((b) => (b.fields?.status ?? \"want to read\") === status);\n            return shelf.length ? <List key={status} label={label} rows={shelf.map((b) => ({ key: b.id, title: title(b), meta: b.fields?.author }))} /> : null;\n          })}\n    </Page>\n  );\n}\n"
 }
 ```
 
@@ -47,7 +45,7 @@ import { useEffect, useState } from "react";
 import { Empty, Field, List, Loading, Page, ready, vault } from "parachute";
 
 type Book = { id: string; path: string; fields?: { author?: string; status?: string } };
-const SHELVES = [["reading", "Reading"], ["want", "Want to read"], ["done", "Read"]];
+const SHELVES = [["reading", "Reading"], ["want to read", "Want to read"], ["read", "Read"]];
 
 export default function Reading() {
   const [books, setBooks] = useState<Book[] | null>(null);
@@ -63,7 +61,7 @@ export default function Reading() {
       <Field label="Add a book" placeholder="A title" action="Add" onAction={add} />
       {books === null ? <Loading /> : books.length === 0 ? <Empty>No books yet. Add one above, or ask your AI.</Empty>
         : SHELVES.map(([status, label]) => {
-            const shelf = books.filter((b) => (b.fields?.status ?? "want") === status);
+            const shelf = books.filter((b) => (b.fields?.status ?? "want to read") === status);
             return shelf.length ? <List key={status} label={label} rows={shelf.map((b) => ({ key: b.id, title: title(b), meta: b.fields?.author }))} /> : null;
           })}
     </Page>
@@ -79,12 +77,14 @@ export default function Reading() {
 
 ## The code
 
-- Import only `react`, `react-dom` and `parachute` (the app's kit), and components (`component:<id>`, in [the record reference](https://parachute.computer/docs/v/0.8/build/reference/applet.md)). No npm packages, no network, no storage of your own.
+- Import only `react`, `react-dom` and `parachute` (the app's kit), and components (`component:<id>`, in [the record reference](https://parachute.computer/docs/v/0.8/build/reference/applet.md)). No npm packages, no network or storage of your own: a server it talks to goes through the app ([other services](https://parachute.computer/docs/v/0.8/build/other-services.md)).
 - Build the screen from the kit's parts: `Page`, `List`, `Field`, `Empty`, `Loading`, `Problem`, `Button`, `Note`, and `when` for every date: `when.short(t)` to show one, `when.stamp(t)` (`2026-11-17 09-41`) to write one into a name or a line. Never format a date yourself. The parts follow the person's theme, so your applet looks like the rest of the app. Every part, with when to use it, its props and an example: [Components](https://parachute.computer/docs/v/0.8/build/components.md). What to build each common ask with is below, under "Make it look like Parachute"; whole applets to copy from: [Three applets to copy from](https://parachute.computer/docs/v/0.8/build/applet-examples.md).
-- Read with `vault.queryRecords`, `vault.getRecord`; write with `vault.createRecord({ path, body, types?, tags?, fields? })` and `vault.updateRecord(id, { if_updated_at, body?, fields?, types?, tags? })`.
-- **Keep state in fields**, not in the body: a box the person ticks is a field (`fields: { book_status: "read" }`), so the vault, the note view and the person's AI read the same value. An applet never deletes, and the only types it gives or takes away are the ones its card names for a folder it `opens`. An app from before this refuses a write with fields, types or tags (`bad_params`): see [the kit](https://parachute.computer/docs/v/0.8/build/reference/kit.md) for older apps.
+- Read with `vault.queryRecords`, `vault.getRecord`; write with `vault.createRecord({ path, body })` and `vault.updateRecord(id, { if_updated_at, body })`.
+- **State, such as a book marked read, belongs in a field**, so the vault, the note view and the person's AI read the same value. Today's app lets an applet write **only a record's body**: a write with fields, types or tags is refused (`bad_params`). So leave a state change to the person's AI (`update-record` with `fields`), and say so on the screen. An applet never deletes.
 - **Opening a record on a tap** takes `"app": ["open"]` in the record's fields and `onPress: () => link.open(book)` on the row (`link` from `"parachute"`). The record opens in the applet that opens its kind (here, this one: it hears it through `onOpen`), else in the plain view. Without `open`, a row with no `onPress` is just text. Say only what your code does.
 - No `<form>` submits (the frame doesn't allow them): use a button's `onClick`.
+
+From the app's next release: `createRecord` and `updateRecord` take `fields`, `types` and `tags` too, so a tap can keep state in a field (`fields: { status: "read" }`; the only types an applet gives or takes away are the ones its card names for a folder it `opens`); a `<form>` works, its submit sent to your `onSubmit`. [The kit](https://parachute.computer/docs/v/0.8/build/reference/kit.md) has both, and how to fall back for older apps. Today's app is level 1 and doesn't read `needs`; every part or call the reference gives a higher level comes with the next release.
 
 <!-- look: from parachute-core build-recipes.ts appletLook (npm run docs:sync -- recipes); don't edit between the marks -->
 ## Make it look like Parachute
@@ -169,6 +169,8 @@ Vault, Journal, Capture and Home are Parachute's code, and can't be changed in p
 ## More
 
 The applet reference, copied from the app's own guide: [the record](https://parachute.computer/docs/v/0.8/build/reference/applet.md) (search, screens, servers, signals), [the code](https://parachute.computer/docs/v/0.8/build/reference/code.md) (signals, Settings sections, writing it on the kit), [the kit](https://parachute.computer/docs/v/0.8/build/reference/kit.md) (every call, components and imports), [the kit's parts](https://parachute.computer/docs/v/0.8/build/reference/kit-parts.md) (every part, saved state, links) and [worked examples](https://parachute.computer/docs/v/0.8/build/reference/applet-examples.md).
+
+*On a 0.8 server:* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
 
 ---
 

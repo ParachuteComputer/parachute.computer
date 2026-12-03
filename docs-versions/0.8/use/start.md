@@ -5,12 +5,12 @@
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/use/start.md
 
 A **vault** is where Parachute keeps what you and your AI write. Any AI you connect reads and writes it, so what you
-tell one, the others know. Three steps on **Parachute Cloud**, where we run the server
-([other ways to start](#other-ways-to-start)).
+tell one, the others know ([the pieces](https://parachute.computer/docs/v/0.8/use/how-it-fits.md)). Three steps on **Parachute Cloud**, where we
+run the server ([other ways to start](#other-ways-to-start)).
 
 ## 1. Make an account and a vault
 
-1. Go to **[my.parachute.computer](https://my.parachute.computer)** and press **Sign in**. Type your email and press
+1. Go to **[my.parachute.computer](https://my.parachute.computer)** and press **Sign in** (a new email makes an account). Type your email and press
    **Email me a sign-in link**.
 2. Open the email (*Welcome to Parachute*) and press **Create my account & sign in**, or type its 6-digit code. The
    link works once, for 10 minutes. No password. Press **Allow** each time Parachute asks.
@@ -19,26 +19,26 @@ tell one, the others know. Three steps on **Parachute Cloud**, where we run the 
 
 ## 2. Connect your AI
 
-Whatever AI you use, give it this address, the same for every Parachute Cloud account:
+Give your AI this address, the same for every Parachute Cloud account:
 
 ```
 https://my.parachute.computer/mcp
 ```
 
-1. In your AI app, add a connector and paste the address.
+1. In your AI app's settings, find its connectors (some apps say MCP server, or plugin), add one, and paste the
+   address.
 2. Parachute's page opens. Sign in with the same email and pick your vault.
-3. Choose **Read & write** and press **Allow**.
+3. Choose **Read & write**, so it can save what you tell it, and press **Allow**.
 
-Where the menu is in Claude and in ChatGPT, how local-model apps connect, and how far each is tested:
-[notes for some apps](https://parachute.computer/docs/v/0.8/use/connect-your-ai.md#notes-for-some-apps).
+Where the menu is in some apps: [notes for some apps](https://parachute.computer/docs/v/0.8/use/connect-your-ai.md#notes-for-some-apps).
 
 ## 3. Ask it
 
 - "Remember this in Parachute: the seed library box goes by the garden gate. Ask Maya if the garden will host it."
 - In a new chat: "What did I tell you about the garden this month?"
-- "Make me a live board of my open tasks in Parachute that I can tick off."
+- In Claude: "Make me a live board of my open tasks that I can tick off."
 
-What it writes is in your vault, for any chat later and any AI you connect.
+What it writes is in your vault (see it at my.parachute.computer), for any AI you connect.
 
 Next: [live pages](https://parachute.computer/docs/v/0.8/use/claude-artifacts.md), and [skills](https://parachute.computer/docs/v/0.8/use/skills.md) that teach your AI how you do
 things. Stuck? [Your AI won't connect](https://parachute.computer/docs/v/0.8/fix/connect.md), and [every fix](https://parachute.computer/docs/fix/).

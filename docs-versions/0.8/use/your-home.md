@@ -4,7 +4,7 @@
 
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/use/your-home.md
 
-The Parachute app is thin. It holds your key and your sign-ins, and shows what your vault tells it to: which applets you have, which are pinned on the bar, and which one opens first. That choice is a **bundle**: one record in your home vault.
+The Parachute app is thin. It holds your key and your sign-ins, and shows what your vault tells it to: which applets (small screens in the app, [how it fits](https://parachute.computer/docs/v/0.8/use/how-it-fits.md)) you have, which are pinned on the bar, and which one opens first. That choice is a **bundle**: one record in your home vault.
 
 ## What you see
 
@@ -30,7 +30,7 @@ Ask: "Pin my journal and reading list, and open on the journal." Your AI writes 
 
 ## What a bundle can't do
 
-Anyone who can write your vault can change a bundle, so the app takes only three things from it: the home, the pins and the list. None of them runs code. An applet still shows its card the first time you open it, and again when its code changes. A home only opens by itself once you have allowed its code *and* chosen it as home on that device. A bundle can make the app stricter (an idle lock, a passcode), never looser.
+Anyone who can write your vault can change a bundle, so the app takes only three things from it: the home, the pins and the list. None of them runs code. An applet still shows its card (what it asks for, [What Allow means](https://parachute.computer/docs/v/0.8/use/allowing-applets.md)) the first time you open it, and again when its code changes. A home only opens by itself once you have allowed its code *and* chosen it as home on that device. A bundle can make the app stricter (an idle lock, a passcode), never looser.
 
 If a bundle is broken or missing, the app opens on Vault and says *Your bundle didn't load*, with Settings. You are never locked out.
 

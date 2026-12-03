@@ -4,9 +4,9 @@
 
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/change-the-look.md
 
-*On a 0.8 server:* `create-note`, with `metadata.theme` for `fields.theme`.
+You can change how the whole app looks: one of four built-in looks, and any of its colours, fonts and style tokens. Choose in the app (Settings → **Look**), or ask your AI ("give my Parachute app the almanac look, with a deep blue accent").
 
-The whole app (its own screens, the list, every applet) takes its look from one record: `Parachute/Theme` in the home vault, tagged `parachute-theme`, with the theme in `fields.theme`. With none, the built-in theme: the Paper look under the hour's sky, coral for the one thing to do next, Fraunces for a place's name, Literata for reading and Instrument Sans for the app's own words. Why it looks and moves as it does: [LOOK.md](https://github.com/ParachuteComputer/parachute/blob/next/docs/LOOK.md).
+The whole app (its own screens, the list, every applet) takes its look from one record: `Parachute/Theme` in your home vault, tagged `parachute-theme`, with the theme in `fields.theme`. With none, the built-in theme: the Paper look under the hour's sky, coral for the one thing to do next, Fraunces for a place's name, Literata for reading and Instrument Sans for the app's own words. Why it looks and moves as it does: [LOOK.md](https://github.com/ParachuteComputer/parachute/blob/next/docs/LOOK.md).
 
 ## The looks
 
@@ -19,7 +19,7 @@ A theme starts from one of four built-in looks. Each sets the two palettes and h
 | `book` | A printed page: no raised parts, a double rule, small capitals. |
 | `daylight` | Black on white for an e-paper screen: heavier rules, no tints or shadows, nothing moves. |
 
-Daylight is usually a screen's own choice, not the record's: the record syncs to every device, and only the e-paper one should go black and white. Settings → Look → **This screen** sets it on that device alone, and writes nothing. A screen that says it is e-paper (slow to redraw, or grey only) gets Daylight by itself until the person chooses.
+Daylight is usually a screen's own choice, not the record's: the record syncs to every device, and only the e-paper one should go black and white. Settings → Look → **This screen** sets it on that device alone, and writes nothing. A screen that says it is e-paper (slow to redraw, or grey only) gets Daylight by itself until you choose.
 
 ## The record
 
@@ -49,7 +49,7 @@ create-record {
 
 Every key is optional. Anything left out, or written in a form the app doesn't read, stays the built-in value, and the rest still apply. A colour is hex, or `rgb()`, `hsl()`, `oklch()`, `oklab()` with plain numbers. Nothing else is read, so a theme can't load anything from the network.
 
-If the record already exists, read it, then `update-record` with the whole `theme` object and `if_updated_at` set to the record's `updatedAt`: `fields` merges one level deep, so a partial `theme` replaces the old one. In the app: Settings → **Look**. Choosing a style, a density, light or dark, or motion writes the record; a new style keeps any colour the person set. The app follows the record while it runs: every screen and every open applet changes at once.
+In the app, Settings → **Look**: choosing a style, a density, light or dark, or motion writes the record; a new style keeps any colour you set. When your AI changes a record that already exists, it reads it, then sends `update-record` with the whole `theme` object and `if_updated_at` set to the record's `updatedAt`: `fields` merges one level deep, so a partial `theme` replaces the old one. The app follows the record while it runs: every screen and every open applet changes at once.
 
 ## The style tokens
 
@@ -98,7 +98,9 @@ An embed in someone else's page gets the same look, with each colour as `#rrggbb
 
 ## The screens around the notes
 
-The list, a vault and a note are drawn by the **frame**, which is itself code the person can own: a record tagged `parachute-frame` in the home vault runs in place of the built-in one, after they allow it, as an applet is allowed. Settings → Frame → **Make this mine** copies the built-in frame into the vault to start from. The bar stays the app's.
+The list, a vault and a note are drawn by the **frame**, which is itself code you can own: a record tagged `parachute-frame` in your home vault runs in place of the built-in one, after you allow it, as an applet is allowed. Settings → Frame → **Make this mine** copies the built-in frame into the vault to start from. The bar stays the app's.
+
+*On a 0.8 server:* `create-note`, with `metadata.theme` for `fields.theme`.
 
 ---
 

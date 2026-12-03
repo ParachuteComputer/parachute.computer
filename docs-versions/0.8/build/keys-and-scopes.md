@@ -16,13 +16,13 @@ A tool a connection can't use isn't listed to it, and calling it by name fails. 
 
 ## An AI app
 
-The person picks the level on the server's page when they connect it. Ask for the least that works.
+You pick the level on the server's page when you connect it. Pick the least that works.
 
 ## A script or a job
 
 Make a key for it:
 
-- **In a conversation:** `manage-keys { "action": "mint", "scope": "vault:home:read", "name": "nightly-digest" }`. Short-lived by default: 15 minutes, `ttl_seconds` up to an hour, or up to 90 days (`7776000`) with `long_lived: true`. A key can't reach further than the connection that made it.
+- **In a conversation:** ask your AI to make one; it calls `manage-keys { "action": "mint", "scope": "vault:home:read", "name": "nightly-digest" }`. Short-lived by default: 15 minutes, `ttl_seconds` up to an hour, or up to 90 days (`7776000`) with `long_lived: true`. A key can't reach further than the connection that made it.
 - **On the server:** `parachute keys new nightly-digest --vault home --can read` (0.8: `parachute auth mint-token --scope vault:home:read`).
 - **On Parachute Cloud:** keys come from the account API (`POST /account/keys`, read or write); a page for them is coming. Cloud has no key tool in a conversation.
 
@@ -30,7 +30,7 @@ Use it as `Authorization: Bearer <key>`: [Scripts and the REST API](https://para
 
 ## Applets are narrower
 
-An applet doesn't hold a key. The app holds the person's sign-in and lets each applet reach only the folders on its card, in its own vault ([What Allow means](https://parachute.computer/docs/v/0.8/use/allowing-applets.md)). When an applet that writes is allowed and the app can only read that vault, the server asks the person once more, for that vault.
+An applet doesn't hold a key. The app holds the person's sign-in and lets each applet reach only the folders on its card, in its own vault ([What Allow means](https://parachute.computer/docs/v/0.8/use/allowing-applets.md)). When an applet that writes is allowed and the app can only read that vault, the server asks you once more, for that vault.
 
 ---
 

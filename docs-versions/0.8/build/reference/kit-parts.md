@@ -4,7 +4,7 @@
 
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/reference/kit-parts.md
 
-*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md) at f09dfb3; a bundle is still called an "app" there. Before: [the kit](https://parachute.computer/docs/v/0.8/build/reference/kit.md). Next: [worked examples](https://parachute.computer/docs/v/0.8/build/reference/applet-examples.md).*
+*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md) at f09dfb3; a bundle is still called an "app" there. It describes the app's next release; where today's app differs, [Make an applet](https://parachute.computer/docs/v/0.8/build/make-an-applet.md) says so, and a part's *level* is the app's version that has it (an applet that uses one gives its record `"needs": <level>`; today's app is level 1). Before: [the kit](https://parachute.computer/docs/v/0.8/build/reference/kit.md). Next: [worked examples](https://parachute.computer/docs/v/0.8/build/reference/applet-examples.md).*
 
 ### The parts (`import { … } from "parachute"`, TSX and JSX only)
 

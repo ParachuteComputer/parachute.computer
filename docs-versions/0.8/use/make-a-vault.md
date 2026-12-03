@@ -4,7 +4,7 @@
 
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/use/make-a-vault.md
 
-A vault is for an audience: the people, AIs and apps that may see it. A topic is a folder in a vault you have.
+A vault is where your notes live ([how it fits](https://parachute.computer/docs/v/0.8/use/how-it-fits.md)), and each vault is for an audience: the people, AIs and apps that may see it. A topic is a folder in a vault you have.
 
 ## Make a vault
 

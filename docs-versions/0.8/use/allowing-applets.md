@@ -4,7 +4,7 @@
 
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/use/allowing-applets.md
 
-An applet is code your AI (or anyone who can write your vault) put there. So the first time you open one, the app shows its **card** and runs nothing until you tap **Allow**.
+An applet is a small screen in the Parachute app. Its code is a record in your vault, which your AI (or anyone who can write your vault) put there ([how it fits](https://parachute.computer/docs/v/0.8/use/how-it-fits.md)). So the first time you open one, the app shows its **card** and runs nothing until you tap **Allow**.
 
 ## The card
 
@@ -24,7 +24,7 @@ On a device that holds your key, **Allow** signs an approval of that exact code 
 
 ## How careful the app is
 
-Settings → **Security** sets, per action, what a tap needs: nothing more, the device unlock, or a **passcode** of your own. Approving code always needs at least the unlock. You can also set an **idle lock**: untouched for so many minutes, Parachute is covered until the device unlock. A bundle can raise these, never lower them.
+Settings → **Security** sets, per action, what a tap needs: nothing more, the device unlock, or a **passcode** of your own. Approving code always needs at least the unlock. You can also set an **idle lock**: untouched for so many minutes, Parachute is covered until the device unlock. A [bundle](https://parachute.computer/docs/v/0.8/use/your-home.md) (the record that says what's on your bar) can raise these, never lower them.
 
 ---
 

@@ -4,7 +4,7 @@
 
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/build/make-it-feel-good.md
 
-An applet built from the kit's parts (`Page`, `List`, `Field`, `Button`, `Drawer`, `toast` and the rest) already feels
+An applet built from the kit (the parts the app gives every applet: `Page`, `List`, `Field`, `Button`, `Drawer`, `toast` and the rest) already feels
 like the rest of Parachute. A place scrolls, as any phone app's screen does, and a line to write in is pinned at its
 foot. A button gives under a press; a drawer rises from the foot of the screen and follows the
 finger; a toast rises and can be swiped away. Nothing jumps as content loads, and with the device set to reduce

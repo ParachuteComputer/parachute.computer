@@ -4,7 +4,7 @@
 
 **Parachute 0.8:** The pages as they were when 0.9.0 shipped: written for 0.9, saying where 0.8 differs (note tools and /api/notes instead of record tools and /api/records). Moving to 0.9: https://parachute.computer/docs/run/self-host/#from-08-to-09. Latest: https://parachute.computer/docs/use/templates-and-packs.md
 
-A **pack** adds a set of kinds of record to a vault, each with its fields and a template. A **template** is how a new record starts.
+A **pack** adds a set of kinds of record (*types*: a person, a meeting, a book) to a vault, each with its fields and a template. A **template** is how a new record starts.
 
 ## Add a pack
 
