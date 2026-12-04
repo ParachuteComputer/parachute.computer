@@ -201,17 +201,15 @@ async function components() {
   const LIVE = /^(- \*\*Live:\*\* [\s\S]*?)\n(?=- |\n)/m; // the whole bullet, should the app wrap it
   body = must(body, LIVE, 'no "Live" line').replace(LIVE, (_m, line) => `${line} (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.\n`);
   body = body
-    // "the applet guide, linked below": here, the kit reference page
-    .replace("are in the applet guide, linked below.)", "are in [the kit reference](/docs/build/reference/kit/).)")
-    // "Its parts table" and "Older apps": the app's own guide, at this commit (the kit reference here is synced apart,
-    // and may be older than this page)
-    .replace(/\[WRITE-AN-APPLET\.md\]\(WRITE-AN-APPLET\.md\)\. Its parts\s+table has each part's finer points/,
-      `[Make an applet](/docs/build/make-an-applet/). The parts table in the app's own guide ([WRITE-AN-APPLET.md](${blob("WRITE-AN-APPLET.md")})) has each part's finer points`)
+    // "How an applet is made ... [WRITE-AN-APPLET.md]": point readers at Make an applet and the app's own guide (the
+    // kit reference here is synced apart and may be older than this page).
+    .replace(/and each part's finer\s+points: \[WRITE-AN-APPLET\.md\]\(WRITE-AN-APPLET\.md\)\./,
+      `and each part's finer points: [Make an applet](/docs/build/make-an-applet/) and [the kit reference](/docs/build/reference/kit/) (the app's own guide: [WRITE-AN-APPLET.md](${blob("WRITE-AN-APPLET.md")})).`)
     .replaceAll('[WRITE-AN-APPLET.md](WRITE-AN-APPLET.md), "Older apps"', `"Older apps" in [the app's own guide](${blob("WRITE-AN-APPLET.md")})`)
     .replace(/\[([^\]]+)\]\((?!https?:|mailto:|#|\/)([^)#]+)(#[^)]*)?\)/g, (_m, label, p, h = "") => (OURS[p] ? `[${OURS[p][0]}](${OURS[p][1]})` : `[${label}](${blob(p)}${h})`));
   must(body, /^## Find a part\n/m, 'no "Find a part": is it made by npm run catalogue?');
-  must(body, /are in \[the kit reference\]/, 'its sentence about "the applet guide, linked below" changed');
-  must(body, /The parts table in the app's own guide \(\[WRITE-AN-APPLET\.md\]\(https:/, 'its sentence about the guide\'s parts table changed');
+  must(body, /\[the kit reference\]\(\/docs\/build\/reference\/kit\/\)/, 'its sentence linking WRITE-AN-APPLET.md changed');
+  must(body, /\[WRITE-AN-APPLET\.md\]\(https:/, 'its link to the app\'s own WRITE-AN-APPLET.md changed');
   if (/\[Make an applet\]\([^)]*\), "Older apps"/.test(body)) throw new Error('docs/COMPONENTS.md: an "Older apps" link changed its words; update scripts/docs-sync.mjs');
   const page = front({
     title: "Components",

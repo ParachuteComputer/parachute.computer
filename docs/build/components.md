@@ -3,22 +3,20 @@ title: "Components"
 summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example."
 door: "build"
 order: 4.2
-checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at f09dfb3 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
+checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at 5f847a7 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
 gallery: true
 ---
 *Made from the kit itself, in the app's repository, where a part can't be in the kit and missing from this list.*
 
 [The main parts, drawn by the app](/assets/components/parts.html)
 
-Every part an applet draws with, from `"parachute"`: what it is, when to use it, what to use instead, its props and
-an example. Build from these and an applet looks like the rest of Parachute, in the person's look, light and dark, on
-a phone and a computer, with no CSS of its own. (The calls that read and write, `vault`, `app`, `ready` and the rest,
-are in [the kit reference](/docs/build/reference/kit/).)
+Every part an applet draws with, from `"parachute"`: what it is, when to use it, what instead, its props and an
+example. Built from these, an applet looks like the rest of Parachute, in the person's look, light and dark, on a
+phone and a computer, with no CSS of its own.
 
-- **Live:** the app draws most of these examples in your own look: Applets › Parts for building applets. (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.
-- **How an applet is made** (the record, the manifest, the calls): [Make an applet](/docs/build/make-an-applet/). The parts table in the app's own guide ([WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)) has each part's finer points, made from the same catalogue. (This page stays short enough for an AI to read
-  in one go.)
-- **The look and its tokens**, for what no part draws: [Change the look](/docs/build/change-the-look/). **The rules:** [Make it feel good](/docs/build/make-it-feel-good/).
+- **Live:** most examples are drawn in your own look at Applets › Parts. (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.
+- **How an applet is made** (the record, the manifest, the calls `vault`, `app`, `ready`), and each part's finer points: [Make an applet](/docs/build/make-an-applet/) and [the kit reference](/docs/build/reference/kit/) (the app's own guide: [WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/WRITE-AN-APPLET.md)). This page stays short enough for an AI to read in one go.
+- **The look and its tokens:** [Change the look](/docs/build/change-the-look/). **The rules:** [Make it feel good](/docs/build/make-it-feel-good/).
 
 ## Find a part
 
@@ -48,20 +46,22 @@ are in [the kit reference](/docs/build/reference/kit/).)
 | What shows when there is nothing yet: a sprig and a line | [`Empty`](#empty) |
 | The quiet line while something is read | [`Loading`](#loading) |
 | What went wrong, said once, with Try again | [`Problem`](#problem) |
-| A note's text as the app's note view draws it: markdown, and typed notes as their type | [`Note`](#note) |
+| A record's `body` as the app's note view draws it: markdown, typed notes as their type. Not a caption (that is a `<p>`) | [`Note`](#note) |
 | A message's body as a good mail app draws it, its HTML made safe | [`MailBody`](#mailbody) |
 | One link to a note or a web address | [`Link`](#link) |
 | Plain text with the links in it drawn as `Link`s | [`Linked`](#linked) |
 | The links as calls: open a note, follow a link, find the links in text | [`link`](#link-1) |
 | Dates and times, said one way in every applet, in the person's language | [`when`](#when) |
 | `useState` that the app keeps on this device | [`useSaved`](#usesaved) |
+| An applet's settings as state: its choices, kept in a record of their own, `Settings/<Name>` | [`useSettings`](#usesettings) |
+| An applet's settings record, `Settings/<Name>`, outside React: read it, save it | [`settings`](#settings) |
 | The person's look as values: its colours, `scheme`, `density`, `motion` | [`useTheme`](#usetheme) |
 | Whether nothing should move now: reduced motion, an e-paper screen, a still theme | [`still`](#still) |
 | A recording made a note: the record is created, the sound attached, the hub asked for its words | [`voiceNote`](#voicenote) |
 | While a voice note waits for its words: reads again a few times, and says the line to show meanwhile | [`useTranscripts`](#usetranscripts) |
 | Buttons side by side, wrapping when there is no room: a card's, a drawer's, a form's | [`pa-actions`](#pa-actions) |
-| Lists or cards side by side when there is room (about 280 px each), one under another on a phone. With `Page wide` for a board | [`pa-grid`](#pa-grid) |
-| For a box where your own CSS stacks buttons with no gap between them (a picker's choices): on a phone each button's tap stays inside its own box, so none takes its neighbour's. It lays nothing out itself | [`pa-tight`](#pa-tight) |
+| Lists or cards side by side where there is room (about 280 px each), stacked on a phone. With `Page wide` for a board | [`pa-grid`](#pa-grid) |
+| For buttons your own CSS stacks with no gap (a picker's choices): on a phone each tap stays in its own button. It lays nothing out | [`pa-tight`](#pa-tight) |
 
 ## The screen
 
@@ -79,7 +79,7 @@ The applet's screen: its title, one width and margin, a way back, pull to read a
 </Page>
 ```
 
-Not drawn in the app's Parts page, because the Parts page is itself a Page (its title, its width and its margins).
+Not drawn in Parts: the Parts page is itself a Page.
 
 | Prop | Type |
 |---|---|
@@ -145,13 +145,13 @@ const [open, setOpen] = useState(false);
 | `label?` | `string` |
 | `children?` | `ReactNode` |
 
-Level 4: an older app doesn't have it. Fall back for it, or give the record `"needs": 4` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 4: not in older apps; fall back, or set `"needs": 4` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Pages
 
 A part of a screen that scrolls on its own: a talk between a head and the line you write in.
 
-**When.** Only for a part of a screen that scrolls on its own, under a head that stays: a conversation. A whole screen that opens at its newest is `<Page start="last">`; every other screen scrolls as a `Page`.
+**When.** Only for part of a screen that scrolls on its own under a head that stays: a conversation. A whole screen opening at its newest is `<Page start="last">`.
 
 ```tsx
 <Pages start="last">
@@ -159,7 +159,7 @@ A part of a screen that scrolls on its own: a talk between a head and the line y
 </Pages>
 ```
 
-Not drawn in the app's Parts page, because it fills the room its box gives it, so it needs a screen of its own.
+Not drawn in Parts: it fills the room its box gives it, so it needs a screen of its own.
 
 | Prop | Type |
 |---|---|
@@ -169,7 +169,7 @@ Not drawn in the app's Parts page, because it fills the room its box gives it, s
 | `className?` | `string` |
 | `children?` | `ReactNode` |
 
-Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 7: not in older apps; fall back, or set `"needs": 7` ([Make an applet](/docs/build/make-an-applet/)).
 
 ## Showing things
 
@@ -177,9 +177,9 @@ Level 7: an older app doesn't have it. Fall back for it, or give the record `"ne
 
 Things of a kind, as rows under a label.
 
-**When.** Any list: tasks, clients, books, orders. A row has a title, a line under it (`meta`), a word at the right (`aside`), a mark (`glyph`), a box to tick (`check`), a count (`badge`), and words across its foot for what wants the person (`under`). A row with `onPress` is a button; one that opens a page of its own says so with `go` (a ›), and its `aside` says what is set there now.
+**When.** Any list: tasks, clients, books. A row has a `title`, `meta` under it, `aside` at its right, a `glyph`, a `check` box, a `badge` count, and `under` across its foot for what wants the person. With `onPress` it is a button; `go` (a ›) when it opens a page of its own, its `aside` saying what is set there.
 
-**Instead.** Never a list element of your own, and never one `Card` per row. A status is a word: in `aside`, or a `Tag` in `meta` or `aside`, never a colour of your own.
+**Instead.** Never a list element of your own, nor a `Card` per row. A status is a word (`aside`, or a `Tag`), never a colour of your own.
 
 ```tsx
 <List label="Reading · 2" rows={[
@@ -216,7 +216,7 @@ A block that stands apart from the rows around it, with a title.
 
 **When.** A summary, the one thing to decide, a figure that matters. Buttons in it go in a `pa-actions` row.
 
-**Instead.** Use few: rows are a `List`, not cards. A figure that matters is a `Figure`. For cards side by side, put them in a `pa-grid`.
+**Instead.** Use few: rows are a `List`, not cards; a figure that matters is a `Figure`. Side by side, in a `pa-grid`.
 
 ```tsx
 <Card title="Seed order">
@@ -256,13 +256,13 @@ Records as rows and columns. The first column stays in view; a header can sort.
 | `onSort?` | `(key: string) => void` |
 | `more?` | `{ label: string; onPress: () => void; busy?: boolean }` |
 
-Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 3: not in older apps; fall back, or set `"needs": 3` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Fields
 
 A record's fields, name and value, each changed where it stands.
 
-**When.** A record's detail or a short form over its fields: a choice, a number, a date, yes or no, a line of text. `onSave(name, value)` runs on Enter or on leaving a field, and on the pick for a choice. Say what went wrong in it (a `toast`) and throw: a rejection puts the old value back.
+**When.** A record's detail or a short form: a choice, a number, a date, yes or no, a line of text. `onSave(name, value)` runs on Enter, on leaving a field, or on a pick. On failure, `toast` what went wrong and throw: the old value comes back.
 
 **Instead.** Not for a note's body or a long answer: that is `Write`.
 
@@ -280,7 +280,7 @@ A record's fields, name and value, each changed where it stands.
 | `fields` | `readonly { name: string; label?: ReactNode; kind?: "text" \| "number" \| "yesno" \| "choice" \| "date" \| "list" \| "long"; choices?: readonly string[]; value: unknown; readOnly?: boolean }[]` |
 | `onSave?` | `(name: string, value: unknown) => Promise<unknown> \| void` |
 
-Level 3: an older app doesn't have it. Fall back for it, or give the record `"needs": 3` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 3: not in older apps; fall back, or set `"needs": 3` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Days
 
@@ -324,7 +324,7 @@ A figure that matters, with its name: a count, a total.
 | `value` | `ReactNode` |
 | `note?` | `ReactNode` |
 
-Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 12: not in older apps; fall back, or set `"needs": 12` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Tag
 
@@ -347,7 +347,7 @@ A status as a word in a quiet box.
 | `wants?` | `boolean` |
 | `children?` | `ReactNode` |
 
-Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 12: not in older apps; fall back, or set `"needs": 12` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Meter
 
@@ -370,13 +370,13 @@ How far along, as a bar.
 | `of` | `number` |
 | `label` | `string` |
 
-Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 12: not in older apps; fall back, or set `"needs": 12` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Row
 
 Things on one line, apart, wrapping when there is no room.
 
-**When.** A line inside a `Card` or a `Drawer`: a word at each end (3 of 5 this week · a streak). `quiet` draws it in the small quiet text, as a line under a title.
+**When.** A line inside a `Card` or a `Drawer`: a word at each end (3 of 5 this week · a streak). `quiet`: the small quiet text, as a line under a title.
 
 **Instead.** Never a flex box of your own. Buttons side by side are `pa-actions`; rows of things are a `List`.
 
@@ -390,7 +390,7 @@ Things on one line, apart, wrapping when there is no room.
 | `quiet?` | `boolean` |
 | `children?` | `ReactNode` |
 
-Level 12: an older app doesn't have it. Fall back for it, or give the record `"needs": 12` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 12: not in older apps; fall back, or set `"needs": 12` ([Make an applet](/docs/build/make-an-applet/)).
 
 ## Taking words
 
@@ -476,7 +476,7 @@ const [found, setFound] = useState("");
 
 The microphone button: the app's own recorder.
 
-**When.** A voice note: `note(body, at)` makes the record at a path of yours (`at`: when it began) and the hub writes the words in, a long one while it records. Without `note`, `onRecorded({ bytes, type, duration })` gets the sound on Send.
+**When.** A voice note: `note(body, at)` makes the record at a path of yours (`at`: when it began), the hub writes the words in, and `onRecorded` gets `{ note, type, duration }`. Without `note`, `onRecorded` is required and gets the sound on Send: `{ bytes, type, duration, parts? }`.
 
 **Instead.** Never the browser's microphone: the frame has none.
 
@@ -486,12 +486,12 @@ The microphone button: the app's own recorder.
 </Write>
 ```
 
-Not drawn in the app's Parts page, because it opens the app's recorder, which an applet reaches only with `reach: [voice]` on its card.
+Not drawn in Parts: it opens the app's recorder (`reach: [voice]` on its card).
 
 | Prop | Type |
 |---|---|
-| `note` | `(body: string, at: Date) => Promise<R>` |
-| `onRecorded?` | `(r: { note: R; type: string; duration: number }) => unknown` |
+| `note?` | `(body: string, at: Date) => Promise<R>` |
+| `onRecorded?` | `((r: { bytes: ArrayBuffer; type: string; duration: number; parts?: ArrayBuffer[] }) => unknown) \| ((r: { note: R; type: string; duration: number }) => unknown)` |
 | `label?` | `string` |
 | `max_s?` | `number` |
 | `disabled?` | `boolean` |
@@ -505,7 +505,7 @@ Not drawn in the app's Parts page, because it opens the app's recorder, which an
 
 A button in the app's look.
 
-**When.** `primary` for the one main action of a screen; plain (the default) for the rest; `quiet` for a way out. `small` inside a row or a card. It takes `onClick`.
+**When.** `primary` for the one main action of a screen; plain (the default) for the rest; `quiet` for a way out. `small` inside a row or a card.
 
 **Instead.** Never a raw button element, and never a colour of your own on one. Side by side, they go in a `pa-actions` row.
 
@@ -549,7 +549,7 @@ toast(text: string, opts?: { error?: boolean }): void
 
 One of two to four, side by side, with a line under it saying what the chosen one does.
 
-**When.** A setting: light or dark, how often, which view. Each option may say what it does (`says`), so the choice explains itself before and after the tap.
+**When.** A setting: light or dark, how often, which view. Each option may say what it does (`says`), before and after the tap.
 
 **Instead.** More than four, or options with long words: a `List` of rows with `check`. Never radios of your own.
 
@@ -570,7 +570,7 @@ const [motion, setMotion] = useState<"flowing" | "still">("flowing");
 | `onChange` | `(value: T) => void` |
 | `disabled?` | `boolean` |
 
-Level 10: an older app doesn't have it. Fall back for it, or give the record `"needs": 10` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 10: not in older apps; fall back, or set `"needs": 10` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Said
 
@@ -594,7 +594,7 @@ const [said, setSaid] = useState("");
 | `children?` | `ReactNode` |
 | `then?` | `ReactNode` |
 
-Level 10: an older app doesn't have it. Fall back for it, or give the record `"needs": 10` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 10: not in older apps; fall back, or set `"needs": 10` ([Make an applet](/docs/build/make-an-applet/)).
 
 ## States
 
@@ -650,7 +650,7 @@ What went wrong, said once, with Try again.
 
 ### Note
 
-A note's text as the app's note view draws it: markdown, and typed notes as their type.
+A record's `body` as the app's note view draws it: markdown, typed notes as their type. Not a caption (that is a `<p>`).
 
 **When.** Showing a record's body. Give its `id` and its attached pictures are drawn; give `tags` and `fields` so a typed note draws as its type.
 
@@ -674,7 +674,7 @@ A note's text as the app's note view draws it: markdown, and typed notes as thei
 
 A message's body as a good mail app draws it, its HTML made safe.
 
-**When.** Mail, or any text or HTML that came from someone else. Its addresses are links (they open with `links` on the card), a quoted reply is folded, and web pictures wait for the person's yes.
+**When.** Mail, or any text or HTML from someone else: addresses become links (`links` on the card), a quoted reply folds, web pictures wait for the person's yes.
 
 ```tsx
 <MailBody text={"Hello Dana,\n\nThe proofs are ready. Tell me which cover you want.\n\n> On Monday you wrote:\n> Send them when they're ready."} />
@@ -688,7 +688,7 @@ A message's body as a good mail app draws it, its HTML made safe.
 | `onShowPictures?` | `() => void` |
 | `inline?` | `(cid: string) => Promise<Blob \| null>` |
 
-Level 9: an older app doesn't have it. Fall back for it, or give the record `"needs": 9` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 9: not in older apps; fall back, or set `"needs": 9` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Link
 
@@ -702,7 +702,7 @@ One link to a note or a web address.
 <p>See <Link to="[[Rye bread]]" from="Recipes/Index">the rye bread</Link> for the timings.</p>
 ```
 
-Not drawn in the app's Parts page, because it asks the app where a note lives, which an applet does with `open` on its card.
+Not drawn in Parts: it asks the app where a note lives (`open` on its card).
 
 | Prop | Type |
 |---|---|
@@ -720,7 +720,7 @@ Plain text with the links in it drawn as `Link`s.
 <Linked text="Proofs are in [[Autumn catalogue]]; the brief is at https://example.com/brief" web />
 ```
 
-Not drawn in the app's Parts page, because it asks the app where each note lives, which an applet does with `open` on its card.
+Not drawn in Parts: it asks the app where each note lives (`open` on its card).
 
 | Prop | Type |
 |---|---|
@@ -737,7 +737,7 @@ The links as calls: open a note, follow a link, find the links in text.
 <List label="Books" rows={books.map((b) => ({ key: b.id, title: b.path.replace("Books/", ""), onPress: () => link.open(b) }))} />
 ```
 
-Not drawn in the app's Parts page, because it opens notes in the app, which an applet does with `open` on its card.
+Not drawn in Parts: it opens notes in the app (`open` on its card).
 
 | Call | Type |
 |---|---|
@@ -803,6 +803,48 @@ const [count, setCount] = useSaved("catalogue-count", 0);
 useSaved<T>(key: string, initial: T): [T, (next: T | ((prev: T) => T)) => void]
 ```
 
+### useSettings
+
+An applet's settings as state: its choices, kept in a record of their own, `Settings/<Name>`.
+
+**When.** For how the applet works that the person chooses once (where things land, what shows): it follows them to every device, and their AI can read and change it.
+
+**Instead.** Not `useSaved` (one device only), and never a field on the applet's own record (a change there asks to allow it again, and an update writes over it).
+
+```tsx
+const [choices, save, state] = useSettings("Capture", { folder: "Inbox/" }, { explain: (v) => `Captures land in ${v.folder}.` });
+
+<Field label="Captures land in" value={choices.folder} onChange={(folder) => void save({ ...choices, folder })} />
+```
+
+Not drawn in Parts: it reads and keeps the applet's settings record, so it needs a vault.
+
+```ts
+useSettings<T extends Record<string, unknown>>(name: string, defaults: T, opts?: SettingsOptions<T>): [T, (next: T) => Promise<void>, { ready: boolean; saved: boolean; error: unknown; reload(): Promise<void> }]
+```
+
+Level 14: not in older apps; fall back, or set `"needs": 14` ([Make an applet](/docs/build/make-an-applet/)).
+
+### settings
+
+An applet's settings record, `Settings/<Name>`, outside React: read it, save it.
+
+**When.** Where `useSettings` doesn't fit (a job, a load before the screen). `store: settings.vaults(key)` for an applet working through `vaults` on a picked vault.
+
+**Instead.** In a screen, `useSettings`.
+
+```tsx
+<Button onClick={() => void settings("Capture", DEFAULTS, { store: settings.vaults(key) }).save({ folder: "Ideas/" })}>Land in Ideas/</Button>
+```
+
+Not drawn in Parts: it reads and keeps the applet's settings record, so it needs a vault.
+
+| Call | Type |
+|---|---|
+| `vaults` | `(key: string) => SettingsStore` |
+
+Level 14: not in older apps; fall back, or set `"needs": 14` ([Make an applet](/docs/build/make-an-applet/)).
+
 ### useTheme
 
 The person's look as values: its colours, `scheme`, `density`, `motion`.
@@ -833,29 +875,29 @@ Whether nothing should move now: reduced motion, an e-paper screen, a still them
 still(): boolean
 ```
 
-Level 7: an older app doesn't have it. Fall back for it, or give the record `"needs": 7` ("Older apps" in [the app's own guide](https://github.com/ParachuteComputer/parachute/blob/f09dfb3373334e4c4d10677d285521ff70918aca/docs/WRITE-AN-APPLET.md)).
+Level 7: not in older apps; fall back, or set `"needs": 7` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### voiceNote
 
 A recording made a note: the record is created, the sound attached, the hub asked for its words.
 
-**When.** For sound you have as bytes. A Record with `note` does this itself. `create(body)` makes the record at a path of yours.
+**When.** For sound you have as bytes (a Record's `onRecorded` without `note`; with `note`, Record does this itself). `create(body)` makes the record at a path of yours; it returns that record.
 
 ```tsx
 <Record onRecorded={(r) => voiceNote(r, (body) => vault.createRecord({ path: `Journal/${when.path(Date.now())}`, body }))} />
 ```
 
-Not drawn in the app's Parts page, because it writes a record and attaches the recording, so it needs a vault.
+Not drawn in Parts: it writes a record and attaches the recording, so it needs a vault.
 
 ```ts
-voiceNote(recording: { bytes: ArrayBuffer; type: string; duration: number; parts?: ArrayBuffer[] }, create: (body: string) => Promise<{ id: string; updatedAt?: string | null; body_rev?: string | null }>): Promise<unknown>
+voiceNote<R extends { id: string; updatedAt?: string | null; body_rev?: string | null }>(recording: { bytes: ArrayBuffer; type: string; duration: number; parts?: ArrayBuffer[] }, create: (body: string) => Promise<R>): Promise<R>
 ```
 
 ### useTranscripts
 
 While a voice note waits for its words: reads again a few times, and says the line to show meanwhile.
 
-**When.** With `voiceNote`, on the list that shows the new note: `say(body)` is the waiting line (or null once the words are in), `strip(body)` the text without the hub's marker.
+**When.** With `voiceNote`, on the list showing the new note: `say(body)` is the waiting line (null once the words are in), `strip(body)` the text without the hub's marker.
 
 ```tsx
 const words = useTranscripts(notes.map((n) => n.body), load);
@@ -863,10 +905,10 @@ const words = useTranscripts(notes.map((n) => n.body), load);
 <List label="Notes" rows={notes.map((n) => ({ key: n.id, title: words.say(n.body) ?? words.strip(n.body) }))} />
 ```
 
-Not drawn in the app's Parts page, because it reads records again while the hub writes a voice note's words, so it needs a vault.
+Not drawn in Parts: it reads a vault again while the hub writes a voice note's words.
 
 ```ts
-useTranscripts(bodies: readonly (string | null | undefined)[], reload: () => unknown, opts?: { every?: number; times?: number }): { /** the line to show while this note waits for its words; null once they are in */ say(body: string | null | undefined): string | null; /** the note's text without the hub's marker */ strip(body: string | null | undefined): string; again(): void }
+useTranscripts(bodies: readonly (string | null | undefined)[], reload: () => unknown, opts?: { every?: number; times?: number }): { say(body: string | null | undefined): string | null; strip(body: string | null | undefined): string; again(): void }
 ```
 
 ## Layout
@@ -883,7 +925,7 @@ Buttons side by side, wrapping when there is no room: a card's, a drawer's, a fo
 
 ### pa-grid
 
-Lists or cards side by side when there is room (about 280 px each), one under another on a phone. With `Page wide` for a board.
+Lists or cards side by side where there is room (about 280 px each), stacked on a phone. With `Page wide` for a board.
 
 ```tsx
 <div className="pa-grid">
@@ -894,7 +936,7 @@ Lists or cards side by side when there is room (about 280 px each), one under an
 
 ### pa-tight
 
-For a box where your own CSS stacks buttons with no gap between them (a picker's choices): on a phone each button's tap stays inside its own box, so none takes its neighbour's. It lays nothing out itself.
+For buttons your own CSS stacks with no gap (a picker's choices): on a phone each tap stays in its own button. It lays nothing out.
 
 ```tsx
 <div className="pa-tight"><Button small>Mon</Button><Button small>Tue</Button></div>
@@ -902,8 +944,8 @@ For a box where your own CSS stacks buttons with no gap between them (a picker's
 
 ## Plain HTML
 
-An applet written as an HTML page has no parts to import, and is drawn in the theme all the same: a heading, a
-paragraph, a link, a `<blockquote>`, a `<table>`, a bare `<button>` or `<input>`. The parts' classes work there:
+An applet written as an HTML page has no parts to import and is drawn in the theme all the same (a heading, a
+paragraph, a link, a `<blockquote>`, a `<table>`, a bare `<button>` or `<input>`). The parts' classes work there:
 `<button class="pa-button pa-primary">`, `<div class="pa-card">`, `<ul>` inside `<div class="pa-list">`.
 In TSX, text is fine as it is (a paragraph, a quotation, a heading under the page's title: `<h2>`, `<h3>`); the
 page's title is `Page`'s, and anything a part draws (a button, an input, a list, a link) is the part.
