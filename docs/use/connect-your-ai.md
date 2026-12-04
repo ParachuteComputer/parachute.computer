@@ -3,7 +3,7 @@ title: "Connect your AI"
 summary: "One address for whatever AI you use: paste it into any app that takes a connector. Where the menu is in Claude, ChatGPT and others is one tap away."
 door: use
 order: 2
-checked: "claude.ai runs of 2026-11-25 (T-476 claudereal RESULTS2: + › Plugins › Manage plugins, Add › Add custom connector, step 2 Sign in now / Register automatically, OAuth, the tool approval card, Always allow); ChatGPT sessions of 2026-11-12 (a paid account, OAuth sign-in, writes and reads on a server of ours; a read by id failed until parachute-core #100 (in 0.9's pre-releases, not in 0.8), after which reads run without asking at Allow read-only tools once the tools are refreshed; on 0.8 every read asked; not run on Parachute Cloud); a local model through an agent app on a throwaway vault, 2026-11-20 (a key on the vault's own address over loopback HTTP); parachute-core contracts/evals/mcp-tasks (Claude Code, Codex CLI); parachute-cloud workers/identity/src/ui.ts (consent, the vault picker on /mcp), console.ts; parachute-core packages/hub/src/oauth-ui.ts renderVaultLevels, contracts/suites/door/one-address.test.ts. ChatGPT's menu path from OpenAI's help (help.openai.com 20001256, 12584461, 20001495, read 2026-12-03) and the 2026-11-14 run on a Go account (Plugins › Add › Add custom MCP server, OAuth, Create as a plugin, Connect, Allow read-only tools, @-mention); Parachute Cloud staging's sign-in taking ChatGPT's OAuth shape (dynamic registration, its chatgpt.com redirect, offline_access) 2026-12-03 (T-476 gptsim). Not checked as of 2026-12-03: ChatGPT itself on Parachute Cloud; which plans can save (OpenAI's pages disagree on 2026-12-03: help 12584461 says writing tools are Business, Enterprise and Edu, Pro read/fetch only; chatgpt.com/pricing lists Developer mode for Plus and Pro, not Free or Go; our Go account saved on 2026-11-14); the steps in each local-model app; Claude's free plan (Parachute Cloud's account page says it allows one custom connector); Cursor, Grok, Muse; one AI writing while another reads the same vault"
+checked: "claude.ai runs of 2026-11-25 (T-476 claudereal RESULTS2: + › Plugins › Manage plugins, Add › Add custom connector, step 2 Sign in now / Register automatically, OAuth, the tool approval card, Always allow); ChatGPT sessions of 2026-11-12 (a paid account, OAuth sign-in, writes and reads on a server of ours; a read by id failed until parachute-core #100 (in 0.9's pre-releases, not in 0.8), after which reads run without asking at Allow read-only tools once the tools are refreshed; on 0.8 every read asked) and a Go account on 2026-11-14 (Plugins › Add › Add custom MCP server, OAuth, Create as a plugin; it saved); real ChatGPT web on a Plus account against Parachute Cloud staging, 2026-12-04 (T-476 gptsim FINDINGS-chatgpt-web, five runs: left bar Plugins › Add › Add custom MCP server, Authentication OAuth, I understand and want to continue, Create as a plugin, Continue to Parachute, Allow, with the vault picker on /mcp and no Developer mode; five people's first days, saves and applets included; 3 to 6 Allow once taps a day at Allow low-risk tools, 10 at Allow read-only tools; ChatGPT used Parachute without @Parachute in 5 of 5 chats, fresh next-day chats included; a new message sent while the Allow ChatGPT to use Parachute? card showed dropped the card and the save); a local model through an agent app on a throwaway vault, 2026-11-20 (a key on the vault's own address over loopback HTTP); parachute-core contracts/evals/mcp-tasks (Claude Code, Codex CLI); parachute-cloud workers/identity/src/ui.ts (consent, the vault picker on /mcp), console.ts; parachute-core packages/hub/src/oauth-ui.ts renderVaultLevels, contracts/suites/door/one-address.test.ts. Not checked as of 2026-12-04: ChatGPT's Free and Go plans with these steps (the 12-04 runs used Plus); the steps in each local-model app; Claude's free plan (Parachute Cloud's account page says it allows one custom connector); Cursor, Grok, Muse; one AI writing while another reads the same vault"
 ---
 
 Whatever AI you use, connecting is the same: give it your vault's address.
@@ -24,12 +24,12 @@ That is Parachute Cloud's, the same for every account.
 
 - **Claude.** In a chat, press **+**, then **Plugins › Manage plugins › Add › Add custom connector**. Name it
   `Parachute`, paste the address, press **Continue**, then **Add**. Works.
-- **ChatGPT.** On the web, not the phone app: **Settings › Plugins › Add › Add custom MCP server** (some accounts
-  say Apps, or show **+**). Name it `Parachute`, paste the address, choose **OAuth**, tick that you understand, then
-  **Create as a plugin** and **Connect**: Parachute's page opens. Set the plugin's **Permission** to **Allow read-only
-  tools**, so it reads without asking (it still asks before each save). To be sure it uses Parachute, type
-  `@Parachute` in your message. Whether your plan lets it save depends on OpenAI's plans. Works on a server of ours;
-  not yet tried on Parachute Cloud. On a server of your own still on Parachute 0.8 it can't read one note by its name.
+- **ChatGPT.** On chatgpt.com, press **Plugins** in the left bar, then **Add › Add custom MCP server**. Name it
+  `Parachute`, paste the address, leave Authentication on **OAuth**, tick **I understand and want to continue**, press
+  **Create as a plugin**, then **Continue to Parachute**: Parachute's page opens. Works on Plus, saving included, with
+  no Developer mode. Leave its permission on **Allow low-risk tools** (the default): it saves small notes without
+  asking and asks before bigger changes and applets. You don't need to name Parachute in your message; it uses it on
+  its own. On a server of your own still on Parachute 0.8 it can't read one note by its name.
 - **Local-model apps.** Use an app that speaks MCP and a model that can call tools. Add an MCP server over HTTP: one
   vault's own address, with a [key](/docs/build/keys-and-scopes/). Works this way; signing in from a local app is
   untried.
@@ -71,9 +71,12 @@ test server, with the name and address changed to Parachute Cloud's.)*
   Parachute Cloud it skips the choice of vault: the approval page just names the vault.
 - **Being asked before each tool.** Some apps ask before every tool call, reads included. On claude.ai that is the
   **Manual** setting, and **Always allow** on the card stops it for that tool; on **Auto** (the default now) Claude
-  goes ahead. ChatGPT has one permission for all of a plugin's tools: at **Allow read-only tools** it reads without
-  asking and still asks before it writes (press **Refresh tools** if it doesn't). On a server still on 0.8 it asks
-  before every read, and may say the vault didn't confirm a save that did go through.
+  goes ahead. ChatGPT asks with **Allow ChatGPT to use Parachute?**: **Allow once**, **Always allow** or **Deny**
+  (**Approval options** adds **Allow Parachute for this conversation**). Its permission is per plugin, under
+  **Settings › Plugins › Parachute › Permission**: **Allow low-risk tools** (the default) asked 3 to 6 times in a first
+  day; **Allow read-only tools** asks before every save (10 times); **Always ask** asks before reads too. If a card is
+  showing, answer it before you type: a new message drops it and the save doesn't happen. On a server still on 0.8 it
+  asks before every read, and may say the vault didn't confirm a save that did go through.
 - **Everything on your machine.** Run Parachute on the same computer as a local model
   ([Run your own](/docs/run/self-host/)). The address is then `http://127.0.0.1:1939/vault/<vault name>/mcp`, with the
   key as `Authorization: Bearer <key>`.
