@@ -25,9 +25,9 @@
 #
 # Options (flags or env — flags win):
 #   --domain <host>        PARACHUTE_DOMAIN      public hostname; enables Caddy (Linux)
-#   --channel <tag>        PARACHUTE_CHANNEL     npm dist-tag: latest (the current release) or beta (the
-#                                                next release's pre-releases). Default: the newest 0.9 or
-#                                                later (beta until 0.9.0 is latest); a 0.8 box keeps 0.8.
+#   --channel <tag>        PARACHUTE_CHANNEL     npm dist-tag: latest (the current release) or beta (a
+#                                                later line's pre-releases). Default: the newest 0.9 or
+#                                                later; a 0.8 box keeps 0.8.
 #                                                latest or rc with --v07
 #   --v07                  PARACHUTE_V07=1       install 0.7 (@openparachute/hub + vault) instead
 #   --no-transcription     PARACHUTE_NO_TRANSCRIPTION=1
@@ -173,7 +173,7 @@ else
     if [ -z "$CHANNEL" ]; then
       case "$INSTALLED_CORE" in
         0.8.*) CHANNEL="0.8"; CORE_TAG="~0.8.0"; STAYING_08=1 ;;
-        "") die "can't tell which Parachute this box runs ($GLOBAL_MODULES/core/package.json). Say which to install: --channel latest (the current release) or --channel beta (the next one's pre-releases)." ;;
+        "") die "can't tell which Parachute this box runs ($GLOBAL_MODULES/core/package.json). Say which to install: --channel latest (the current release) or --channel beta (a later line's pre-releases)." ;;
         *) for t in latest next beta; do
              v="$(npm_tag "$t")"
              if [ -n "$v" ] && ! ver_gt "$INSTALLED_CORE" "$v"; then CHANNEL="$t"; break; fi
@@ -192,7 +192,7 @@ else
     elif line_at_least "$BETA_V" "$NEWCOMER_LINE"; then
       CHANNEL="beta"
     else
-      die "couldn't read which Parachute is newest from npm (${PARACHUTE_NPM_REGISTRY:-https://registry.npmjs.org}). Check the network and run again, or say which to install: --channel latest (the current release) or --channel beta (the next one's pre-releases)."
+      die "couldn't read which Parachute is newest from npm (${PARACHUTE_NPM_REGISTRY:-https://registry.npmjs.org}). Check the network and run again, or say which to install: --channel latest (the current release) or --channel beta (a later line's pre-releases)."
     fi
   fi
   CORE_TAG="${CORE_TAG:-$CHANNEL}"

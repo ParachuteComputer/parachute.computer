@@ -3,7 +3,7 @@ title: "Write records"
 summary: "Create, find and change records over MCP, without overwriting what someone else changed."
 door: build
 order: 3
-checked: "parachute-core MCP on 0.9.0-pre.1 (tools/list descriptions of query-records, create-record, update-record, delete-record); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; not in a release yet)"
+checked: "parachute-core MCP on 0.9.0-pre.1 (tools/list descriptions of query-records, create-record, update-record, delete-record); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; in 0.9.0)"
 ---
 
 This page shows how your AI, or a script of yours, creates, finds and changes records in your vault, without overwriting what someone else changed. What a record is: [how it fits together](/docs/use/how-it-fits/).
@@ -43,7 +43,7 @@ update-record { "id": "Books/Piranesi", "fields": { "status": "read" }, "if_upda
 
 ## Give the person its link
 
-After your AI creates or changes a record, the reply carries `link` (from the release after 0.9.0-pre.2): its address in your own Parachute app. Your AI gives it to you as it is, and never builds one.
+After your AI creates or changes a record, the reply carries `link`: its address in your own Parachute app. Your AI gives it to you as it is, and never builds one.
 
 ```json
 { "id": "01KA…", "path": "Books/Piranesi", "link": "https://my.parachute.computer/v/home/n/01KA…",

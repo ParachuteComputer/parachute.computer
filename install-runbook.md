@@ -69,21 +69,15 @@ run `parachute` later, or the binary will vanish on the next login.
 ## 2. Install Parachute from npm
 
 ```bash
-# The newest 0.9: npm's `latest` once it is 0.9.0; until then its pre-releases (`next`, or `beta` before next moved)
-TAGS="$(curl -fsS https://registry.npmjs.org/-/package/@openparachute%2Fcore/dist-tags)" || { echo "npm unreachable" >&2; exit 1; }
-case "$TAGS" in
-  *'"latest":"0.8.'*) case "$TAGS" in *'"next":"0.9.'*) TAG=next ;; *) TAG=beta ;; esac ;;
-  *) TAG=latest ;;
-esac
-bun add -g "@openparachute/core@$TAG"
+# The newest 0.9: npm's `latest`
+bun add -g @openparachute/core@latest
 hash -r
 command -v parachute && parachute --version
 ```
 
 This is the whole install. `@openparachute/core` is Parachute: the hub and
 the vault as one program, with one command, `parachute`. Install 0.9, where notes
-are records and tags are types, as the one-line installer does; 0.8, npm's `latest`
-until 0.9.0 ships, uses the older names. Vault commands are `parachute vault <command>`.
+are records and tags are types, as the one-line installer does; 0.8 uses the older names. Vault commands are `parachute vault <command>`.
 
 **On a machine that already runs Parachute 0.8**, keep it on 0.8
 (`bun add -g @openparachute/core@~0.8.0`) unless you were asked to move it; moving it is
@@ -452,12 +446,7 @@ hash -r
 # 2. Parachute 0.9, from npm (a box that already has 0.7 or 0.8 stays on it: see step 2)
 [ ! -d "$BUN_INSTALL/install/global/node_modules/@openparachute/hub" ] || { echo "Parachute 0.7 is installed here; see step 2" >&2; exit 1; }
 [ ! -d "$BUN_INSTALL/install/global/node_modules/@openparachute/core" ] || { echo "Parachute is installed here already; see step 2" >&2; exit 1; }
-TAGS="$(curl -fsS https://registry.npmjs.org/-/package/@openparachute%2Fcore/dist-tags)"
-case "$TAGS" in
-  *'"latest":"0.8.'*) case "$TAGS" in *'"next":"0.9.'*) TAG=next ;; *) TAG=beta ;; esac ;;
-  *) TAG=latest ;;
-esac
-bun add -g "@openparachute/core@$TAG"
+bun add -g @openparachute/core@latest
 hash -r
 parachute --version
 

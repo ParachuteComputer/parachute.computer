@@ -4,7 +4,7 @@ nav: "A page or an applet"
 summary: "Two ways to give someone a screen over their records: a live page in the chat (an artifact) or an applet in the Parachute app. How to choose, and the recipe for each."
 door: build
 order: 3.8
-checked: "parachute-core pull request #180 (not in a release yet): packages/vault/core/src/build-recipes.ts (the text an AI is given: the pages-and-applets skill and the docs tool's own copy), core/src/applet-record.ts (the warning), contracts/suites/door/skills.test.ts and applets.test.ts; runs of 2026-11-28 on a test vault: claude.ai (it loaded the skill, made an applet, changed it in a second chat, and built a live page) and Claude Code with Haiku and Sonnet (five asks; every applet passed the app's checker and ran in the Parachute app after Allow)"
+checked: "parachute-core pull request #180 (in 0.9.0): packages/vault/core/src/build-recipes.ts (the text an AI is given: the pages-and-applets skill and the docs tool's own copy), core/src/applet-record.ts (the warning), contracts/suites/door/skills.test.ts and applets.test.ts; runs of 2026-11-28 on a test vault: claude.ai (it loaded the skill, made an applet, changed it in a second chat, and built a live page) and Claude Code with Haiku and Sonnet (five asks; every applet passed the app's checker and ran in the Parachute app after Allow)"
 ---
 
 There are two ways to get a screen over your records: a **live page** in your chat, or an **applet** in your
@@ -67,4 +67,4 @@ If a write leaves the record in a shape the app can't run, the reply carries a w
 
 </details>
 
-*On a 0.8 server:* the tools are `create-note`, `update-note` and `query-notes` (`content` for `body`, `metadata` for `fields`). *On 0.8 and 0.9.0-pre.2:* there is no `pages-and-applets` skill or `applet_manifest` warning yet (they come with the next release; Parachute Cloud has both), so give your AI this page, and don't read a reply without a warning as proof an applet will run.
+*On a 0.8 server:* the tools are `create-note`, `update-note` and `query-notes` (`content` for `body`, `metadata` for `fields`). *On 0.8, 0.9.0-pre.1 and pre.2:* there is no `pages-and-applets` skill or `applet_manifest` warning (they come with 0.9.0), so give your AI this page, and don't read a reply without a warning as proof an applet will run.

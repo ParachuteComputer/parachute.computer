@@ -3,8 +3,6 @@ title: "Where your Parachute app is"
 summary: "Advanced. After your AI makes or changes something, it hands you a link into your own Parachute app. Parachute Cloud knows where that is; your own server may need `server.app_origin`."
 door: run
 order: 10
-status: next
-status_note: "Links from an AI into the Parachute app come with the Parachute release after 0.9.0-pre.2 (parachute-core #181). Until then a write's reply carries no link. Parachute Cloud gets them when it moves to that release."
 checked: "parachute-cloud #459 (workers/vault APP_ORIGIN; deploy/personal sets none); parachute-core #181 (packages/vault/core/src/app-links.ts, packages/vault/src/app-address.ts, docs/PARACHUTE-YAML.md; contracts/suites/door/app-links.test.ts); parachute #245 (docs/NAVIGATION.md, e2e/ailinks.spec.ts), #250 and #254 (a signed-out browser comes back to the link)"
 ---
 
