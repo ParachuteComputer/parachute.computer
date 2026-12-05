@@ -35,11 +35,11 @@ this file only carries what the repo can't tell you.
   either: three AIs take their turn in one flow, and Pause is its only control (with reduce-motion the three turns show
   together as one thread). `npm run check` and `check:pages` fail if a control named after an AI appears on the homepage (a button, tab or picker anywhere, or a link in the stage).
   `docs/use/connect-your-ai.md` is one flow (the address, three steps) with its notes for some apps in one fold: where
-  the menu is in Claude and ChatGPT, how local-model apps connect, one plain line each on how well it works ("Works",
+  the menu is in Claude, ChatGPT and Gemini, how local-model apps connect, one plain line each on how well it works ("Works",
   or "Works" and its one known gap), and Claude's screens beside its menu. The dated test record, and what isn't
   checked yet, is in the page's `checked:` line, not the how-to (a test log reads as doubt to a newcomer). The fine
   print is in a second fold, by topic, not by AI. Change a works line only when a run changes it, and don't claim more
-  for ChatGPT or local models than the `checked:` line supports. A link to a fold (`…#notes-for-some-apps`) opens it (`_includes/doc.njk`).
+  for ChatGPT, Gemini or local models than the `checked:` line supports. A link to a fold (`…#notes-for-some-apps`) opens it (`_includes/doc.njk`).
 - **The docs are `docs/<door>/<page>.md`** (door: use, build, run, fix), each with `title`,
   `summary`, `door`, `order` and `checked` (the code it was checked against) in its front
   matter. Every page is also served as markdown at `/docs/<door>/<page>.md`
