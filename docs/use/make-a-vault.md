@@ -1,6 +1,6 @@
 ---
 title: "Make a vault, move notes between them"
-summary: "Make a vault from the app, share a folder as its own vault, move a note, choose where Journal and Capture work, and keep one main vault on every device."
+summary: "Make a vault from the app, share a folder as its own vault, move a note, choose where Capture works, and keep one main vault on every device."
 door: use
 order: 3.95
 checked: "parachute app next, PRs #287, #289, #291 (src/views/NewVault.tsx, Settings, applets/vault.tsx, docs/VAULT.md, docs/ACCESS.md); parachute-cloud #488 (GET /account/vaults/<vault>/listing)"
@@ -42,9 +42,9 @@ On a note, **Move** goes two ways:
 - **To another folder of the same vault.** The same note with a new path. Links and history are kept.
 - **To another vault you may change.** A copy is made there, and the original is deleted only after the copy is there. Links from the old vault stop working. A published note must be unpublished first. Attached files don't move yet.
 
-## Where Journal and Capture work
+## Where Capture works
 
-Journal and Capture are Parachute's own applets. In **Settings → Applets**, under *Parachute's applets*, each has a row: *Journal · Works in: kitchen · Change*. The sheet asks **Where does Journal work?** The applet's menu says **Where it works**.
+Capture is one of Parachute's own applets. In **Settings → Applets**, under *Parachute's applets*, it has a row: *Capture · Works in: kitchen · Change*. The sheet asks **Where does Capture work?** The applet's menu says **Where it works**.
 
 Capture can work in several of your own vaults. With two or more ticked, one line over it says *to kitchen ▾*. Tap it to send this one note to another ticked vault. Capture starts on your main vault every time it opens.
 

@@ -4,7 +4,7 @@ nav: "Your first applet"
 summary: "A reading list in your Parachute app, from one ask to your AI: what to ask, what to check on its card, and how to change it."
 door: build
 order: 0.5
-checked: "parachute (the app) next 2026-12-02: docs/WRITE-AN-APPLET.md (records, the card, vault.updateRecord with fields), src/applet/manifest.ts, opens.ts, code.ts and kit/conformance.ts (the record below passes them); this site's make-an-applet and packs/reading pages, 2026-12-02"
+checked: "parachute (the app) next 2026-12-06 (ee22ec4): docs/WRITE-AN-APPLET.md (records, the card, vault.updateRecord with fields), src/applet/manifest.ts, opens.ts, code.ts and kit/conformance.ts (the record below passes them); this site's make-an-applet and packs/reading pages, 2026-12-02"
 ---
 
 An applet is a small screen in your Parachute app. Its code is a record in your vault, so there is nothing to install
@@ -24,9 +24,6 @@ Say to your AI:
 Your AI reads how in these docs, makes a *book* type if your vault has none (or add the
 [Reading list pack](/docs/build/packs/reading/) first: Vault, your vault, **Add a pack**), and saves the applet. It
 gives you a link.
-
-Today's app lets an applet change only a record's text, so the tap to mark a book read says to ask your AI instead
-("mark Piranesi read"). From the app's next release the tap does it.
 
 ## 2. Read its card, then Allow
 
@@ -51,7 +48,8 @@ you again before it runs changed code. Read the card, press **Allow**.
 An applet is one record: at `Applets/<Name>`, with the extension `tsx` and the tag `applet`. Its card is in
 `fields.applet`, and its code, React with the app's kit (`parachute`), is the record's text. This one uses the shelves
 of the [Reading list pack](/docs/build/packs/reading/); if your *book* type has other words, change `SHELVES` and
-`READ`.
+`READ`. A book it adds gets the type `book` (`types`), which its `opens` names for `Books/`; marking one read changes the
+`status` field, which takes `update` in its `access`.
 
 ```json
 {
@@ -79,16 +77,16 @@ const SHELVES = [["reading", "Reading"], ["want to read", "Want to read"], [READ
 
 export default function ReadingList() {
   const [books, setBooks] = useState<Book[] | null>(null);
-  const load = () => vault.queryRecords({ pathPrefix: "Books/", tag: "book", includeFields: true }).then(setBooks);
+  const load = () => vault.queryRecords({ pathPrefix: "Books/", type: "book", includeFields: true }).then(setBooks);
   useEffect(() => { ready().then(load); }, []);
   const add = async (title: string) => {
-    await vault.createRecord({ path: `Books/${title}`, body: "" });
+    await vault.createRecord({ path: `Books/${title}`, body: "", types: ["book"], fields: { status: "want to read" } });
     await load();
   };
   const markRead = async (b: Book) => {
-    // today's app refuses a write with fields (bad_params): say so rather than doing nothing
+    // refused when the book changed since the list was read (409): say so, and read the list again
     try { await vault.updateRecord(b.id, { if_updated_at: b.updatedAt, fields: { status: READ } }); }
-    catch { toast("Couldn't mark it read here. Ask your AI to.", { error: true }); }
+    catch { toast("Couldn't mark it read. Try again.", { error: true }); }
     await load();
   };
   const title = (b: Book) => b.path.replace("Books/", "");

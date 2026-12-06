@@ -3,7 +3,7 @@ title: "How it works"
 summary: "One reading tracker, followed through every layer, from the vault to the screen."
 door: build
 order: 1
-checked: "a run on a parachute-core 0.9.0-pre.1 hub (manage-types, create-record, query-records, POST /api/notes); parachute docs/WRITE-AN-APPLET.md, docs/NAVIGATION.md, src/applet/modules/vault.ts"
+checked: "a run on a parachute-core 0.9.0-pre.1 hub (manage-types, create-record, query-records, POST /api/notes); parachute docs/WRITE-AN-APPLET.md, docs/NAVIGATION.md, src/applet/modules/vault.ts (createRecord and updateRecord with types and fields, next at ee22ec4); manage-types `name`: parachute-core pull request #230 (on next, carried by Parachute Cloud), 2026-12-06"
 ---
 
 One reading list, followed from your ask to your screen: what your AI writes into your vault at each step, and what
@@ -13,7 +13,7 @@ the app checks. The pieces themselves, in one picture: [how it fits together](/d
 |---|---|
 | **A type** | `book`, with an author and a status. |
 | **Records** | Your books, under `Books/`. |
-| **An applet** | `Applets/Reading`: the books by shelf, and a line to add one. |
+| **An applet** | `Applets/Reading`: the books by shelf, a line to add one, and a tap that marks one read. |
 | **The bundle** | Reading pinned on your bar. |
 
 Your AI writes all four over its connector. You press **Allow** once.
@@ -23,7 +23,7 @@ Your AI writes all four over its connector. You press **Allow** once.
 Your AI asks the vault what types it has (`list-types`), finds no `book`, and makes one:
 
 ```json
-manage-types { "tag": "book", "description": "A book I am reading or have read",
+manage-types { "name": "book", "description": "A book I am reading or have read",
   "fields": { "author": { "type": "string" },
               "status": { "type": "string", "enum": ["want to read", "reading", "read"], "default": "want to read", "indexed": true } } }
 ```
@@ -43,15 +43,15 @@ One record, tagged `applet`. Its fields are the manifest (what it may do); its b
 
 ```tsx
 import { useEffect, useState } from "react";
-import { Empty, Field, List, Loading, Page, ready, vault } from "parachute";
+import { Empty, Field, List, Loading, Page, ready, toast, vault } from "parachute";
 // … the rest is in Make an applet
 ```
 
-The manifest asks to **read and add** in `Books/` and to **open** `book` records there. A book the applet adds gets the type `book`, and the type's default fills `status: want to read`.
+The manifest asks to **read, add and change** in `Books/` and to **open** `book` records there. The applet adds a book with the type `book` and `status: want to read` (`vault.createRecord`), and a tap moves it to *Read* by changing that field (`vault.updateRecord`), the same field your AI reads.
 
 ## 4. The bundle and the card
 
-Your AI pins Reading on the bar by writing the bundle record. The next time you open Reading, the app shows its card: *Read and add notes in Books/. Open book notes in Books/ when you tap one.* You press **Allow**; the app signs that yes with your key, and your other devices run the same code without asking again.
+Your AI pins Reading on the bar by writing the bundle record. The next time you open Reading, the app shows its card: *Read, add and change notes in Books/. Open book notes in Books/ when you tap one.* You press **Allow**; the app signs that yes with your key, and your other devices run the same code without asking again.
 
 ## Where each part is checked
 
@@ -61,8 +61,6 @@ Your AI pins Reading on the bar by writing the bundle record. The next time you 
 
 ## What an applet can't do, and who does it instead
 
-An applet never deletes, and writes only in the folders on its card. In today's app it writes **only a record's body**,
-never fields, types or tags: so your AI moves a book to *Read* (`update-record` with `"fields": {"status": "read"}`).
-
-From the app's next release: an applet changes fields, types and tags too (`vault.updateRecord`,
-[the kit](/docs/build/reference/kit/)), so a tap can move the book.
+An applet never deletes, and writes only in the folders on its card. It writes a record's body and fields there, and
+only the types its card opens in that folder (`fields.opens`): a tap moves a book to *Read*, and your AI reads the same
+`status`. Deleting a book is your AI's (`delete-record`) or yours, in Vault.

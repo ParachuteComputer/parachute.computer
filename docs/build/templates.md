@@ -46,7 +46,7 @@ Then it goes step by step:
 1. **It shows you what the block adds** (types with their fields, records). If you asked for the pack, it waits for your yes. If it chose the pack because your first words fit, it says so in a line ("I'll keep your books with the Reading list pack: author, status, rating") and goes ahead unless you say no.
 2. **It reads what is there:** `list-types { "include_schema": true }`, and the pack's receipt, `query-records { "id": "Parachute/Receipts/<id>" }`.
 3. **Types,** one `manage-types` call each:
-   - Missing, or named by records but never given fields or a description: it makes it, `manage-types { "tag": "meeting", "kind": "type", "description": "…", "fields": { … } }`.
+   - Missing, or named by records but never given fields or a description: it makes it, `manage-types { "name": "meeting", "kind": "type", "description": "…", "fields": { … } }`.
    - Already a type: it keeps every field the type has and sends only the pack's fields it lacks. If that is refused ("needs admin": a field marked `required`, `strict`, `indexed` (where no other type indexes it) or with a `default`, on a type it didn't make or whose records aren't all its own), it sends the call again without that field, and tells you what was left out.
    - A plain tag (`kind: "tag"`) of that name: it leaves it a tag, and says so.
    - A field another type already has with another `type`: it leaves that field out (the server would refuse the whole call), and says so.
@@ -74,3 +74,5 @@ Your AI does none of these when it applies a pack:
 - Publishing: the `publish` tag, a `published` field, or a field named `published`.
 - Renaming, retyping, replacing or deleting anything, or changing a field a type already has.
 - A pack from a link someone else sent you, before it reads it with you. It is a page that asks your AI to write to your vault.
+
+*On a self-hosted 0.9.0 server:* write `tag` for `name` in `manage-types`.

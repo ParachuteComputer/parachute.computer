@@ -130,8 +130,8 @@ async function applet() {
     if (i < 0 || j < 0) throw new Error(`WRITE-AN-APPLET.md at ${sha} has no heading "${i < 0 ? from : to}": update the cuts`);
     return body.slice(i, j).trim() + "\n";
   };
-  // AT THE APP'S RELEASE that carries this guide: say "today's app" instead of "the app's next release" here (T-476).
-  const note = (short) => `*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](${blob("docs/WRITE-AN-APPLET.md")}) at ${sha.slice(0, 7)}; a bundle is still called an "app" there. It describes the app's next release; where today's app differs, [Make an applet](/docs/build/make-an-applet/) says so, and a part's *level* is the app's version that has it (an applet that uses one gives its record \`"needs": <level>\`; today's app is level 1). ${short}*\n\n`;
+  // The app on Parachute Cloud and in 0.9 is built from this guide's branch, so the note says what it does now (T-591).
+  const note = (short) => `*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](${blob("docs/WRITE-AN-APPLET.md")}) at ${sha.slice(0, 7)}; a bundle is still called an "app" there. A part's *level* is the app's version that has it: an applet that uses one gives its record \`"needs": <level>\`, so an older app asks the person to update instead of breaking. ${short}*\n\n`;
   const pages = [
     ["applet", "Applet reference: the record", "The applet record in full: the manifest, what it opens, its servers, its signals.", 21, "Reference: the applet record", null, "The code", "The short version: [Make an applet](/docs/build/make-an-applet/). Next: [the code](/docs/build/reference/code/)."],
     // the code in three, at the guide's own headings (as one page the kit went over the limit below): writing it, the
@@ -139,13 +139,21 @@ async function applet() {
     ["code", "Applet reference: the code", "The applet's code: something for the person, a section of Settings, and writing it on the kit.", 21.5, "Reference: the code", "The code", "The kit's calls", "Before: [the record](/docs/build/reference/applet/). Next: [the kit](/docs/build/reference/kit/)."],
     ["kit", "Applet reference: the kit", "Every call an applet makes on the kit; components, embeds and imports.", 22, "Reference: the kit", "The kit's calls", "The parts", "Before: [the code](/docs/build/reference/code/). Next: [the kit's parts](/docs/build/reference/kit-parts/)."],
     ["kit-parts", "Applet reference: the kit's parts", "Every part an applet imports, saved state, and links.", 22.5, "Reference: the kit's parts", "The parts", "Make it look like Parachute", "Before: [the kit](/docs/build/reference/kit/). Next: [worked examples](/docs/build/reference/applet-examples/)."],
-    ["applet-examples", "Applet reference: worked examples", "Make it look like Parachute, then three whole applets: recipe cards, a home applet, and an area with its room.", 23, "Reference: worked examples", "Make it look like Parachute", null, "Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/)."],
+    ["applet-examples", "Applet reference: worked examples", "How a person sees a finished applet, then three whole applets: recipe cards, a home applet, and an area with its room.", 23, "Reference: worked examples", "Make it look like Parachute", null, "Before: [the kit's parts](/docs/build/reference/kit-parts/). Shorter ones to copy from, and what to build each ask with: [Three applets to copy from](/docs/build/applet-examples/), [Make an applet](/docs/build/make-an-applet/)."],
   ];
   // the guide links its own headings (`#links`); once cut, a heading may be on another page, so such a link goes there
   // (the ids as the site gives them, eleventy.config.js)
   const slug = (t) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/`/g, "").toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replace(/ /g, "-");
   const prose = (t) => t.replace(/```[\s\S]*?```/g, ""); // a `# comment` in a code block is no heading
-  const sections = pages.map(([file, , , , , from, to]) => [file, cut(from, to)]);
+  // The look's rules are on Make an applet, in parachute-core's words (recipes() below), the text core's docs tool and
+  // skill hand an AI. The app's guide says them again in its own words; on the site they are said once (T-591), so here
+  // the rules give way to a link and the app's check of how a person sees it stays.
+  const LOOK = /(## Make it look like Parachute\n\n)[\s\S]*?\n(Before you hand it over, check it the way a person sees it:)/;
+  const look = (t) => {
+    if (!LOOK.test(t)) throw new Error(`WRITE-AN-APPLET.md at ${sha}: "Make it look like Parachute" no longer has "Before you hand it over"; update scripts/docs-sync.mjs`);
+    return t.replace(LOOK, (_m, head, check) => `${head}The rules (draw it with the parts, the theme's variables for anything of your own, what to build each common ask with) are on [Make an applet](/docs/build/make-an-applet/#make-it-look-like-parachute): one text, the one Parachute's docs tool and skill hand an AI. Every part: [Components](/docs/build/components/).\n\n${check}`);
+  };
+  const sections = pages.map(([file, , , , , from, to]) => [file, file === "applet-examples" ? look(cut(from, to)) : cut(from, to)]);
   const ids = new Map(sections.map(([file, section]) => [file, new Set([...prose(section).matchAll(/^#+ (.+)$/gm)].map((m) => slug(m[1])))]));
   const homeOf = (id, file) => ids.get(file).has(id) ? file : sections.map(([f]) => f).find((f) => ids.get(f).has(id));
   for (const [i, [file, title, summary, order, nav, , , links]] of pages.entries()) {

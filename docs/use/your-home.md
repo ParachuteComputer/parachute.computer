@@ -12,7 +12,7 @@ The Parachute app is thin. It holds your key and your sign-ins, and shows what y
 
 - **The home**: the applet the app opens on. Any applet in a vault of yours can be your home.
 - **The bar**: your pins along the bottom, in order, then **Applets** and **Settings**. At first the bar holds **Vault** (your notes), **Applets** and **Settings**; nothing else is placed for you. Connect your AI in Settings → **Your AI**.
-- **The list** (**Applets** on the bar): every applet you have in one plain list: what your AI just made first, marked **New**, then your own, newest first, then **From Parachute** (Vault, Journal, Capture, Home), each with **Pin** and **Make it mine**.
+- **The list** (**Applets** on the bar): every applet you have in one plain list: what your AI just made first, marked **New**, then your own, newest first, then **From Parachute** (Vault and Capture), each with **Pin** and **Make it mine**.
 - **A note** opens in the applet that opens its kind (a `book` record in your reading applet), else as plain text. Long-press for **Open with…**.
 - **Back** goes where you came from.
 
