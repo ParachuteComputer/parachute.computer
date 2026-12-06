@@ -10,7 +10,7 @@ A **bundle** decides what your Parachute app shows: which [applets](/docs/use/ho
 
 If you have none, the app opens on Vault, with Applets and Settings on the bar, and writes nothing. Your first pin writes yours, `Parachute/Bundles/start`. Your AI, or an organisation you belong to, can write others. Settings → **Your bar** (it was **Your bundle**) shows a chooser only when you have two or more; **See what a new person sees** shows the default with your data and writes nothing. If you are still on an older bar (**Vault, Journal and Capture**, or **Applets first**; once called Parachute Simplified and Everything), you keep it until 2027-01-31.
 
-*It was called an app record until 11-20, under the names `Parachute/Apps/<id>`, `fields.app` and `parachute-app`. Write the newer names below; the app still reads a record under the older ones.*
+*It was called an app record until 11-20; the newer names are `Parachute/Bundles/<id>`, `fields.bundle` and the tag `parachute-bundle`. Until 2026-12-20 apps from before 11-20 read only the older names, so while the vault holds no record under the newer ones, write a new bundle as below, under the older names (`Parachute/Apps/<id>`, `fields.app`, `parachute-app`).*
 
 ## Which vault is home
 
@@ -22,9 +22,9 @@ Ask your AI in plain words ("make me a bar with Reading and Recipes pinned, open
 
 ```json
 create-record {
-  "path": "Parachute/Bundles/reading-room",
-  "tags": ["parachute-bundle"],
-  "fields": { "bundle": {
+  "path": "Parachute/Apps/reading-room",
+  "tags": ["parachute-app"],
+  "fields": { "app": {
     "contract": 1,
     "id": "reading-room",
     "name": "Reading room",
@@ -62,6 +62,6 @@ The device's own choice (Settings → **Your bar**), else the settings record's 
 
 ## The settings record
 
-`Parachute/Settings`, tagged `parachute-settings`, holds `fields.parachute`: `bundle` (which bundle a new device opens: a bundle's id, or `"start"`; left out, the starting layout), `start` (the home applet: `{ "vault": "…", "applet": "…" }`), `hubs` (your servers, each `{ "hub": "https://…", "name": "…" }`). Change only what you mean to: entries the app doesn't read are kept as they are.
+`Parachute/Settings`, tagged `parachute-settings`, holds `fields.parachute`: `bundle` (which bundle a new device opens: a bundle's id, or `"start"`; left out, the starting layout; until 2026-12-20 write the same id under `app` too: older builds read only `app`, and the app reads `app` first), `start` (the home applet: `{ "vault": "…", "applet": "…" }`), `hubs` (your servers, each `{ "hub": "https://…", "name": "…" }`). Change only what you mean to: entries the app doesn't read are kept as they are.
 
-*On a 0.8 server:* `create-note`, with `metadata.bundle` for `fields.bundle`.
+*On a 0.8 server:* `create-note`, with `metadata.app` for `fields.app`.

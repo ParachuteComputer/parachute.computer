@@ -74,7 +74,7 @@ create-record { "path": "Books/Piranesi", "types": ["book"], "fields": { "author
 
 A record written with a type that declares no fields yet declares the fields it carries, each kind read off its value: text, number, date (`YYYY-MM-DD`) or yes/no. The reply says what was declared. A list of values isn't guessed: declare a status's `enum` yourself. The first record sets each kind for the whole vault, so write `"rating": 4`, not `"4 stars"`. With write access you can change a kind once every value fits it: `manage-types { "action": "migrate" }` converts the values, then the update.
 
-*On a self-hosted 0.9.0 server:* write `tag` for `name`. Write makes a type and grows one (a new field, more `enum`
+*On a self-hosted 0.9.0 server:* write `tag` for `name`, one type a call (no `types: [...]` batch). Write makes a type and grows one (a new field, more `enum`
 values, a description it lacks, a tag made a type); every other change needs admin. Parachute Cloud and core's next
 release have the rules above.
 

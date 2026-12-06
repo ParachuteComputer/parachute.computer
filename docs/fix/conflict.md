@@ -20,8 +20,8 @@ Read the record again, apply the change to what's there now, and write with the 
 show the new version and say so; in our claude.ai run Claude's own page said "This task changed somewhere else —
 showing the latest. Try again."
 
-A refusal that came from a body read by lines carries `current_body_rev` instead: read those lines again and pass the
-new `body_rev` as `if_body_rev`.
+A refusal of a write with `if_body_rev` carries `current_body_rev` instead: read the body (or its lines) again and pass
+the new `body_rev` as `if_body_rev`.
 
 ## precondition_required
 

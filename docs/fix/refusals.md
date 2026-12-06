@@ -22,7 +22,8 @@ errors:
   content_edit_not_found: "an-edit-that-didnt-match"
   content_edit_ambiguous: "an-edit-that-didnt-match"
   content_edit_overlap: "an-edit-that-didnt-match"
-  invalid_lines: "an-edit-that-didnt-match"
+  invalid_content_edit: "an-edit-that-didnt-match"
+  invalid_lines: "a-call-thats-not-right"
   tag_in_use: "a-type-other-things-depend-on"
   partial_failure: "a-batch-that-stopped-partway"
   vault_required: "the-one-address-for-all-vaults"
@@ -53,8 +54,8 @@ tool is a plain "Unknown tool" message. The meanings below are the same. Parachu
 | `inline_too_large`<br>`file_too_large`<br>`image_too_large`<br>`blocked_upload_extension`<br>`unsupported_attachment_type`<br>`storage_cap_exceeded`<br>`attachments_not_included` | a file too big, of a kind the vault won't keep or the AI can't read, or no room | [A file is too big](/docs/fix/file-too-large/) |
 | `conflict`<br>`precondition_required`<br>`transition_conflict` | the record changed since it was read | [It changed somewhere else](/docs/fix/conflict/) |
 | `not_found`<br>`ambiguous_path` | no record there, or one name with several files | [It isn't there](/docs/fix/not-found/) |
-| `unknown_parameter`<br>`missing_required_field`<br>`invalid_query`<br>`invalid_request`<br>`mutually_exclusive`<br>`invalid_search_syntax`<br>`cursor_invalid`<br>`batch_too_large` | the call isn't shaped right | [below](#a-call-thats-not-right) |
-| `content_edit_not_found`<br>`content_edit_ambiguous`<br>`content_edit_overlap`<br>`invalid_lines` | an edit of a record's body didn't match it | [below](#an-edit-that-didnt-match) |
+| `unknown_parameter`<br>`missing_required_field`<br>`invalid_query`<br>`invalid_request`<br>`mutually_exclusive`<br>`invalid_search_syntax`<br>`cursor_invalid`<br>`batch_too_large`<br>`invalid_lines` | the call isn't shaped right | [below](#a-call-thats-not-right) |
+| `content_edit_not_found`<br>`content_edit_ambiguous`<br>`content_edit_overlap`<br>`invalid_content_edit` | an edit of a record's body didn't match it | [below](#an-edit-that-didnt-match) |
 | `path_conflict`<br>`target_exists` | the name is taken | [below](#a-name-thats-taken) |
 | `tag_in_use` | a type or tag change would change what a key, a private tag or publishing reaches | [below](#a-type-other-things-depend-on) |
 | `partial_failure` | a batch stopped partway | [below](#a-batch-that-stopped-partway) |
@@ -71,18 +72,20 @@ Not listed: an `error_type` you meet that isn't here says what it means in its `
 A parameter is missing, unknown, or the wrong shape. `field` names it and `hint` shows a good value
 (`unknown_parameter`: "Did you mean …?"). `vault-info { help: "<tool name>" }` gives the tool's full reference; so does
 the [MCP reference](/docs/build/reference/mcp/). `batch_too_large`: do it in smaller batches. `cursor_invalid`: start
-the list again without a cursor.
+the list again without a cursor. `invalid_lines`: a read by lines takes `{ "from": 1, "to": 40 }`, numbered from 1, `to`
+not before `from`.
 
 ## An edit that didn't match
 
 A `body_edit` changes part of a record's body; nothing is changed when one part of it fails.
 
-- `content_edit_not_found`: `old_text` isn't in the body as written. Read the record again and copy the text exactly,
-  spaces and line breaks included.
+- `content_edit_not_found`: `old_text` isn't in the body as written, or a line number is past the end. Read the record
+  again and copy the text exactly, spaces and line breaks included.
 - `content_edit_ambiguous`: `old_text` is there more than once. Add the words around it so it matches once, or pass
   `replace_all: true` if every one should change.
 - `content_edit_overlap`: two edits in one call touch the same text. Make them one edit, or send them one at a time.
-- `invalid_lines`: lines are `{ "from": 1, "to": 40 }`, numbered from 1, `to` not before `from`.
+- `invalid_content_edit`: the edit isn't shaped right: a list of `{ "old_text", "new_text" }` or of lines
+  `{ "from", "to", "text" }`, up to 100 in one call.
 
 ## A name that's taken
 

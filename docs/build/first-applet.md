@@ -4,7 +4,7 @@ nav: "Your first applet"
 summary: "A reading list in your Parachute app, from one ask to your AI: what to ask, what to check on its card, and how to change it."
 door: build
 order: 0.5
-checked: "parachute (the app) next 2026-12-06 (ee22ec4): docs/WRITE-AN-APPLET.md (records, the card, vault.updateRecord with fields), src/applet/manifest.ts, opens.ts, code.ts and kit/conformance.ts (the record below passes them); this site's make-an-applet and packs/reading pages, 2026-12-02"
+checked: "parachute (the app) next 2026-12-06 (ee22ec4): docs/WRITE-AN-APPLET.md (records, the card, vault.updateRecord with fields), src/applet/manifest.ts, opens.ts, code.ts and kit/conformance.ts (the record below passes them); this site's make-an-applet and packs/reading pages, 2026-12-06"
 ---
 
 An applet is a small screen in your Parachute app. Its code is a record in your vault, so there is nothing to install

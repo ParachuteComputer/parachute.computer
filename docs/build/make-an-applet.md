@@ -202,8 +202,11 @@ applet, `update-record` it. A second applet needs an `id` of its own.
 ### applet_manifest
 
 The write landed, but the app won't run it as written: a verb other than `read`, `create` or `update`, a `vault` other
-than `"here"`, a key the app doesn't know, or a `fields.opens` folder it can't read. Every `fields.opens` folder needs
-`"read"` in `access` for that folder (or a folder holding it). The warning says which; fix it with `update-record`.
+than `"here"`, or a key the app doesn't know. The warning says which; fix it with `update-record`.
+
+No warning covers `fields.opens`, so check it yourself: every folder in it needs `"read"` in `access` for that folder
+(or a folder holding it). If one doesn't, the app drops the whole `opens` list without a word, and a `createRecord`
+with `types` is then refused (`not_granted`).
 
 ### From the code
 
@@ -211,13 +214,16 @@ than `"here"`, a key the app doesn't know, or a `fields.opens` folder it can't r
   `opens` for that folder, or drop it from the write), or a write its `access` has no verb for: `create` to add,
   `update` to change.
 - `out_of_scope` (403): a path outside the folders in `access`, or a record no applet changes (code, the app's own).
-- `tag_kind` (422): `types` named a plain tag, or `tags` named a type. Make it a type first
-  (`manage-types { name: "book", kind: "type" }`, [Make a type](/docs/build/make-a-type/)), or move the name to the
-  other list.
-- `conflict` (409): the record changed since the applet read it. Read it again, then write with its new `updatedAt`.
+  A record it can't read at all is `not_found` (404).
+- `conflict` (409): the record changed since the applet read it (read it again, then write with its new `updatedAt`),
+  or a create named a path that is taken.
+- `failed` (502): the vault refused the write. Most often `types` named a name the vault keeps as a plain tag: make it
+  a type first (`manage-types { "name": "book", "kind": "type" }`, [Make a type](/docs/build/make-a-type/)).
 
 ## More
 
 The applet reference, copied from the app's own guide: [the record](/docs/build/reference/applet/) (search, screens, servers, signals), [the code](/docs/build/reference/code/) (signals, Settings sections, writing it on the kit), [the kit](/docs/build/reference/kit/) (every call, components and imports), [the kit's parts](/docs/build/reference/kit-parts/) (every part, saved state, links) and [worked examples](/docs/build/reference/applet-examples/).
+
+*On a self-hosted 0.9.0 server:* a taken `id` or an `access` the app can't read isn't refused at the write: check the `id` is free (`query-records { "tag": "applet", "include_fields": true }`) and `access` has the shape above.
 
 *On a 0.8 server:* write the same record with `create-note`: `content` for `body`, `metadata` for `fields`.
