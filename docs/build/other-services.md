@@ -23,7 +23,7 @@ Three kinds are built in:
 | A **Techne circle** (a group's shared posts on Techne) | `fields.techne` | Techne's own sign-in for programs, with your key. From the app's next release. |
 
 **Where it works:** calls that sign (a relay, Techne, `nip98`) need the app on Android or a Mac, which hold your key
-(no public release yet). In a browser tab, my.parachute.computer included, there is no key, so they are refused.
+([download](/download/)). In a browser tab, my.parachute.computer included, there is no key, so they are refused.
 
 ## What you see
 

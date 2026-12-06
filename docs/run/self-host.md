@@ -39,7 +39,7 @@ parachute vault new work               # another vault
 
 - **In a browser:** go to [my.parachute.computer](https://my.parachute.computer), press **Sign in to another Parachute**, type your server's address, choose **Mine** and sign in with the username and password you made. The address has to be HTTPS: the page can't reach `http://127.0.0.1:1939` ("The hub didn't answer at that address"). So put your server on your tailnet first: `parachute setup expose tailnet` (with [Tailscale](https://tailscale.com) on the machine), then use your machine's `https://…ts.net` address. If your browser asks whether the page may reach devices on your network, allow it.
 - **On the machine itself, with no HTTPS:** `http://127.0.0.1:1939` shows your records in the older web app that comes with the server. It reads and writes the same vault; applets and the rest of the new app need the step above.
-- **Phone and Mac:** those builds are shared by hand for now. With one, a key can sign in: the app shows your `npub1…`, and `parachute user pubkey add --user <username> <npub1…>` lets it in.
+- **Phone and Mac:** [download the app](/download/). There, a key can sign in: the app shows your `npub1…`, and `parachute user pubkey add --user <username> <npub1…>` lets it in.
 
 ## Connect your AI
 
