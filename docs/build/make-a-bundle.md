@@ -18,7 +18,7 @@ A bundle lives in your **home vault**: the vault of your own the app reads its s
 
 ## The record
 
-Ask your AI in plain words ("make me a bar with Reading and Journal pinned, opening on Reading"). It writes a record like this:
+Ask your AI in plain words ("make me a bar with Reading and Recipes pinned, opening on Reading"). It writes a record like this:
 
 ```json
 create-record {
@@ -29,7 +29,7 @@ create-record {
     "id": "reading-room",
     "name": "Reading room",
     "sources": [{ "vault": "home", "applet": "*" }],
-    "bar": [{ "vault": "home", "applet": "Applets/Reading" }, { "vault": "home", "applet": "Applets/Journal" }],
+    "bar": [{ "vault": "home", "applet": "Applets/Reading" }, { "vault": "home", "applet": "Applets/Recipes" }],
     "start": { "vault": "home", "applet": "Applets/Reading" }
   } }
 }

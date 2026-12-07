@@ -26,7 +26,7 @@ short rules an AI can check its work against. Give it that page with the applet 
 - **Most things don't move.** What is used all day (a tab, a row, typing) changes at once. Only what arrives moves.
 - **If you move something,** move only `transform` and `opacity`, on the theme's curves and times: `--ease-out`,
   `--ease-in-out`, `--ease-drawer`; `--t-press` (160 ms), `--t-state` (200 ms), `--t-sheet` (300 ms), `--t-step`
-  (40 ms), `--t-turn` (240 ms), `--t-swap` (150 ms). They are 0 when the person asks for stillness, so your applet is
+  (40 ms), `--t-swap` (150 ms). They are 0 when the person asks for stillness, so your applet is
   still with the rest. Motion your own code makes (a loop, a drag) asks `still()` first, and lands at once when it says so.
 - **Keep the page still under the reader:** an image gets `width` and `height`; what is read lands below what is
   there.

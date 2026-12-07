@@ -19,7 +19,19 @@ errors:
   semantic_unavailable: "search-by-meaning-is-off"
   plan_required: "parachute-cloud-limits"
   internal_error: "something-broke"
-checked: "parachute-core next: packages/vault/core/src/mcp-refusal.ts (one way to refuse: isError with structuredContent {error_type, message, hint}; the domain mapping), core/src/mcp-short.ts (unknown_parameter's hint), core/src/attachment/inline.ts (size and digest checks), core/src/store.ts (semantic_unavailable); agentdocs core docs-tool.ts (REFUSAL_DOCS: refusals carry `docs`); parachute-cloud next workers/vault/src/mcp.ts (0.8: JSON-RPC errors), caps.ts (plan_required, storage_cap_exceeded)"
+  content_edit_not_found: "an-edit-that-didnt-match"
+  content_edit_ambiguous: "an-edit-that-didnt-match"
+  content_edit_overlap: "an-edit-that-didnt-match"
+  invalid_content_edit: "an-edit-that-didnt-match"
+  invalid_lines: "a-call-thats-not-right"
+  tag_in_use: "a-type-other-things-depend-on"
+  partial_failure: "a-batch-that-stopped-partway"
+  vault_required: "the-one-address-for-all-vaults"
+  vault_not_covered: "the-one-address-for-all-vaults"
+  vault_read_only: "the-one-address-for-all-vaults"
+  vault_error: "the-one-address-for-all-vaults"
+  vault_unavailable: "the-one-address-for-all-vaults"
+checked: "parachute-core next: packages/vault/core/src/mcp-refusal.ts (one way to refuse: isError with structuredContent {error_type, message, hint}; the domain mapping), core/src/mcp-short.ts (unknown_parameter's hint), core/src/attachment/inline.ts (size and digest checks), core/src/store.ts (semantic_unavailable); agentdocs core docs-tool.ts (REFUSAL_DOCS: refusals carry `docs`); parachute-cloud next workers/vault/src/mcp.ts (0.8: JSON-RPC errors), caps.ts (plan_required, storage_cap_exceeded); core next 9016a6b line-edit.ts (content_edit_*, invalid_lines), vault/src/tag-change-guard.ts (tag_in_use), mcp.ts (partial_failure); parachute-cloud door/0.9 workers/identity/src/account-mcp.ts (vault_required, vault_not_covered, vault_read_only, vault_error, vault_unavailable)"
 ---
 
 A refusal comes back as a tool result with `isError: true` and `structuredContent`:
@@ -42,8 +54,12 @@ tool is a plain "Unknown tool" message. The meanings below are the same. Parachu
 | `inline_too_large`<br>`file_too_large`<br>`image_too_large`<br>`blocked_upload_extension`<br>`unsupported_attachment_type`<br>`storage_cap_exceeded`<br>`attachments_not_included` | a file too big, of a kind the vault won't keep or the AI can't read, or no room | [A file is too big](/docs/fix/file-too-large/) |
 | `conflict`<br>`precondition_required`<br>`transition_conflict` | the record changed since it was read | [It changed somewhere else](/docs/fix/conflict/) |
 | `not_found`<br>`ambiguous_path` | no record there, or one name with several files | [It isn't there](/docs/fix/not-found/) |
-| `unknown_parameter`<br>`missing_required_field`<br>`invalid_query`<br>`invalid_request`<br>`mutually_exclusive`<br>`invalid_search_syntax`<br>`cursor_invalid`<br>`batch_too_large` | the call isn't shaped right | [below](#a-call-thats-not-right) |
+| `unknown_parameter`<br>`missing_required_field`<br>`invalid_query`<br>`invalid_request`<br>`mutually_exclusive`<br>`invalid_search_syntax`<br>`cursor_invalid`<br>`batch_too_large`<br>`invalid_lines` | the call isn't shaped right | [below](#a-call-thats-not-right) |
+| `content_edit_not_found`<br>`content_edit_ambiguous`<br>`content_edit_overlap`<br>`invalid_content_edit` | an edit of a record's body didn't match it | [below](#an-edit-that-didnt-match) |
 | `path_conflict`<br>`target_exists` | the name is taken | [below](#a-name-thats-taken) |
+| `tag_in_use` | a type or tag change would change what a key, a private tag or publishing reaches | [below](#a-type-other-things-depend-on) |
+| `partial_failure` | a batch stopped partway | [below](#a-batch-that-stopped-partway) |
+| `vault_required`<br>`vault_not_covered`<br>`vault_read_only`<br>`vault_error`<br>`vault_unavailable` | at the one address for all vaults: which vault, and whether this connection reaches it | [below](#the-one-address-for-all-vaults) |
 | `size_mismatch`<br>`digest_mismatch` | a file arrived different from what the call said | [below](#a-file-that-didnt-arrive-whole) |
 | `semantic_unavailable` | search by meaning is off | [below](#search-by-meaning-is-off) |
 | `plan_required` | a Cloud account without a plan | [below](#parachute-cloud-limits) |
@@ -56,12 +72,50 @@ Not listed: an `error_type` you meet that isn't here says what it means in its `
 A parameter is missing, unknown, or the wrong shape. `field` names it and `hint` shows a good value
 (`unknown_parameter`: "Did you mean …?"). `vault-info { help: "<tool name>" }` gives the tool's full reference; so does
 the [MCP reference](/docs/build/reference/mcp/). `batch_too_large`: do it in smaller batches. `cursor_invalid`: start
-the list again without a cursor.
+the list again without a cursor. `invalid_lines`: a read by lines takes `{ "from": 1, "to": 40 }`, numbered from 1, `to`
+not before `from`.
+
+## An edit that didn't match
+
+A `body_edit` changes part of a record's body; nothing is changed when one part of it fails.
+
+- `content_edit_not_found`: `old_text` isn't in the body as written, or a line number is past the end. Read the record
+  again and copy the text exactly, spaces and line breaks included.
+- `content_edit_ambiguous`: `old_text` is there more than once. Add the words around it so it matches once, or pass
+  `replace_all: true` if every one should change.
+- `content_edit_overlap`: two edits in one call touch the same text. Make them one edit, or send them one at a time.
+- `invalid_content_edit`: the edit isn't shaped right: a list of `{ "old_text", "new_text" }` or of lines
+  `{ "from", "to", "text" }`, up to 100 in one call.
 
 ## A name that's taken
 
 `path_conflict`, `target_exists`: a record (or tag) already has that path or name. Pick another, or change the one
 that's there.
+
+## A type other things depend on
+
+`tag_in_use`: renaming, merging, deleting or re-parenting this type or tag would change what a key can see, which
+records are private, or which are published. The message names them. Tell the person what would change; only they, with
+admin, repeat it with `force: true`.
+
+## A batch that stopped partway
+
+`partial_failure`: a call on several records (a delete of several, say) did some before one failed. `done` lists those
+that went through, `failed` the one that didn't. Fix that one, then send the rest; don't send the done ones again.
+
+## The one address for all vaults
+
+At `https://<server>/mcp` one connection reaches several vaults, so each call names one with `vault`.
+
+- `vault_required`: the call named no vault. The refusal lists the vaults this connection reaches and its level on
+  each; pick one and call again with `vault`.
+- `vault_not_covered`: that vault isn't one this connection reaches. Use a name from the list (`list-vaults`). The
+  person adds a vault on their server's page when they connect.
+- `vault_read_only`: this connection can only read that vault. Only the person can allow writing; if the refusal
+  carries `allow_at`, give them that link and don't open it yourself. Nothing was written.
+- `vault_error`: the vault itself refused, in words the message passes on. Read it as the vault's own refusal.
+- `vault_unavailable`: the vault didn't answer. Try once more; on a write, read before you retry, since nothing is
+  known to be written.
 
 ## A file that didn't arrive whole
 

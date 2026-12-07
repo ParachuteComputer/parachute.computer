@@ -79,7 +79,7 @@ Each value is held to the grammar of its kind:
 
 ## In an applet
 
-The kit's parts are drawn on these values, so they follow the theme with no work ([Components](/docs/build/components/)). For anything of your own, use the CSS variables, never your own colours or fonts: the palette `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--danger`; `--display`, `--serif`, `--sans`, `--mono`; `--pad`, `--gap`, `--radius`, `--size`, `--leading`; the type scale `--fs-display` … `--fs-label`; and the style tokens above. Motion: `--ease-out`, `--ease-in-out`, `--ease-drawer`, and `--t-press`, `--t-state`, `--t-sheet`, `--t-step`, `--t-turn`, `--t-swap`, all 0 when the theme, the device or the screen is still; motion your own code makes asks the kit's `still()` first ([Make it feel good](/docs/build/make-it-feel-good/)).
+The kit's parts are drawn on these values, so they follow the theme with no work ([Components](/docs/build/components/)). For anything of your own, use the CSS variables, never your own colours or fonts: the palette `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--danger`; `--display`, `--serif`, `--sans`, `--mono`; `--pad`, `--gap`, `--radius`, `--size`, `--leading`; the type scale `--fs-display` … `--fs-label`; and the style tokens above. Motion: `--ease-out`, `--ease-in-out`, `--ease-drawer`, and `--t-press`, `--t-state`, `--t-sheet`, `--t-step`, `--t-swap`, all 0 when the theme, the device or the screen is still; motion your own code makes asks the kit's `still()` first ([Make it feel good](/docs/build/make-it-feel-good/)).
 
 ## The order of styles
 
@@ -93,7 +93,7 @@ Every applet's frame gets the look in four steps, each over the one before:
 To override as an applet:
 
 - **A token for your applet only:** set it on `body` or your own wrapper (`body { --accent: #8a5a2b; }`), not on `:root`. The app sets the theme on the root, and sets it again when the theme changes, so name a variable of your own another way than a token (`--my-…`).
-- **Edge to edge** (a map, a board): `body { margin: 0 }`. The kit's column is the body's margin, in place of the browser's own 8px. A `Page` turns as pages; `<Page scroll>` (or `wide`) gives you a page that scrolls instead.
+- **Edge to edge** (a map, a board): `body { margin: 0 }`. The kit's column is the body's margin, in place of the browser's own 8px; `<Page wide>` lets a board grow to 1240 px.
 - **Styles a later rule can still override:** put them in a layer of your own (`@layer mine { … }`).
 
 An embed in someone else's page gets the same look, with each colour as `#rrggbb` and the built-in fonts.

@@ -4,9 +4,9 @@ summary: "The applet's code: something for the person, a section of Settings, an
 door: "build"
 order: 21.5
 nav: "Reference: the code"
-checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at 5f847a7"
+checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at ee22ec4"
 ---
-*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/WRITE-AN-APPLET.md) at 5f847a7; a bundle is still called an "app" there. It describes the app's next release; where today's app differs, [Make an applet](/docs/build/make-an-applet/) says so, and a part's *level* is the app's version that has it (an applet that uses one gives its record `"needs": <level>`; today's app is level 1). Before: [the record](/docs/build/reference/applet/). Next: [the kit](/docs/build/reference/kit/).*
+*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/WRITE-AN-APPLET.md) at ee22ec4; a bundle is still called an "app" there. A part's *level* is the app's version that has it: an applet that uses one gives its record `"needs": <level>`, so an older app asks the person to update instead of breaking. Before: [the record](/docs/build/reference/applet/). Next: [the kit](/docs/build/reference/kit/).*
 
 ## The code
 
@@ -27,7 +27,7 @@ For `html`: a page, run as written, with the same kit on `window.parachute`.
 ### Something for the person (`fields.signals`)
 
 What counts as something for the person: the count is the badge on the bar while the applet is closed, and on a phone
-the same count is the notification while Parachute is closed ([design/APP-RECORD.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/design/APP-RECORD.md), "Signals").
+the same count is the notification while Parachute is closed ([design/APP-RECORD.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/design/APP-RECORD.md), "Signals").
 Up to four, each a line on the card:
 
 ```yaml
@@ -81,8 +81,7 @@ is allowed again; a Revoke on another device revokes it here too, as soon as the
 when this device read the approvals before). The section keeps the most room it has
 taken while Settings is open, even when its frame stops or goes or the applet leaves the list, so nothing above it moves under a tap. Only an applet in a vault of the person's own, offered by the open bundle, has one; an HTML applet,
 or one that imports a component or has embeds, gets a line saying it can't. A bad `settings` costs the applet its
-section, not the applet. Older apps leave the field out and show nothing ([design/VERSIONS.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/design/VERSIONS.md)).
-Example: `applets/accounts.tsx` and `applets/accounts.json`.
+section, not the applet. Older apps leave the field out and show nothing ([design/VERSIONS.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/design/VERSIONS.md)).
 
 ### Write it on the kit
 
@@ -109,12 +108,12 @@ at Applets › Parts for building applets. Reach for the part before writing you
 | record a voice note | `Record` with `note` (the hub writes the words in), and `useTranscripts` while they come |
 | link to a note, or open one | `Link`, `Linked`, `Note`, `link.open` |
 | keep a draft, or where it was | `useSaved` |
-| colour and size | the theme's CSS variables and the type scale (`--fs-title` … `--fs-label`, [THEME.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/THEME.md)) |
+| colour and size | the theme's CSS variables and the type scale (`--fs-title` … `--fs-label`, [THEME.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/THEME.md)) |
 | space things | the steps `--s1` … `--s6` (4, 8, 12, 16, 24, 32 px), the density's `--pad` and `--gap`; a row someone taps is at least `--row` tall |
 | move something | nothing, mostly: the parts already arrive, give under a press and rise as sheets. Your own: `transform` and `opacity` on the theme's curves and times (`--ease-out`, `--t-state`, …) |
 
 Your own CSS is for what no part draws (a chart, a calendar grid) on those variables; columns and rows of buttons are `pa-grid` and `pa-actions`. What makes a screen feel good, as short
-rules an agent can check its work against, is in [DESIGN-RULES.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/DESIGN-RULES.md). The applets this repo ships are held to
+rules an agent can check its work against, is in [DESIGN-RULES.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/DESIGN-RULES.md). The applets this repo ships are held to
 this: `src/kit/conformance.ts` fails one that formats a date itself, draws its own list, input, button, error or status
 line, picks its own colour, font or text size, or moves something on times of its own, and says which part to use (`npm test`). Write yours the same way:
 an agent can read that file for the exact rules (they run in this repo's tests, not in the app: an applet in a vault is

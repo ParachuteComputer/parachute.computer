@@ -4,9 +4,9 @@ summary: "The applet record in full: the manifest, what it opens, its servers, i
 door: "build"
 order: 21
 nav: "Reference: the applet record"
-checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at 5f847a7"
+checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/WRITE-AN-APPLET.md at ee22ec4"
 ---
-*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/WRITE-AN-APPLET.md) at 5f847a7; a bundle is still called an "app" there. It describes the app's next release; where today's app differs, [Make an applet](/docs/build/make-an-applet/) says so, and a part's *level* is the app's version that has it (an applet that uses one gives its record `"needs": <level>`; today's app is level 1). The short version: [Make an applet](/docs/build/make-an-applet/). Next: [the code](/docs/build/reference/code/).*
+*Copied as it is from the app's own guide, [docs/WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/WRITE-AN-APPLET.md) at ee22ec4; a bundle is still called an "app" there. A part's *level* is the app's version that has it: an applet that uses one gives its record `"needs": <level>`, so an older app asks the person to update instead of breaking. The short version: [Make an applet](/docs/build/make-an-applet/). Next: [the code](/docs/build/reference/code/).*
 
 For a chat AI with the Parachute MCP (Claude, ChatGPT or any other), and for people. An applet is **one record** in a
 Parachute vault. You make one by creating that record, and change it by updating it. There is no build step on your side:
@@ -21,7 +21,7 @@ code. A hub's `fields` merge one level deep, so a change to the manifest sends t
 write that leaves a record the app can't read answers with a warning (`applet_manifest`). The card shows again before
 changed code runs, except on Parachute Cloud when the change was yours (an AI the person connected) and asks for
 nothing new: then the new version runs with a quiet line naming you, and the person can stop it
-([PERMISSIONS.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/design/PERMISSIONS.md) "Fewer Allows on Cloud").
+([PERMISSIONS.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/design/PERMISSIONS.md) "Fewer Allows on Cloud").
 
 ## The record
 
@@ -32,7 +32,7 @@ nothing new: then the new version runs with a quiet line naming you, and the per
 | `tags` | `["applet"]`. That tag is what makes it an applet. |
 | `fields.applet` | The manifest: what it is and what it may do (below). |
 | `fields.opens` | Optional: which kind of note opens in it when the person taps one. |
-| `fields.app` | Optional: what it asks of the app beyond its vault: any of `recent`, `pins`, `open`, `links`, `pictures`, `save`, `attach`, `storage`, `vaults`, `sharing`, `copy`, `changes` (below). Anything else is ignored, and the applet then asks nothing of the app. `recent`, `changes`, `vaults` and `sharing` reach across vaults: the card asks the person which vaults (the home and the applet's own vault ticked), and the applet reaches only those; so does `links`, for such an applet ([ACCESS.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/ACCESS.md) proposal 5). The pick is the person's, kept in their signed approval: the applet can open the shell's sheet during a tap (`vaults.ask()`), never set it. |
+| `fields.app` | Optional: what it asks of the app beyond its vault: any of `recent`, `pins`, `open`, `links`, `pictures`, `save`, `attach`, `storage`, `vaults`, `sharing`, `copy`, `changes` (below). Anything else is ignored, and the applet then asks nothing of the app. `recent`, `changes`, `vaults` and `sharing` reach across vaults: the card asks the person which vaults (the home and the applet's own vault ticked), and the applet reaches only those; so does `links`, for such an applet ([ACCESS.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/ACCESS.md) proposal 5). The pick is the person's, kept in their signed approval: the applet can open the shell's sheet during a tap (`vaults.ask()`), never set it. |
 | `fields.pick` | Optional: `"one"` for an applet that reaches across vaults one vault at a time (a whole-vault applet held to one vault): the card asks which one, its own vault chosen. Absent: as many as the person ticks. |
 | `fields.services` | Optional: the servers it talks to, through the app (below). |
 | `fields.settings` | Optional: a section of Settings it draws, under a heading: `{ name, screen }` (below). |
@@ -60,7 +60,7 @@ screens:                     # optional: its screens; the first is the one that 
 reach: [voice]               # optional: the microphone, through the app's own recorder (voice.record below)
 ```
 
-What the person's hub is asked for follows from `access` ([design/SCOPES.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/design/SCOPES.md)): an applet whose
+What the person's hub is asked for follows from `access` ([design/SCOPES.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/design/SCOPES.md)): an applet whose
 verbs are all `read` needs the app to read its vault; any `create` or `update` needs it to change notes there. When the
 person allows the applet and the app doesn't hold that yet, the hub asks them for that one vault, after the card. Ask
 for the least that works: an applet that only reads never brings that second page. The hub can't narrow to a folder;
@@ -112,10 +112,9 @@ sign-ins, wallets, zaps, bids and paid jobs, room, relay and community admin, gi
 Buzz's commands, and the app's own approvals. A declaration that names one is refused.
 
 A Parachute hub is never a server here (the app refuses it), and an applet in someone else's vault reaches none. The
-rules, the deny list, and why, are in [design/SERVICES.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/design/SERVICES.md). Applets that do it: `applets/rooms.tsx`,
-`applets/area.tsx` and `applets/mail.tsx` in this repository.
+rules, the deny list, and why, are in [design/SERVICES.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/design/SERVICES.md).
 
-A relay service may also name (all optional, each a line on the card; [design/KEYRING.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/design/KEYRING.md)):
+A relay service may also name (all optional, each a line on the card; [design/KEYRING.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/design/KEYRING.md)):
 
 ```yaml
     rooms: [{ id: <room id>, name: Garden }]   # only these rooms: posts, reads and reactions stay in them
@@ -132,8 +131,8 @@ const clean = await services.cleanImage(bytes);         // the picture without i
 const d = await services.upload("rooms", clean, type);  // { url, sha256, size, type, … } of the cleaned bytes
 ```
 
-Rooms does this for every file it sends, with `fitToServer` so a picture the server says is too large goes smaller
-rather than not at all (`forTheRoom` in `applets/room.tsx`). A file attached to the person's own
+Pass `{ fitToServer: true }` to `services.upload` so a picture the server says is too large goes smaller
+rather than not at all. A file attached to the person's own
 vault (`vault.attach`, `vault.upload`) keeps every byte.
 
 `approvals` counts only for keys the person trusts on this device (Settings → Approvals). The applet hands a card's
@@ -149,11 +148,11 @@ app asks it on its own sheet.
 ### As you on Techne (`fields.techne`)
 
 `"techne": { "at": "https://techne.computer/", "can": ["read", "post"] }` lets the applet act on Techne as the
-person, with their key, one permission at a time ([design/TECHNE.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/design/TECHNE.md)). `read` is on its card; each
+person, with their key, one permission at a time ([design/TECHNE.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/design/TECHNE.md)). `read` is on its card; each
 write (`post`, `follow`) is asked the first time it is used, on the app's own sheet during a tap in the applet, and the
 person's yes is signed for that one thing. Call `techne.me()` for who it acts as, and `techne.call(method, { params,
 input })` for a method in TECHNE.md's table; any other method is refused. Techne's AppView can't be one of its
-`services`. Level 8. A worked one: `applets/techne.tsx`.
+`services`. Level 8. See `e2e/fixtures/techne-minimal.tsx` for a minimal example.
 
 A circle's posts need `circles`: `"circles": [{ "id": "did:plc:…", "name": "Garden" }]`, each circle's collective DID
 and your name for it. The person ticks which ones it may use, on its card. A circle method (`listCirclePosts`,

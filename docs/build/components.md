@@ -3,7 +3,7 @@ title: "Components"
 summary: "Every part an applet is built from: what it is, when to use it, what to use instead, its props and an example."
 door: "build"
 order: 4.2
-checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at 5f847a7 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
+checked: "copied by scripts/docs-sync.mjs from ParachuteComputer/parachute docs/COMPONENTS.md at ee22ec4 (pull request 281; not in a release yet), which the app makes from its kit (src/kit/catalogue.ts, applets/parachute.d.ts) and holds fresh in its tests. The drawing above the text is an earlier snapshot of the app's parts (scripts/components-gallery.mjs, the T-476 look): it shows the main parts, not all of them, until it is retaken from the app's Parts page"
 gallery: true
 ---
 *Made from the kit itself, in the app's repository, where a part can't be in the kit and missing from this list.*
@@ -15,7 +15,7 @@ example. Built from these, an applet looks like the rest of Parachute, in the pe
 phone and a computer, with no CSS of its own.
 
 - **Live:** most examples are drawn in your own look at Applets › Parts. (From the app's next release.) On this page, the app's drawing of the main parts is above, in each look.
-- **How an applet is made** (the record, the manifest, the calls `vault`, `app`, `ready`), and each part's finer points: [Make an applet](/docs/build/make-an-applet/) and [the kit reference](/docs/build/reference/kit/) (the app's own guide: [WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/5f847a7ec6312fc4744f7eae7534a0c44f50eea8/docs/WRITE-AN-APPLET.md)). This page stays short enough for an AI to read in one go.
+- **How an applet is made** (the record, the manifest, the calls `vault`, `app`, `ready`), and each part's finer points: [Make an applet](/docs/build/make-an-applet/) and [the kit reference](/docs/build/reference/kit/) (the app's own guide: [WRITE-AN-APPLET.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/WRITE-AN-APPLET.md)). This page stays short enough for an AI to read in one go.
 - **The look and its tokens:** [Change the look](/docs/build/change-the-look/). **The rules:** [Make it feel good](/docs/build/make-it-feel-good/).
 
 ## Find a part
@@ -47,7 +47,6 @@ phone and a computer, with no CSS of its own.
 | The quiet line while something is read | [`Loading`](#loading) |
 | What went wrong, said once, with Try again | [`Problem`](#problem) |
 | A record's `body` as the app's note view draws it: markdown, typed notes as their type. Not a caption (that is a `<p>`) | [`Note`](#note) |
-| A message's body as a good mail app draws it, its HTML made safe | [`MailBody`](#mailbody) |
 | One link to a note or a web address | [`Link`](#link) |
 | Plain text with the links in it drawn as `Link`s | [`Linked`](#linked) |
 | The links as calls: open a note, follow a link, find the links in text | [`link`](#link-1) |
@@ -669,26 +668,6 @@ A record's `body` as the app's note view draws it: markdown, typed notes as thei
 | `fields?` | `Record<string, unknown>` |
 | `onLink?` | `(target: string) => void` |
 | `fetchBlob?` | `(src: string) => Promise<Blob>` |
-
-### MailBody
-
-A message's body as a good mail app draws it, its HTML made safe.
-
-**When.** Mail, or any text or HTML from someone else: addresses become links (`links` on the card), a quoted reply folds, web pictures wait for the person's yes.
-
-```tsx
-<MailBody text={"Hello Dana,\n\nThe proofs are ready. Tell me which cover you want.\n\n> On Monday you wrote:\n> Send them when they're ready."} />
-```
-
-| Prop | Type |
-|---|---|
-| `html?` | `string \| null` |
-| `text?` | `string \| null` |
-| `pictures?` | `boolean` |
-| `onShowPictures?` | `() => void` |
-| `inline?` | `(cid: string) => Promise<Blob \| null>` |
-
-Level 9: not in older apps; fall back, or set `"needs": 9` ([Make an applet](/docs/build/make-an-applet/)).
 
 ### Link
 
