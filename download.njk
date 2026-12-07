@@ -1,0 +1,55 @@
+---
+layout: base.njk
+title: "Download"
+description: "Get the Parachute app: Android, Apple Silicon Macs, iPhone and iPad through the web app, or any browser."
+permalink: /download/
+---
+{# The app's own builds are on the app's GitHub releases. Link to /releases/latest and name no version here: a
+   version on a page goes stale silently (CLAUDE.md). No store or TestFlight link until there is a public one. #}
+<main>
+    <div class="roadmap-header fade-up fade-up-1">
+        <h1>Download</h1>
+        <p class="dates">The Parachute app, on your phone or computer. It opens on your notes, and the applets your AI makes for you.</p>
+    </div>
+
+    <section class="section fade-up fade-up-2" id="android">
+        <h2>Android</h2>
+        <p>Android 8 or later, on a 64-bit phone. Works on GrapheneOS too.</p>
+        <p><a class="btn btn-primary" href="https://github.com/ParachuteComputer/parachute/releases/latest">Download for Android</a></p>
+        <p>On the release page, under <strong>Assets</strong>, tap the file ending in <code>_arm64.apk</code>, then open it. Your phone may ask you to allow installs from your browser first.</p>
+        <p>To get updates by themselves, add it to <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> instead:</p>
+        <ol class="sow-ordered">
+            <li>Install Obtainium.</li>
+            <li>Press <strong>Add App</strong> and paste <code>https://github.com/ParachuteComputer/parachute</code></li>
+            <li>Press <strong>Add</strong>, then install.</li>
+        </ol>
+        <p class="muted">Google Play is next.</p>
+    </section>
+
+    <section class="section" id="mac">
+        <h2>Mac</h2>
+        <p>Macs with Apple Silicon (M1 or later), macOS 11 or later. Signed and notarized by Apple.</p>
+        <p><a class="btn btn-primary" href="https://github.com/ParachuteComputer/parachute/releases/latest">Download for Mac</a></p>
+        <p>On the release page, under <strong>Assets</strong>, click the file ending in <code>.dmg</code>. Open it and drag Parachute to Applications.</p>
+    </section>
+
+    <section class="section" id="iphone">
+        <h2>iPhone and iPad</h2>
+        <p>Use the web app: open <a href="https://my.parachute.computer">my.parachute.computer</a> in Safari, press <strong>Share</strong>, then <strong>Add to Home Screen</strong>. It opens like an app.</p>
+        <p class="muted">The iPhone and iPad app is in testing now, and public TestFlight is next. To ask about testing it early, <a href="/support/">get in touch</a>.</p>
+    </section>
+
+    <section class="section" id="web">
+        <h2>Any browser</h2>
+        <p>Nothing to install: <a href="https://my.parachute.computer">my.parachute.computer</a>, on a phone, a computer, anywhere.</p>
+    </section>
+
+    <section class="section" id="more">
+        <h2>Then</h2>
+        <ul>
+            <li><strong>Sign in</strong> with your email (in the installed app, <strong>Sign in with Parachute Cloud</strong>). New here? <a href="/docs/use/start/">The five-minute guide</a>.</li>
+            <li><strong>Check a download:</strong> the release page has a <code>SHA256SUMS</code> file. Run <code>shasum -a 256</code> on your file (<code>sha256sum</code> on Linux) and compare.</li>
+            <li><strong>Rather run your own server?</strong> <a href="/docs/run/self-host/">Self-host</a>, or <a href="/start/">the one-command install</a>.</li>
+        </ul>
+    </section>
+</main>

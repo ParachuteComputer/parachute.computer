@@ -4,7 +4,7 @@ nav: "Five-minute guide"
 summary: "Five minutes: an account, a vault, and your AI connected. Free in the open beta."
 door: use
 order: 1
-checked: "my.parachute.computer read 2026-11-29 (the app's Sign in card, then Email me a sign-in link); the new-account walk on Parachute Staging, 2026-11-27 (Your first vault, Make my vault, lands on notes); parachute-cloud door/0.9 74955ad (0.9 engine, add-attachment, skills); parachute-cloud next 005d073: workers/identity/src/ui.ts (Create your account, Name your vault, Create my vault, Connect your AI, consent: Read only / Read & write / Full admin), email-templates.ts, plans.ts (open beta: free, 5 vaults, 8 GB of files), console.ts (export); my.parachute.computer read 2026-11-25; claude.ai runs of 2026-11-25 (Plugins › Add › Add custom connector)"
+checked: "the app's GitHub releases read 2026-12-06 (0.9.0 drafted: arm64 APK, Apple Silicon dmg, SHA256SUMS); my.parachute.computer read 2026-11-29 (the app's Sign in card, then Email me a sign-in link); the new-account walk on Parachute Staging, 2026-11-27 (Your first vault, Make my vault, lands on notes); parachute-cloud door/0.9 74955ad (0.9 engine, add-attachment, skills); parachute-cloud next 005d073: workers/identity/src/ui.ts (Create your account, Name your vault, Create my vault, Connect your AI, consent: Read only / Read & write / Full admin), email-templates.ts, plans.ts (open beta: free, 5 vaults, 8 GB of files), console.ts (export); my.parachute.computer read 2026-11-25; claude.ai runs of 2026-11-25 (Plugins › Add › Add custom connector)"
 ---
 
 A **vault** is where Parachute keeps what you and your AI write. Any AI you connect reads and writes it, so what you
@@ -53,13 +53,14 @@ things. Stuck? [Your AI won't connect](/docs/fix/connect/), and [every fix](/doc
 - **Yours to take:** your account page downloads all of it (**Download everything**: plain markdown, with your
   files), and a server of your own reads that as it is.
 - **The Parachute app**, in your browser at my.parachute.computer: it opens on your notes, and the applets your AI makes
-  for you are in **Applets**. On Android and Apple Silicon Macs too, with no public release yet.
+  for you are in **Applets**. On Android, Apple Silicon Macs and iPhone too: [Download](/download/).
 
 <details>
 <summary>More: the app, what Cloud runs, the fine print of connecting</summary>
 
-- The phone and Mac builds are shared by hand while they are tried. When you have one, **Sign in with Parachute Cloud** with the
-  same email. It shows your records, the small screens your AI makes, and a home you arrange.
+- Android and Apple Silicon Macs have the app to install, with updates through Obtainium on Android; on iPhone and iPad
+  the web app goes on your Home Screen while the iPhone app is tested ([Download](/download/)). In the app, **Sign in with
+  Parachute Cloud** with the same email. It shows your records, the small screens your AI makes, and a home you arrange.
 - Parachute Cloud runs the 0.9 engine: small files from a chat and skills in your vault work there.
   [Parachute Cloud](/docs/run/cloud/) says more.
 - In step 2, in Claude: in a chat press **+**, then **Plugins › Manage plugins › Add › Add custom connector**; name

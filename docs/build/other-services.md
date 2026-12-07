@@ -4,7 +4,7 @@ nav: "Buzz, Techne and other servers"
 summary: "An applet can read a Buzz room, post to a Techne circle, or call any https server. It never reaches them itself: the Parachute app talks for it, signs as you, and asks you first."
 door: build
 order: 0.6
-checked: "parachute (the app) next 2026-12-02: docs/design/SERVICES.md, docs/design/TECHNE.md (Settings › Techne shows the key and links to Techne; a write asks once), main src/key/KeySettings.tsx (Settings › Your key, its npub), docs/WRITE-AN-APPLET.md, src/applet/services.ts and techne.ts (the declarations below pass parseServices and parseTechne), src-tauri/src/services.rs (a token goes as Authorization: Bearer), applets/room.tsx and techne.tsx, src/services/native.ts (a browser has no key); Techne is on next only, the rest on main"
+checked: "the app's GitHub releases read 2026-12-06 (0.9.0 drafted: Android APK, Apple Silicon dmg); parachute (the app) next 2026-12-02: docs/design/SERVICES.md, docs/design/TECHNE.md (Settings › Techne shows the key and links to Techne; a write asks once), main src/key/KeySettings.tsx (Settings › Your key, its npub), docs/WRITE-AN-APPLET.md, src/applet/services.ts and techne.ts (the declarations below pass parseServices and parseTechne), src-tauri/src/services.rs (a token goes as Authorization: Bearer), applets/room.tsx and techne.tsx, src/services/native.ts (a browser has no key); Techne is on next only, the rest on main"
 ---
 
 An applet has no network of its own. It names the servers it wants on its record; the app shows them on its card; once
@@ -23,7 +23,7 @@ Three kinds are built in:
 | A **Techne circle** (a group's shared posts on Techne) | `fields.techne` | Techne's own sign-in for programs, with your key. From the app's next release. |
 
 **Where it works:** calls that sign (a relay, Techne, `nip98`) need the app on Android or a Mac, which hold your key
-(no public release yet). In a browser tab, my.parachute.computer included, there is no key, so they are refused.
+([download](/download/)). In a browser tab, my.parachute.computer included, there is no key, so they are refused.
 
 ## What you see
 
