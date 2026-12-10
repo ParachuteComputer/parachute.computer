@@ -48,7 +48,7 @@ things. Stuck? [Your AI won't connect](/docs/fix/connect/), and [every fix](/doc
 
 ## What you get
 
-- **Free in the open beta, no card:** up to 5 vaults, 500 MiB of notes and 8 GiB of files. Before any paid plan
+- **Free in the open beta, no card:** up to 5 vaults, each with 500 MiB of notes and 8 GiB of files. Before any paid plan
   you'll hear about it well ahead.
 - **Yours to take:** your account page downloads all of it (**Download everything**: plain markdown, with your
   files), and a server of your own reads that as it is.
