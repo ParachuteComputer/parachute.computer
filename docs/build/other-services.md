@@ -4,14 +4,14 @@ nav: "Buzz, Techne and other servers"
 summary: "An applet can read a Buzz room, post to a Techne circle, or call any https server. It never reaches them itself: the Parachute app talks for it, signs as you, and asks you first."
 door: build
 order: 0.6
-checked: "the app's GitHub releases read 2026-12-06 (0.9.0 drafted: Android APK, Apple Silicon dmg); parachute (the app) next 2026-12-02: docs/design/SERVICES.md, docs/design/TECHNE.md (Settings › Techne shows the key and links to Techne; a write asks once), main src/key/KeySettings.tsx (Settings › Your key, its npub), docs/WRITE-AN-APPLET.md, src/applet/services.ts and techne.ts (the declarations below pass parseServices and parseTechne), src-tauri/src/services.rs (a token goes as Authorization: Bearer), applets/room.tsx and techne.tsx, src/services/native.ts (a browser has no key); Techne is on next only, the rest on main"
+checked: "parachute (the app) next read 2026-12-10 (docs/INSTALL-LINUX.md; Secret Service keyring under computer.parachute.app; Linux builds start with the next release); the app's GitHub releases read 2026-12-10 (0.9.0 published, no Linux file; the app's GitHub releases read 2026-12-06 (0.9.0 drafted: Android APK, Apple Silicon dmg); parachute (the app) next 2026-12-02: docs/design/SERVICES.md, docs/design/TECHNE.md (Settings › Techne shows the key and links to Techne; a write asks once), main src/key/KeySettings.tsx (Settings › Your key, its npub), docs/WRITE-AN-APPLET.md, src/applet/services.ts and techne.ts (the declarations below pass parseServices and parseTechne), src-tauri/src/services.rs (a token goes as Authorization: Bearer), applets/room.tsx and techne.tsx, src/services/native.ts (a browser has no key); Techne is on next only, the rest on main"
 ---
 
 An applet has no network of its own. It names the servers it wants on its record; the app shows them on its card; once
 you press **Allow**, the app makes each call for it and signs as you where the server asks. The applet never sees your
 key, a token or a password.
 
-Your key is the one the Parachute app keeps on your phone or Mac. It never leaves the device; Settings › **Your key**
+Your key is the one the Parachute app keeps on your phone or computer. It never leaves the device; Settings › **Your key**
 shows its ID (an *npub*, a Nostr public key) so you can match it elsewhere.
 
 Three kinds are built in:
@@ -22,8 +22,9 @@ Three kinds are built in:
 | **Any https server** | `fields.services`, kind `http` | Not at all; or each request signed with your key; or a token you give the app. |
 | A **Techne circle** (a group's shared posts on Techne) | `fields.techne` | Techne's own sign-in for programs, with your key. From the app's next release. |
 
-**Where it works:** calls that sign (a relay, Techne, `nip98`) need the app on Android or a Mac, which hold your key
-([download](/download/)). In a browser tab, my.parachute.computer included, there is no key, so they are refused.
+**Where it works:** calls that sign (a relay, Techne, `nip98`) need the installed app on Android, Mac, or Linux (from
+the app's next release), which holds your key ([download](/download/)). In a browser tab, my.parachute.computer included,
+there is no key, so they are refused.
 
 ## What you see
 
