@@ -3,7 +3,7 @@ title: "Share a vault with someone"
 summary: "Invite a person by email: they type a code we mail them and they're in your vault. End it, or they leave, any time."
 door: use
 order: 3.8
-checked: "parachute-cloud door/0.9 14d3605 workers/identity/src/vault-members.ts (T-476 sharing by email); parachute 63d4784 applets/vault.tsx Sharing, src/views/AcceptInvite.tsx, src/views/Settings.tsx (Shared with you), docs/design/SHARING.md"
+checked: "parachute (the app) releases and next read 2026-12-10 (the installed app: Android, Mac, Linux from the next release); parachute-cloud door/0.9 14d3605 workers/identity/src/vault-members.ts (T-476 sharing by email); parachute 63d4784 applets/vault.tsx Sharing, src/views/AcceptInvite.tsx, src/views/Settings.tsx (Shared with you), docs/design/SHARING.md"
 ---
 
 On Parachute Cloud you can let someone into one of your vaults by their email. They need no password, no app and no key, and it's free for them.
@@ -40,7 +40,7 @@ Everything they write carries the name you gave them, in **Changes** and in each
 - A person on your vault reads, or reads and changes, every record. They can't change types, make keys, invite others or change settings.
 - At most 10 people on one vault, counting invites not taken yet.
 - They sign in by email. If they link their own Parachute key to their Cloud account, their row says "signs in with their key", and an invite to their address reaches that key too.
-- For now a vault shared with you opens in the browser. The phone and Mac apps, and connecting your own AI to a vault shared with you, come next.
+- For now a vault shared with you opens in the browser. The installed app, and connecting your own AI to a vault shared with you, come next.
 - Your own Cloudflare door can't invite people yet: it sends no mail, and it gets its own gate first (invited people only). A Parachute on your own computer invites by a link you send and the person's own key.
 
 </details>

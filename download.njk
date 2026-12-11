@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: "Download"
-description: "Get the Parachute app: Android, Apple Silicon Macs, iPhone and iPad through the web app, or any browser."
+description: "Get the Parachute app: Android, Apple Silicon Macs, Linux from the app's next release, iPhone and iPad through the web app, or any browser."
 permalink: /download/
 ---
 {# The app's own builds are on the app's GitHub releases. Link to /releases/latest and name no version here: a
@@ -31,6 +31,37 @@ permalink: /download/
         <p>Macs with Apple Silicon (M1 or later), macOS 11 or later. Signed and notarized by Apple.</p>
         <p><a class="btn btn-primary" href="https://github.com/ParachuteComputer/parachute/releases/latest">Download for Mac</a></p>
         <p>On the release page, under <strong>Assets</strong>, click the file ending in <code>.dmg</code>. Open it and drag Parachute to Applications.</p>
+    </section>
+
+    <section class="section" id="linux">
+        <h2>Linux</h2>
+        <p>64-bit Intel and AMD computers (<code>x86_64</code>) with a desktop. No ARM build yet.</p>
+        {# No Linux file is on a release yet. At the release that carries one: add a "Download for Linux" button to
+           /releases/latest as Android and Mac have, drop the "From the app's next release" line, and open the fold. #}
+        <p class="muted">From the app's next release: no release has a Linux file yet. To try a build before then, <a href="https://github.com/ParachuteComputer/parachute/blob/next/docs/INSTALL-LINUX.md#try-a-build-of-next-now">the Linux guide</a> says how (it needs a GitHub account).</p>
+
+        <details>
+        <summary>How to install it, once it's out</summary>
+
+        <h3>Any Linux: the AppImage, which updates itself</h3>
+        <p>The <a href="https://github.com/ParachuteComputer/parachute/blob/next/scripts/install-linux.sh">install script</a> checks the download against the release's <code>SHA256SUMS</code>, installs it for you alone (no root), and adds Parachute to your launcher:</p>
+        <pre><code>curl -fLO https://raw.githubusercontent.com/ParachuteComputer/parachute/next/scripts/install-linux.sh
+bash install-linux.sh</code></pre>
+        <p><code>--prerelease</code> follows betas too; <code>--uninstall</code> takes it off (your key and data stay).</p>
+
+        <h3>Omarchy and Arch</h3>
+        <p>Each release carries its own <code>PKGBUILD</code>. Beside it, <code>makepkg -si</code> installs <code>parachute-bin</code>:</p>
+        <pre><code>mkdir -p ~/parachute-pkg &amp;&amp; cd ~/parachute-pkg
+curl -fLO https://github.com/ParachuteComputer/parachute/releases/latest/download/PKGBUILD
+makepkg -si</code></pre>
+        <p>Start <strong>Parachute</strong> from your launcher (Omarchy: <strong>Super + Space</strong>). For a newer release, run the same three lines.</p>
+
+        <h3>Ubuntu and Debian</h3>
+        <p>Ubuntu 22.04 or later, Debian 12 or later. On the <a href="https://github.com/ParachuteComputer/parachute/releases/latest">release page</a>, under <strong>Assets</strong>, download the file ending in <code>_amd64.deb</code>, then:</p>
+        <pre><code>sudo apt install ./Parachute_*_amd64.deb</code></pre>
+
+        <p class="muted">A blank or flickering window (mostly NVIDIA): start it with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 parachute-app</code>. Keyrings, FUSE and the rest: <a href="https://github.com/ParachuteComputer/parachute/blob/next/docs/INSTALL-LINUX.md">the Linux guide</a>.</p>
+        </details>
     </section>
 
     <section class="section" id="iphone">

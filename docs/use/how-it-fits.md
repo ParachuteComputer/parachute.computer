@@ -4,7 +4,7 @@ nav: "How it fits"
 summary: "Five pieces: your vault, your AI, the Parachute app, the applets in it, and the services an applet may talk to. One picture, then a line each."
 door: use
 order: 1.5
-checked: "parachute (the app) next 2026-12-04 (5f847a7): docs/WRITE-AN-APPLET.md (Settings/<Name>), docs/design/SERVICES.md, docs/design/TECHNE.md, src/services/native.ts (a browser has no key); this site's start, connect-your-ai, make-an-applet and allowing-applets pages, 2026-12-02"
+checked: "parachute (the app) next read 2026-12-10 (docs/INSTALL-LINUX.md; Linux builds start with the next release); the app's GitHub releases read 2026-12-10 (0.9.0 published, no Linux file); parachute (the app) next 2026-12-04 (5f847a7): docs/WRITE-AN-APPLET.md (Settings/<Name>), docs/design/SERVICES.md, docs/design/TECHNE.md, src/services/native.ts (a browser has no key); this site's start, connect-your-ai, make-an-applet and allowing-applets pages, 2026-12-02"
 ---
 
 <img class="fits" src="/assets/docs/how-it-fits.svg" width="360" height="560" alt="Your AI reads and writes your vault through one address. The Parachute app reads the vault and runs applets, each sealed. When an applet talks to another service (a Buzz room, a Techne circle, any https server), the app does it for the applet and signs as you.">
@@ -13,15 +13,15 @@ checked: "parachute (the app) next 2026-12-04 (5f847a7): docs/WRITE-AN-APPLET.md
   meeting). It lives on Parachute Cloud or on a server of your own. Everything else reads it.
 - **Your AI** reaches the vault through one address (an *MCP connector*). It reads and writes there, and it can make
   applets for you. Any AI app that takes a connector works; Claude is the one we test most.
-- **The Parachute app** is where you see your vault: in a browser at my.parachute.computer, and on Android and Macs (no
-  public release yet). It holds your key and your sign-ins, and it asks you before anything acts for you.
+- **The Parachute app** is where you see your vault: in a browser at my.parachute.computer, and on Android and Macs
+  ([Download](/download/); Linux from the app's next release). It holds your key and your sign-ins, and it asks you before anything acts for you.
 - **An applet** is a small screen in the app: a reading list, a board of tasks, a chat room. It is a record in your
   vault, its code in the record's text, so your AI can write one and nothing gets installed. It can touch only the folders
   its *card* names, and only after you press **Allow**. An applet's own choices live in a separate settings record beside
   it (such as `Settings/Capture`), so updates never overwrite them and both you and your AI can read them.
 - **Services** are other servers an applet talks to: a Buzz room, a Techne circle, a mail server. The applet can't reach
   them itself. The app talks for it and signs as you, and the card says so before you allow it. Signing needs the app on
-  your phone or Mac, which holds your key; a browser tab has none.
+  your phone or computer, which holds your key; a browser tab has none.
 
 ## One thing, start to end
 
