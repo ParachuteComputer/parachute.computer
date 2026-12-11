@@ -4,7 +4,7 @@ nav: "How it fits"
 summary: "Five pieces: your vault, your AI, the Parachute app, the applets in it, and the services an applet may talk to. One picture, then a line each."
 door: use
 order: 1.5
-checked: "parachute (the app) next read 2026-12-10 (docs/INSTALL-LINUX.md; Linux builds start with the next release); the app's GitHub releases read 2026-12-10 (0.9.0 published, no Linux file; parachute (the app) next 2026-12-04 (5f847a7): docs/WRITE-AN-APPLET.md (Settings/<Name>), docs/design/SERVICES.md, docs/design/TECHNE.md, src/services/native.ts (a browser has no key); this site's start, connect-your-ai, make-an-applet and allowing-applets pages, 2026-12-02"
+checked: "parachute (the app) next read 2026-12-10 (docs/INSTALL-LINUX.md; Linux builds start with the next release); the app's GitHub releases read 2026-12-10 (0.9.0 published, no Linux file); parachute (the app) next 2026-12-04 (5f847a7): docs/WRITE-AN-APPLET.md (Settings/<Name>), docs/design/SERVICES.md, docs/design/TECHNE.md, src/services/native.ts (a browser has no key); this site's start, connect-your-ai, make-an-applet and allowing-applets pages, 2026-12-02"
 ---
 
 <img class="fits" src="/assets/docs/how-it-fits.svg" width="360" height="560" alt="Your AI reads and writes your vault through one address. The Parachute app reads the vault and runs applets, each sealed. When an applet talks to another service (a Buzz room, a Techne circle, any https server), the app does it for the applet and signs as you.">
