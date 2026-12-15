@@ -8,6 +8,8 @@ checked: "parachute-core 0.9.0-pre.1 (GET /vault/<v>/api/records?type=, POST /ap
 
 Every vault answers REST at `<server>/vault/<vault>/api/`, with a key as `Authorization: Bearer <key>` ([make one](/docs/build/keys-and-scopes/)). On Parachute Cloud the server is `https://my.parachute.computer`.
 
+Building a browser website where each visitor signs in to their own vault? Use OAuth PKCE instead of a personal key: [Build a website](/docs/build/a-website/).
+
 ## Read
 
 ```bash

@@ -24,7 +24,7 @@ Before you hand it over, check it the way a person sees it:
   after an action.
 - It works at 390 px (a phone) and 1600 px (a computer): `Page` holds the width at a reading measure; `wide` lets a
   board grow there, and `pa-grid` makes its columns.
-- No fixed colour, size or font anywhere: it reads in light, in dark and on the Daylight's black and white.
+- By default, no fixed colour, size or font: it reads in light, in dark and on Daylight's black and white. When the person asks for a style of their own, follow [Your own style](/docs/build/make-an-applet/#your-own-style) (Daylight guard, light and dark contrast, `still()`, no external network fetches).
 
 ## Start from the template, check before it goes in
 
