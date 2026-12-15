@@ -5,13 +5,16 @@ title: "Parachute: one vault, any AI"
 description: "A vault of your own that Claude, ChatGPT or a local model reads and writes. Open source. Start free on Parachute Cloud, or run your own."
 mdTwin: /llms.txt
 ---
-{# The homepage shows the product instead of describing it: one sentence and a small stage where three AIs take
-   turns over one vault (assets/home-loop.js), then three real screens (the app, an applet being used, a live page), then the
-   three steps to start. Depth is one click away, never on this page: `npm run check` holds it to a word budget. #}
+{# The homepage shows the product instead of describing it: a feeling first and the product line under it (T-751, from
+   the earlier home), then a small stage where three AIs take turns over one vault (assets/home-loop.js), then three
+   real screens (the app, an applet being used, a live page), then the three steps to start. Depth is one click away,
+   never on this page: `npm run check` holds it to a word budget. #}
 <main class="home">
     <section class="home-hero">
         <div class="say">
-            <h1>One vault. <em>Any AI.</em></h1>
+            <svg class="hero-mark" aria-hidden="true" focusable="false"><use href="#pchute"/></svg>
+            <h1>A soft place for your <em>thoughts</em> to land.</h1>
+            <p class="product-line">One vault. Any AI.</p>
             <p class="lede">Tell Claude, ChatGPT or a local model something once. It lands in a vault you own, and any AI you connect can find it.</p>
             <p class="hero-actions"><a class="btn btn-primary" href="https://my.parachute.computer/">Start free on Parachute Cloud</a> <a class="link-arrow" href="/docs/run/self-host/">Or run your own</a></p>
             <ul class="ticks">
@@ -39,7 +42,7 @@ mdTwin: /llms.txt
             </div>
             <div class="chute" aria-hidden="true"><svg><use href="#pchute"/></svg></div>
             <div class="vault">
-                <p class="vault-head"><b>Your vault</b><span>the same one, whichever AI you use</span></p>
+                <p class="vault-head"><b>Your vault</b></p>
                 <ul class="records">
                     <li class="rec"><i>Person</i><b>Maya</b><span>runs the garden</span></li>
                     <li class="rec"><i>Book</i><b>Piranesi</b><span>reading</span></li>
