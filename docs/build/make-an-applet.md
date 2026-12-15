@@ -4,14 +4,14 @@ nav: "Applet recipe, in full"
 summary: "An applet is one record: a manifest in its fields, TSX in its body. Write it, and the person allows it on its card."
 door: build
 order: 4
-checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; in 0.9.0). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; in 0.9.0); \"Make it look like Parachute\": copied from parachute-core at 9016a6b (build-recipes.ts appletLook; in 0.9.0) by `npm run docs:sync -- recipes`"
+checked: "\"Change one\": parachute-core pull request #180 (packages/vault/core/src/build-recipes.ts, core/src/applet-record.ts, core/src/notes.ts mergeMetadata; in 0.9.0). The rest: parachute docs/WRITE-AN-APPLET.md, src/applet/manifest.ts, src/applet/modules/vault.ts, src/kit/conformance.ts; the example below passes the app's manifest check, its kit conformance check and its TSX transpile (`npm run docs:check-applet`); the reply's link: parachute-core #181 (packages/vault/core/src/app-links.ts, mcp-records.ts; in 0.9.0); \"Make it look like Parachute\" and \"Your own style\": synced with T-798 Phase 0 (DESIGN-PROPOSAL.md, 2026-12-15; replaces parachute-core 9016a6b until next `npm run docs:sync -- recipes`)"
 errors:
   applet_id_taken: "applet_id_taken"
   invalid_applet_access: "invalid_applet_access"
   applet_manifest: "applet_manifest"
 ---
 
-An **applet** is a small screen in the Parachute app, and it is **one record** in a vault. (A screen in the chat instead is a live page: [A page or an applet](/docs/build/page-or-applet/).) You make one with `create-record` and change it with `update-record`. There is no build step: the app reads the record, shows the person what it asks for, and runs it after they allow it.
+An **applet** is a small screen in the Parachute app, and it is **one record** in a vault. (For a screen in chat or a standalone web app instead, see [A page, an applet or a website](/docs/build/page-or-applet/).) You make one with `create-record` and change it with `update-record`. There is no build step: the app reads the record, shows the person what it asks for, and runs it after they allow it.
 
 ## The record
 
@@ -125,20 +125,35 @@ use instead, its props and an example. Whole applets to copy from: [Three applet
 | a table | `Table`. |
 | a week, a calendar | A `List` per day, its label `when.day(date)` (it says "Today"), in a `pa-grid`. |
 | tabs, filters | `Tabs`. |
-| "make it pretty", dark, blue, rounded, bigger | The look is the person's, set once for the whole app. Build on the parts, add no colour, font, size, corner or shadow of your own, and say so in one sentence: "It follows your Parachute look; want me to change the look itself?" That is their theme (Settings › Look, or [Change the look](/docs/build/change-the-look/)), and it restyles every applet at once. If they want this one applet alone to differ, set the theme's own variables on `body` (under this table), and restyle nothing by hand. |
+| "make it pretty", dark, blue, rounded, bigger | The look is the person's, set once for the whole app in `Parachute/Theme` ([Change the look](/docs/build/change-the-look/)). Offer to change the whole look (or this setup's look) and write the record yourself when they say yes: every applet restyles at once. If they want a style of their own for this one applet alone, follow **Your own style** below. |
 
 `Tag`, `Figure`, `Meter` and `Row` are the app's level 12: an applet that uses one gives its record `"needs": 12`,
 so an older app asks the person to update instead of breaking.
 
-One applet's own colour, when the person asks for it: the theme's variables on `body`, in your one `<style>`, a
-plain value first and then one each for light and dark. `--primary` is the main button and what wants the person;
-`--accent` is links, the focus ring and a ticked box. Every part drawn on them follows, a `Drawer` and a `toast`
-too.
+### Your own style
+
+Use Parachute's look by default — when no style is asked for, build from the kit's parts with no extra CSS.
+
+When the person asks for their own colours, fonts or aesthetic ("in my app's style", "match my brand"): first offer to
+change `Parachute/Theme` for the whole app (or the active setup's `theme` overlay; [Change the look](/docs/build/change-the-look/)).
+For a style meant for one applet alone, set the theme's own variables on `body` (so kit parts like `Drawer`, `toast`,
+buttons and lists follow your palette), then write CSS freely under four rules:
+
+1. **Daylight:** wrap colours of your own — including theme variables set on `body` — inside
+   `:root:not([data-daylight="true"])`, so Daylight keeps black on white on e-paper screens.
+2. **Light and dark:** give each custom colour both a light and a dark value (a plain fallback first, then
+   `light-dark()`). Set both text and its background yourself, or take both from the theme's tokens — never one of each.
+3. **Still:** put motion only on the theme's curves and times (`--t-state`, etc.), or gate animations behind `still()`.
+4. **Nothing fetched:** never load external URLs, stylesheets or font CDNs (the frame blocks network requests anyway).
+   Embed custom fonts or images as `data:` URLs.
 
 ```css
-body { --primary: #2f5470; --accent: #2f5470; }
+:root:not([data-daylight="true"]) body { --primary: #2f5470; --accent: #2f5470; }
 @supports (color: light-dark(CanvasText, Canvas)) {
-  body { --primary: light-dark(#2f5470, #8fbad3); --accent: light-dark(#2f5470, #8fbad3); }
+  :root:not([data-daylight="true"]) body {
+    --primary: light-dark(#2f5470, #8fbad3);
+    --accent: light-dark(#2f5470, #8fbad3);
+  }
 }
 ```
 
@@ -146,18 +161,19 @@ Dates: show one with `when.short(t)` or `when.day(t)`. Today as a field holds it
 `when.stamp(Date.now()).slice(0, 10)` ("2026-12-01"); dates of that shape compare as text. Never `getFullYear`,
 `toISOString().slice`, `toLocaleDateString` or `Intl`.
 
-When no part draws it (a chart, a map): a small component of your own in the same file, with one
-`<style>` on the theme's variables and nothing else. Colours `var(--bg)`, `--surface`, `--text`, `--muted`,
-`--line`, `--accent`, `--danger`, `--primary`; text sizes `var(--fs-title)`, `--fs-head`, `--fs-lead`,
-`--fs-body`, `--fs-small`, `--fs-label`; space `var(--pad)`, `var(--gap)`; rules `var(--line-row)`,
-`var(--line-card)`; corners `var(--radius)`, `var(--radius-card)`.
+When no part draws it (a chart, a map): a small component of your own in the same file, styled with the theme's
+variables (or the person's requested style under **Your own style** above). Colours `var(--bg)`, `--surface`, `--text`,
+`--muted`, `--line`, `--accent`, `--danger`, `--primary`; text sizes `var(--fs-title)`, `--fs-head`, `--fs-lead`,
+`--fs-body`, `--fs-small`, `--fs-label`; space `var(--pad)`, `var(--gap)`; rules `var(--line-row)`, `var(--line-card)`;
+corners `var(--radius)`, `var(--radius-card)`.
 
 Check before you save. None of these is in the code:
 
 - `<button>`, `<input>`, `<select>`, `<textarea>`, `<ul>`, `<ol>`, `<a>`, `<h1>`, `<main>`: each has a part.
-- a hex, `rgb()` or named colour (except as the value of a theme variable on `body`, above); a `font-size` or
-  `fontSize` that isn't `var(--fs-…)`; a `font-family`.
-- `border-radius: 999px`; a transition time or curve of your own; an `<img>` without `width` and `height`.
+- a hex, `rgb()` or named colour, a `font-family`, or a `font-size` / `fontSize` that isn't `var(--fs-…)` — unless the
+  person asked for a style of their own, in which case follow **Your own style** above.
+- `border-radius: 999px` (unless part of a requested style); a transition time or curve of your own (outside the
+  theme's times or `still()`); an `<img>` without `width` and `height`; any external network URL in CSS, fonts or images.
 - your own "Loading…" or error text: `Loading`, `Problem` and `toast` say those.
 <!-- /look -->
 

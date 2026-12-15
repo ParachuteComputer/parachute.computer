@@ -46,7 +46,7 @@ refresh by itself every 30 seconds while it's on screen, ask: Claude checks with
 - **Phones:** Anthropic lists the web and desktop apps; it doesn't say whether phones run artifact connector calls.
 - **Tried on a server of ours**, in claude.ai; not yet on Parachute Cloud.
 
-Want it in the Parachute app instead, on your phone and with any AI? [A page or an applet](/docs/build/page-or-applet/).
+Want it in the Parachute app instead (on your phone and with any AI), or on a standalone website of your own? [A page, an applet or a website](/docs/build/page-or-applet/).
 
 <details>
 <summary>For your AI, or to build one yourself: the rules and a template</summary>

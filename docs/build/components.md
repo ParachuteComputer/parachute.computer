@@ -178,7 +178,7 @@ Things of a kind, as rows under a label.
 
 **When.** Any list: tasks, clients, books. A row has a `title`, `meta` under it, `aside` at its right, a `glyph`, a `check` box, a `badge` count, and `under` across its foot for what wants the person. With `onPress` it is a button; `go` (a ›) when it opens a page of its own, its `aside` saying what is set there.
 
-**Instead.** Never a list element of your own, nor a `Card` per row. A status is a word (`aside`, or a `Tag`), never a colour of your own.
+**Instead.** Never a list element of your own, nor a `Card` per row. A status is a word (`aside`, or a `Tag`), never colour alone.
 
 ```tsx
 <List label="Reading · 2" rows={[
@@ -506,7 +506,7 @@ A button in the app's look.
 
 **When.** `primary` for the one main action of a screen; plain (the default) for the rest; `quiet` for a way out. `small` inside a row or a card.
 
-**Instead.** Never a raw button element, and never a colour of your own on one. Side by side, they go in a `pa-actions` row.
+**Instead.** Never a raw button element; let the theme colour it unless the person asked for a custom style ([Your own style](/docs/build/make-an-applet/#your-own-style)). Side by side, they go in a `pa-actions` row.
 
 ```tsx
 <div className="pa-actions">

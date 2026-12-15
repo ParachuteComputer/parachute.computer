@@ -1,98 +1,96 @@
 ---
 title: "Change the look"
-summary: "One theme record sets the look of the whole app and every applet: one of four built-in looks, the hour's sky, and any of its colours, fonts and style tokens."
+summary: "One theme record sets the look of the whole app and every applet: Paper or Ink, an accent, corners, density, light or dark, colours, fonts, and per-setup overlays."
 door: build
 order: 6
-checked: "parachute docs/LOOK.md, docs/THEME.md, docs/CHANGE-YOUR-FRAME.md, docs/WRITE-AN-APPLET.md and src/theme/theme.ts (LOOKS, STYLE_TOKENS, MOTION) at the T-476 look (PRs 165, 166, 168)"
+checked: "T-798 audit (DESIGN-PROPOSAL.md, 2026-12-15) against ParachuteComputer/parachute at 1ea8d2aa (src/theme/theme.ts, derive.ts, store.ts, views/ThemeSettings.tsx, kit/frameCss.ts, docs/THEME.md, docs/CHANGE-YOUR-FRAME.md) and parachute-core at bf066c9e (packages/vault/core/src/builtin-types.ts THEME_FIELDS, tag-kind.ts, store.ts)"
 ---
 
-You can change how the whole app looks: one of four built-in looks, and any of its colours, fonts and style tokens. Choose in the app (Settings → **Look**), or ask your AI ("give my Parachute app the almanac look, with a deep blue accent").
+You can change how the whole app looks — Paper or Ink, an accent colour, corners, density, light or dark, motion, custom colours and fonts — in the app (Settings → **Look**) or by asking your AI ("make my Parachute app Ink with a plum accent, round corners and roomy spacing").
 
-The whole app (its own screens, the list, every applet) takes its look from one record: `Parachute/Theme` in your home vault, tagged `parachute-theme`, with the theme in `fields.theme`. With none, the built-in theme: the Paper look under the hour's sky, coral for the one thing to do next, Fraunces for a place's name, Literata for reading and Instrument Sans for the app's own words. Why it looks and moves as it does: [LOOK.md](https://github.com/ParachuteComputer/parachute/blob/next/docs/LOOK.md).
+The whole app (its own screens, the list, every applet) takes its look from one record: `Parachute/Theme` in your home vault. Changes apply live across the app and every open applet, with no approval card. With no theme record, the app uses its built-in theme: Paper under the hour's sky, Fraunces for display titles, Literata for reading and Instrument Sans for the app's own words.
 
 ## The looks
 
-A theme starts from one of four built-in looks. Each sets the two palettes and how the parts are drawn: rules, corners, depth, labels. See each on the parts: [Components](/docs/build/components/).
+A theme starts from one of two built-in looks:
 
 | Look | What it is |
 |---|---|
-| `paper` | The default: warm paper with hairlines, the hour's sky at the head of each place, the one card with light on it, boxed fields, coral on the main action. |
-| `almanac` | Ink rules, dotted rows, a printed card, a line to write on. |
-| `book` | A printed page: no raised parts, a double rule, small capitals. |
-| `daylight` | Black on white for an e-paper screen: heavier rules, no tints or shadows, nothing moves. |
+| `paper` | The default: warm paper with hairlines, the hour's sky at the head of each place, light cards and coral on the main action. |
+| `ink` | Higher contrast on a quiet ground, crisp rules and darker edges. |
 
-Daylight is usually a screen's own choice, not the record's: the record syncs to every device, and only the e-paper one should go black and white. Settings → Look → **This screen** sets it on that device alone, and writes nothing. A screen that says it is e-paper (slow to redraw, or grey only) gets Daylight by itself until you choose.
+**Daylight** is usually a per-screen choice rather than something stored in the synced record: the record syncs to every device, and only an e-paper screen (or a screen you switch to Daylight) should go black on white with heavier rules, no tints or shadows, and no motion. Settings → Look → **This screen** sets Daylight on that device alone and writes nothing. A screen that reports itself as e-paper gets Daylight automatically until you choose.
 
 ## The record
+
+**Read `Parachute/Theme` first and write in the shape it has.** On a current (schema-34) vault, `Parachute/Theme` has type `parachute/theme` and its keys sit at the top level of `fields` (run `list-types` for `parachute/theme` to see the vault's exact field list). On an older vault, the record is tagged `parachute-theme` and the same keys sit nested inside `fields.theme`. When the record already exists, read it first, keep the shape it uses, and send `update-record` with `if_updated_at` set to its `updatedAt`.
 
 ```json
 create-record {
   "path": "Parachute/Theme",
-  "tags": ["parachute-theme"],
-  "fields": { "theme": {
-    "look": "almanac",
-    "colors": { "accent": "#2f5470" },
-    "tokens": { "radius-card": "14px", "line-row": "1px dotted var(--muted)" },
-    "density": "roomy"
-  } }
+  "types": ["parachute/theme"],
+  "fields": {
+    "look": "ink",
+    "accent": "plum",
+    "corners": "round",
+    "density": "roomy",
+    "scheme": "dark",
+    "dark": {
+      "bg": "#151922",
+      "surface": "#1c2230",
+      "accent": "#8fbad3"
+    }
+  }
 }
 ```
 
 | Key | What it sets |
 |---|---|
-| `look` | `paper`, `almanac`, `book` or `daylight`: the palettes and every style token. `daylight` also makes motion `still`, unless the record says otherwise. |
-| `colors` | The light palette: `bg` (the page), `surface` (raised parts), `text`, `muted`, `line`, `accent`, `danger`. A colour given here stands over the look's. |
-| `dark` | The same seven, for dark mode. |
-| `tokens` | Any style token, by name without the `--`, over the look's value (below). |
-| `fonts` | `display` (a place's name, the one big line of a screen), `serif` (names, headings, reading), `sans` (labels, buttons, the bar), `mono`: lists of font names, ending in `serif`, `sans-serif` or `monospace`. The app carries Fraunces, Literata and Instrument Sans; any other font must be one the device has. |
-| `density` | `compact`, `regular` or `roomy`: padding, gaps, corners and text size. |
+| `look` | `paper` (default) or `ink`: the base palettes and how parts are drawn. |
 | `scheme` | `system`, `light` or `dark`. |
-| `motion` | `flowing` or `still` (nothing moves). A device set to reduce motion, a screen slow to redraw, or Daylight on the screen, is still whatever this says. |
+| `accent` | `terracotta` (default), `slate`, `sage`, `plum`, `ochre`, `graphite`, or a colour as `#rrggbb`. |
+| `corners` | `sharp`, `soft` (default) or `round`. |
+| `density` | `compact`, `regular` or `roomy`: padding, gaps and spacing. |
+| `motion` | `flowing` or `still` (nothing moves). A device set to reduce motion, a slow e-paper screen, or Daylight on the screen is still whatever this says. |
+| `daylight` | `true` or `false`: black on white with no tints, shadows or motion. Usually left off in the record and chosen per screen in Settings → Look. |
+| `colors` | Explicit light-mode colour overrides: `bg` (the page), `surface` (raised parts), `text`, `muted`, `line`, `accent`, `danger`. |
+| `dark` | The same seven colour overrides for dark mode. |
+| `fonts` | `display` (a place's name, the one big line of a screen), `serif` (names, headings, reading), `sans` (labels, buttons, the bar), `mono`: each a list of family names, such as `"Space Grotesk", sans-serif` (end with `serif`, `sans-serif` or `monospace` as the fallback). The app carries Fraunces, Literata and Instrument Sans; any other font must already be installed on the device. |
 
-Every key is optional. Anything left out, or written in a form the app doesn't read, stays the built-in value, and the rest still apply. A colour is hex, or `rgb()`, `hsl()`, `oklch()`, `oklab()` with plain numbers. Nothing else is read, so a theme can't load anything from the network.
+Every key is optional. Anything left out, or written in a form the app doesn't read, falls back to the built-in value while the rest still apply.
 
-In the app, Settings → **Look**: choosing a style, a density, light or dark, or motion writes the record; a new style keeps any colour you set. When your AI changes a record that already exists, it reads it, then sends `update-record` with the whole `theme` object and `if_updated_at` set to the record's `updatedAt`: `fields` merges one level deep, so a partial `theme` replaces the old one. The app follows the record while it runs: every screen and every open applet changes at once.
+- **Allowed colour formats:** hex (`#rrggbb`), `rgb()`, `hsl()`, `oklch()`, or `oklab()` with plain numbers. Font values cannot contain `url()`, `@import`, or `var()`, so a theme can never fetch files from the network.
+- **Who can write it:** `Parachute/Theme` is a builder record in the person's home vault. An AI connected with normal write access to their own vault can create or update it (a tag-scoped key or a member of a shared vault cannot).
+- **Live updates:** the app watches `Parachute/Theme` live, so every screen and every open applet restyles as soon as the write lands. Daylight drops colour overrides, so e-paper stays black on white.
+- **Keep it readable:** the app doesn't yet check the contrast of colours you set in `colors` or `dark` (the dials are checked). Keep `text` and `muted` readable on `bg` and `surface` (at least 4.5:1), in both light and dark, and note the record's earlier values so you can put them back if it reads badly.
 
-## The style tokens
+## A different look for one setup
 
-Each is a CSS variable (`--line-row`) in every applet's frame, and a key in `tokens` (`"line-row"`).
-
-| Kind | Tokens |
-|---|---|
-| Colours | `primary` (the main action's fill), `on-primary`, `tint` (a row under the pointer), `card-fill`, `field-fill`, `entry-fill`, `button-fill`, `label-ink` |
-| Rules | `line-head` (over a list), `line-row` (between rows), `line-card`, `line-quote`, `field-line`, `entry-line`, `button-line` |
-| Edges and space | `card-edges`, `field-edges` (`1px` boxed, `0 0 1px` a line to write on), `field-pad` |
-| Corners | `radius-card`, `radius-field`, `radius-entry`, `radius-button` (`999px`: a pill) |
-| Depth | `shadow-card`, `shadow-sheet` |
-| Labels and titles | `label-transform`, `label-caps`, `label-track`, `title-weight` |
-| The page | `measure` (its width at most) |
-| The sky | `sky-top`, `sky-mid`, `sky-foot`: the hour's sky at the head of a place's first page. In `paper` they follow the time of day (morning gold, midday clear, evening rose, night lilac, light and dark); set one in `tokens` to fix it. The other looks have none. |
-
-What each draws, and its value in each look: [THEME.md](https://github.com/ParachuteComputer/parachute/blob/5501d56/docs/THEME.md#in-an-applet).
-
-Each value is held to the grammar of its kind:
-
-- a colour: as `colors` takes one, or `transparent`, or a palette colour by name (`var(--line)`);
-- a rule: `1px solid <colour>`, the style one of `none`, `solid`, `dotted`, `dashed`, `double`;
-- a length in `px`, `em` or `rem`; a shadow: `none`, or up to three of `<x> <y> <blur> <spread> <colour>`;
-- a case `none`, `uppercase`, `lowercase` or `capitalize`; capitals `normal`, `small-caps` or `all-small-caps`; a letter spacing from `-0.3em` to `0.3em`; a weight `100` to `900`.
+A setup record (`Parachute/Setups/<id>`, or older `Parachute/Bundles/<id>` / `Parachute/Apps/<id>`) can carry a `theme` object with the same keys above. While that setup is active, its `theme` is laid over the personal theme in `Parachute/Theme`. That lets one setup carry its own look without changing the rest of Parachute. Read the setup record first to match its shape, and send the whole setup object when updating it.
 
 ## In an applet
 
-The kit's parts are drawn on these values, so they follow the theme with no work ([Components](/docs/build/components/)). For anything of your own, use the CSS variables, never your own colours or fonts: the palette `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--danger`; `--display`, `--serif`, `--sans`, `--mono`; `--pad`, `--gap`, `--radius`, `--size`, `--leading`; the type scale `--fs-display` … `--fs-label`; and the style tokens above. Motion: `--ease-out`, `--ease-in-out`, `--ease-drawer`, and `--t-press`, `--t-state`, `--t-sheet`, `--t-step`, `--t-swap`, all 0 when the theme, the device or the screen is still; motion your own code makes asks the kit's `still()` first ([Make it feel good](/docs/build/make-it-feel-good/)).
+The kit's parts draw on the theme's CSS variables, so an applet built from parts follows the person's look automatically ([Components](/docs/build/components/)). The frame receives these CSS variables at first paint and on every live change:
+
+- **Palette and roles:** `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--accent`, `--danger`, `--primary`, `--on-primary`, `--tint`, `--card-fill`, `--field-fill`, `--entry-fill`, `--button-fill`, `--label-ink`.
+- **Type:** `--display`, `--serif`, `--sans`, `--mono`, and the scale `--fs-display` … `--fs-label`.
+- **Space, lines, corners and depth:** `--pad`, `--gap`, `--radius`, `--size`, `--leading`, `--measure`, `--line-head`, `--line-row`, `--line-card`, `--line-quote`, `--radius-card`, `--radius-field`, `--radius-entry`, `--radius-button`, `--shadow-card`, `--shadow-sheet`.
+- **Motion:** `--ease-out`, `--ease-in-out`, `--ease-drawer`, and `--t-press`, `--t-state`, `--t-sheet`, `--t-step`, `--t-swap`, all `0` when the theme, the device or the screen is still; motion your own code runs asks `still()` first ([Make it feel good](/docs/build/make-it-feel-good/)).
+
+Use Parachute's look by default. When the person asks for their own colours, fonts or aesthetic on one applet, offer to update `Parachute/Theme` (or the setup's `theme`) first if they want the whole app to match; for a style meant for one applet alone, follow [Your own style](/docs/build/make-an-applet/#your-own-style).
 
 ## The order of styles
 
-Every applet's frame gets the look in four steps, each over the one before:
+Every applet's frame gets its styles in four steps, each over the one before:
 
-1. **The tokens**, as CSS variables on the root.
+1. **The theme's variables**, as CSS variables on `:root`.
 2. **The base**: plain HTML drawn in the theme. A bare `<h1>`, `<p>`, `<button>`, `<input>`, `<table>` or `<blockquote>` comes out as the kit draws it, in the kit's column and margins (not in an embed, nor in a page with embeds: each is sized to what it draws).
 3. **The parts**: the `pa-` classes the kit's parts are drawn with. An HTML applet can use them too: `<button class="pa-button pa-primary">`.
 4. **The applet's own CSS**, in no layer. It wins over all of the above, whatever its specificity: `button { border-radius: 4px }` changes every button in the applet, the kit's included.
 
-To override as an applet:
+To style one applet when the person asks for it:
 
-- **A token for your applet only:** set it on `body` or your own wrapper (`body { --accent: #8a5a2b; }`), not on `:root`. The app sets the theme on the root, and sets it again when the theme changes, so name a variable of your own another way than a token (`--my-…`).
+- **Set the theme's variables on `body`, guarded for Daylight:** set theme variables on `:root:not([data-daylight="true"]) body` (not on `:root`, which the app updates when the theme changes), so Daylight stays black on white and kit parts like `Drawer` and `toast` follow your palette. Name any variables of your own `--my-…`.
 - **Edge to edge** (a map, a board): `body { margin: 0 }`. The kit's column is the body's margin, in place of the browser's own 8px; `<Page wide>` lets a board grow to 1240 px.
 - **Styles a later rule can still override:** put them in a layer of your own (`@layer mine { … }`).
 
@@ -100,6 +98,6 @@ An embed in someone else's page gets the same look, with each colour as `#rrggbb
 
 ## The screens around the notes
 
-The list, a vault and a note are drawn by the **frame**, which is itself code you can own: a record tagged `parachute-frame` in your home vault runs in place of the built-in one, after you allow it, as an applet is allowed. Settings → Frame → **Make this mine** copies the built-in frame into the vault to start from. The bar stays the app's.
+Use `Parachute/Theme` for a look, and a custom **frame** (`Parachute/Frame`) only when you want different *screens* (the list of applets, a vault view, a note): a frame can read all your vaults, requires a signed **Allow** on every code change, and follows the theme anyway. Settings → Frame → **Make this mine** copies the built-in frame into your home vault to start from. The bar stays the app's.
 
-*On a 0.8 server:* `create-note`, with `metadata.theme` for `fields.theme`.
+*On an older vault (before schema 34):* `Parachute/Theme` is tagged `parachute-theme` with the same keys nested under `fields.theme`. *On a 0.8 server:* `create-note`, with `metadata.theme` for `fields.theme`.

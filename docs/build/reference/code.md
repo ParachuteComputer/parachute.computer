@@ -112,10 +112,6 @@ at Applets › Parts for building applets. Reach for the part before writing you
 | space things | the steps `--s1` … `--s6` (4, 8, 12, 16, 24, 32 px), the density's `--pad` and `--gap`; a row someone taps is at least `--row` tall |
 | move something | nothing, mostly: the parts already arrive, give under a press and rise as sheets. Your own: `transform` and `opacity` on the theme's curves and times (`--ease-out`, `--t-state`, …) |
 
-Your own CSS is for what no part draws (a chart, a calendar grid) on those variables; columns and rows of buttons are `pa-grid` and `pa-actions`. What makes a screen feel good, as short
-rules an agent can check its work against, is in [DESIGN-RULES.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/DESIGN-RULES.md). The applets this repo ships are held to
-this: `src/kit/conformance.ts` fails one that formats a date itself, draws its own list, input, button, error or status
-line, picks its own colour, font or text size, or moves something on times of its own, and says which part to use (`npm test`). Write yours the same way:
-an agent can read that file for the exact rules (they run in this repo's tests, not in the app: an applet in a vault is
-asked to follow them, not checked). A shipped applet with a real reason to keep something of its own names the reason
-there (`EXCEPTIONS` in `conformance.test.ts`). The guide's own examples below are checked too.
+By default, build from the kit's parts and use the theme's CSS variables (`pa-grid` and `pa-actions` for columns and rows of buttons) so your applet matches the rest of the app automatically. When the person asks for their own colours, fonts or aesthetic, you may style the applet directly (your unlayered CSS wins over the kit) or update `Parachute/Theme` for the whole app ([Change the look](/docs/build/change-the-look/)). For a custom applet style, follow [Your own style](/docs/build/make-an-applet/#your-own-style): guard custom colours with `:root:not([data-daylight="true"])`, provide light and dark values, respect `still()` / reduced motion, and fetch nothing from the network (embed custom fonts or images as `data:` URLs).
+
+What makes a screen feel good, as short rules an agent can check its work against, is in [Make it feel good](/docs/build/make-it-feel-good/) and [DESIGN-RULES.md](https://github.com/ParachuteComputer/parachute/blob/ee22ec4963aa1ca096855eea4ba9865d6c8bfe30/docs/DESIGN-RULES.md). The applets the app repo ships itself are held to strict token-only rules (`src/kit/conformance.ts` in `npm test`, with `EXCEPTIONS` in `conformance.test.ts`); for a person's own applet with a requested style, those colour and font checks are advice, not a runtime limit.
