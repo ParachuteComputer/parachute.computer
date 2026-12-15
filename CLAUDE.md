@@ -21,8 +21,8 @@ this file only carries what the repo can't tell you.
   today's release; where the app's next release differs, one line "From the app's next release: …", never above the
   first sentence. A version patch for older servers (*On a 0.8 server:*) goes at the end of the page.
 - **The pages a newcomer reads stay light** (the homepage had grown to several times the old one's length and read as heavy; a
-  person should get the information without being buried in it). The homepage shows the product instead of describing it: one sentence
-  and a stage where three AIs take turns over one vault (`index.njk`, `assets/home-loop.js`), then three real
+  person should get the information without being buried in it). The homepage shows the product instead of describing it: a feeling first
+  ("A soft place for your *thoughts* to land.") over the product line ("One vault. Any AI.") and a stage where three AIs take turns over one vault (`index.njk`, `assets/home-loop.js`), then three real
   screens (the app in a browser, an applet being used, a live page: `assets/shots/app-*`, `chat-live-page.webp`; the app's
   are from the app's web build on a throwaway server seeded with the stage's own story, the applet written from the
   recipe's example; retake them when the app's look changes) and the three steps to start. It carries no docs
@@ -71,11 +71,14 @@ this file only carries what the repo can't tell you.
   a check, not a claim about today.
 - **The look is `assets/site.css`**: the app's palette and motion tokens under the app's names, one type scale
   (`--fs-*`), and three open faces served from `assets/fonts/` (SIL OFL, licences beside them). `style.css` is the
-  older pages' layer underneath it. The parachute itself is orange (`--canopy`: the mark, the favicon, the one warm
-  thing on a page). Since the 11-29 polish the values are the app's Paper look: paper `#fbf8f1`, white cards, the
-  sky's ink for links and ticks (`--accent`), coral for the one action and the big line's second half (`--primary`),
-  Fraunces for names and the one big line (`--display`), the midday sky at the head of every page and a band of ground
-  as the footer. When the app's theme moves (`parachute: src/theme/theme.ts`), move these with it.
+  older pages' layer underneath it. The parachute itself is orange (`--canopy`: the mark, the favicon, the large mark
+  over the homepage's first line). Since the 11-29 polish the values are the app's Paper look: paper `#fbf8f1`, white
+  cards with a soft shadow (`--lift`), the sky's ink for links and ticks (`--accent`), coral for the one action and the
+  homepage's italic word (`--primary`; style.css's `--coral*` names point at it), Fraunces for names and the one big
+  line (`--display`). Since T-751 (Aaron, 12-15, the warmer feel of the earlier home) a full-width wash runs behind
+  every page: sky `#dcebf3` at the head, paper through the middle, sand `#f4ecdd` where it lands, then a band of
+  ground as the footer. A slow screen (e-ink, `update: slow`) gets flat paper, no shadows and darker edges. When the
+  app's theme moves (`parachute: src/theme/theme.ts`), move these with it.
 - **Door labels live in `_data/doorPages.json`** (the docs page's cards, the door pages, the list beside every docs
   page and llms.txt all read them). So does each door's `reference` list: hand-written pages (the applet recipe,
   components, examples, packs) that are listed after the guides, with the generated `reference/` pages, so a person

@@ -8,6 +8,8 @@ description: "The new-brand palette, type, and shape tokens extracted from landi
 > below. It takes the Parachute app's built-in theme and motion (paper under the midday sky, ink, the sky's ink for links, coral for the one action; the app's curves and
 > times), with three open faces served from the site (Literata to read in, Instrument Sans beside it): see
 > `assets/site.css`. This note is kept as a record of the earlier look.
+> (2026-12, T-751: the warmer feel came back on top of that theme: a sky-to-paper-to-sand wash, the feeling-first
+> headline, the large mark and lifted cards. The values are in `assets/site.css`, not here.)
 
 Extracted from the new "vibrant" brand as piloted on `parachute.computer`. This is a **seed**, not a
 ratified design system — Todd asked "is there a design system?" and the honest answer today is "not
