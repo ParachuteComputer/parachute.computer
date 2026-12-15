@@ -12,12 +12,11 @@ app, or a **standalone website** hosted anywhere. All three read and write the s
 you in.
 
 - **A live page** is for a look right now: a board beside the conversation, an idea to try. It works where the chat app
-  lets generated pages call your connector live (such as Claude artifacts and Claude Duet Make; not personal ChatGPT
-  accounts, where Canvas is gone from current models and ChatGPT Sites only reach connected apps inside a Business or
-  Enterprise workspace). ([Live pages](/docs/use/claude-artifacts/))
+  lets the pages it makes call your connector live (Claude's artifacts and Duet Make today).
+  ([Live pages](/docs/use/claude-artifacts/))
 - **An applet** is for what you'll come back to: you open it most days, on your phone or computer, without opening a
   chat, and any AI you connect can change it. Once you approve an applet in Parachute, your connector can also open it
-  inside chat apps that support MCP Apps (such as Claude; ChatGPT follows the same standard, not yet tried with Parachute). ([Your first applet](/docs/build/first-applet/))
+  inside chat apps that support MCP Apps (such as Claude). ([Your first applet](/docs/build/first-applet/))
 - **A standalone website** is for a bespoke web app on your own domain, with any frontend framework, npm packages, live
   external APIs, or public hosting: each visitor signs in to their own Parachute vault with OAuth PKCE and reads and
   writes records over REST. Any AI or site builder can write it. ([Build a website](/docs/build/a-website/))
@@ -64,7 +63,7 @@ code: each has rules a guess gets wrong.
 **Choose.**
 
 1. **The person said where** ("an artifact", "a page here", "in my Parachute app", "an applet", "on my phone", "a website", "on my own domain"): do that.
-2. **The chat app can't build a page that calls a connector** (e.g. personal ChatGPT, Gemini, coding agents, or local models): build an applet — or a standalone website if they want a hosted web app. Never write a chat page that can't reach the vault.
+2. **The chat app can't build a page that calls a connector** (most apps other than Claude today, and any coding agent or local model): build an applet — or a standalone website if they want a hosted web app. Never write a chat page that can't reach the vault.
 3. **The look isn't a reason to pick a page or a website.** An applet can carry the person's own style — change `Parachute/Theme` (or a setup `theme`) for the whole app, or style the applet under [Your own style](/docs/build/make-an-applet/#your-own-style).
 4. **Otherwise go by use.** Something to look at now, an idea to try, a view beside the conversation (in a host like Claude that supports live connector pages): a live page. Something they will open most days, on their phone, without opening a chat, or beside their other applets: an applet. Something public, on their own domain, or needing third-party npm packages or live external APIs: a standalone website ([Build a website](/docs/build/a-website/)).
 5. **Still unsure: ask once**, in one sentence: "Should this live here in our chat, in your Parachute app, or on a website of its own?"

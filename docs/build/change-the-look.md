@@ -23,7 +23,9 @@ A theme starts from one of two built-in looks:
 
 ## The record
 
-**Read `Parachute/Theme` first and write in the shape it has.** On a current (schema-34) vault, `Parachute/Theme` has type `parachute/theme` and its keys sit at the top level of `fields` (run `list-types` for `parachute/theme` to see the vault's exact field list). On an older vault, the record is tagged `parachute-theme` and the same keys sit nested inside `fields.theme`. When the record already exists, read it first, keep the shape it uses, and send `update-record` with `if_updated_at` set to its `updatedAt`.
+**Read `Parachute/Theme` first and write in the shape it has.** On a current (schema-34) vault, `Parachute/Theme` has type `parachute/theme` and its keys sit at the top level of `fields`; `list-types { "name": "parachute/theme" }` finds the type and its fields. On an older vault that type isn't there: the record is tagged `parachute-theme` and the same keys sit nested inside `fields.theme`. A record in the wrong shape is ignored without an error.
+
+When the record already exists, send `update-record` with `if_updated_at` set to its `updatedAt`. `fields` merges one level deep: on a current vault send the whole `colors`, `dark` or `fonts` object when you change one of its keys; on an older vault send the whole `theme` object. A partial one replaces the old.
 
 ```json
 create-record {
@@ -100,4 +102,4 @@ An embed in someone else's page gets the same look, with each colour as `#rrggbb
 
 Use `Parachute/Theme` for a look, and a custom **frame** (`Parachute/Frame`) only when you want different *screens* (the list of applets, a vault view, a note): a frame can read all your vaults, requires a signed **Allow** on every code change, and follows the theme anyway. Settings → Frame → **Make this mine** copies the built-in frame into your home vault to start from. The bar stays the app's.
 
-*On an older vault (before schema 34):* `Parachute/Theme` is tagged `parachute-theme` with the same keys nested under `fields.theme`. *On a 0.8 server:* `create-note`, with `metadata.theme` for `fields.theme`.
+*On the Parachute app 0.9.0 or older:* its looks and keys differ from these; update the app first. *On an older vault (before schema 34):* `Parachute/Theme` is tagged `parachute-theme` with the same keys nested under `fields.theme`. *On a 0.8 server:* `create-note`, with `metadata.theme` for `fields.theme`.

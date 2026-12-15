@@ -66,15 +66,25 @@ function surfaceFor({ hubUrl, vaultName }: Config) {
   });
 }
 
-async function start() {
+async function start(): Promise<void> {
   const app = document.getElementById("app")!;
   const cfg = loadConfig();
 
   // 1. Finish OAuth when the hub redirects back to /oauth/callback
-  if (window.location.pathname === "/oauth/callback" && cfg) {
-    const surface = surfaceFor(cfg);
-    await surface.handleCallback();
+  if (window.location.pathname === "/oauth/callback") {
+    let failed: unknown = null;
+    try {
+      if (cfg) await surfaceFor(cfg).handleCallback();
+    } catch (err) {
+      failed = err; // declined on the hub, or the link expired: start again from the form
+      localStorage.removeItem(CFG_KEY);
+    }
     window.history.replaceState({}, "", "/");
+    if (failed) {
+      await start();
+      alert(`Sign-in didn't finish: ${failed instanceof Error ? failed.message : failed}`);
+      return;
+    }
   }
 
   // 2. Not signed in: ask for hub URL and vault name
@@ -115,10 +125,15 @@ async function start() {
       const btn = document.createElement("button");
       btn.textContent = `${status === "read" ? "✓" : "○"} ${(b.path || b.id).replace(/^Books\//, "")}`;
       btn.onclick = async () => {
-        await client.updateNote(b.id, {
-          if_updated_at: b.updatedAt,
-          metadata: { status: status === "read" ? "want to read" : "read" },
-        });
+        try {
+          await client.updateNote(b.id, {
+            if_updated_at: b.updatedAt,
+            metadata: { status: status === "read" ? "want to read" : "read" },
+          });
+        } catch (err) {
+          // Changed elsewhere since this list was read (or offline): say so, then show what's there now
+          alert(`Not saved: ${err instanceof Error ? err.message : err}`);
+        }
         await render();
       };
       li.append(btn);
@@ -128,12 +143,16 @@ async function start() {
       e.preventDefault();
       const title = String(new FormData(e.currentTarget as HTMLFormElement).get("title") || "").trim();
       if (!title) return;
-      await client.createNote({
-        path: `Books/${title}`,
-        content: "",
-        tags: ["book"],
-        metadata: { status: "want to read" },
-      });
+      try {
+        await client.createNote({
+          path: `Books/${title}`,
+          content: "",
+          tags: ["book"],
+          metadata: { status: "want to read" },
+        });
+      } catch (err) {
+        alert(`Not added: ${err instanceof Error ? err.message : err}`);
+      }
       await render();
     });
     document.getElementById("out")!.addEventListener("click", () => {
@@ -154,7 +173,7 @@ Two details to keep in mind when building on this starter:
 
 - **In React (or any render loop):** call `surface.getClient()` once and keep the `VaultClient` in state, a ref, or
   `useMemo` rather than calling `getClient()` on every render. The client refreshes its token automatically on `401`.
-- **Method names:** `@openparachute/surface-client` `0.3.7` uses the `/api/notes` wire names (`queryNotes`, `createNote`,
+- **Method names:** `@openparachute/surface-client` uses the `/api/notes` wire names (`queryNotes`, `createNote`,
   `updateNote`, with `content` and `metadata`), which 0.9 hubs and Parachute Cloud continue to serve alongside
   `/api/records`. Pass `if_updated_at: note.updatedAt` on updates so you never overwrite a change made elsewhere. For
   read-only sites, request `scope: "vault:<name>:read"`.
