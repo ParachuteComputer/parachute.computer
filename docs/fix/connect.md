@@ -3,7 +3,7 @@ title: "Your AI won't connect"
 summary: "The connector says it can't reach Parachute, sign-in goes round in a loop, or your AI doesn't see your vault. What each means and the fix, as we've seen them in Claude."
 door: fix
 order: 1
-checked: "claude.ai runs of 2026-11-25 (T-476 claudereal: Plugins › Add › Add custom connector, step 2, consent, Reconnect); parachute-cloud workers/vault/src/index.ts (root /mcp), workers/identity/src/ui.ts (consent, vault picker); parachute-core packages/hub/src/oauth-ui.ts"
+checked: "claude.ai runs of 2026-11-25 (T-476 claudereal: Plugins › Add › Add custom connector, step 2, consent, Reconnect); parachute-cloud workers/vault/src/index.ts (root /mcp), workers/identity/src/ui.ts (consent, vault picker; rc.285 214c915, live 2026-12-16: renderAccountVaultsBlock, Allow with no vault yet, root-mcp-door.test.ts); parachute-core packages/hub/src/oauth-ui.ts"
 ---
 
 Start with the address. It ends in `/mcp`, with nothing after it:
@@ -23,8 +23,8 @@ claude.ai says this, or **Server not responding**, or marks the connector **need
 
 You signed in and allowed it, and claude.ai still shows the connector as not connected.
 
-- **You chose no vault.** On Parachute Cloud, `https://my.parachute.computer/mcp` asks which vault on the approval page; on your own server you choose a level for each vault. Connect again and pick a vault, at **Read & write** (Write on your own server).
-- **You have no vault yet.** On Parachute Cloud the approval page says "You don't have a vault yet" and has no Allow. Make one in your account ("Name your vault", **Create my vault**), then connect again.
+- **You chose no vault.** On Parachute Cloud, `https://my.parachute.computer/mcp` gives every vault by default; with **Only the vaults you choose**, set at least one vault above None. On your own server you choose a level for each vault. Connect again and pick a vault, at **Read & write** (Write on your own server).
+- **You have no vault yet.** On Parachute Cloud the approval page says "You don't have a vault yet" and Allow lets your AI make your first vault with you. Allow, then ask it to make one. Or make one in your account ("Name your vault", **Create my vault**).
 - **The sign-in link expired.** Links work once, for 10 minutes. Ask for a new one, or type the 6-digit code from the same email.
 
 ## It's connected but says it can't save

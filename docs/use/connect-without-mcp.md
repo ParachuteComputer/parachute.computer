@@ -3,7 +3,7 @@ title: "Connect an AI without MCP"
 summary: "An AI that can't add a connector but can make web requests uses your vault with a key for one vault."
 door: use
 order: 2.2
-checked: "parachute-cloud door/0.9 workers/identity/src/console.ts, console-portal.ts, ui.ts (appsSection: /console API keys — Make a key, End key), sessions.ts (90-day session lifetime), llms-txt.ts (my.parachute.computer/llms.txt, upcoming Cloud release); parachute-core next (854ab8b1) core/src/rest/api-brief.ts (GET /vault/<v>/api, upcoming release) and packages/vault/docs/HTTP_API.md"
+checked: "parachute-cloud rc.285 214c915 (live 2026-12-16: no Make a key on /console yet, so Cloud reads coming soon); door/0.9 workers/identity/src/console.ts, console-portal.ts, ui.ts (appsSection: /console API keys — Make a key, End key), sessions.ts (90-day session lifetime), llms-txt.ts (my.parachute.computer/llms.txt, upcoming Cloud release); parachute-core next (854ab8b1) core/src/rest/api-brief.ts (GET /vault/<v>/api, upcoming release) and packages/vault/docs/HTTP_API.md"
 ---
 
 Some AI assistants can't add a connector of your own, but they can make web requests: Instinct, or any agent with a
@@ -15,9 +15,8 @@ pick, and you end it with one press.
 
 ## 1. Make a key for one vault
 
-- **On Parachute Cloud:** on [your account page](https://my.parachute.computer/console), under **Connected apps &
-  API keys**, open **Make a key**. Give it a name (`instinct-work`, say), pick the vault, choose **Read** or **Read
-  and write**, and press **Make key**. Copy the key now: it is shown once.
+- **On Parachute Cloud:** coming soon. **Make a key** on [your account page](https://my.parachute.computer/console)
+  isn't there yet; until it is, connect your AI [with MCP](/docs/use/connect-your-ai/) if it can.
 - **On a server of your own:** `parachute keys new instinct-work --vault work --can write` (or `--can read`).
 
 Save the key in your assistant's secret store, not in a chat, a repository or a note.
@@ -46,8 +45,7 @@ the name the key is saved under; and the guide, `https://parachute.computer/docs
 
 ## 3. End it any time
 
-- **On Parachute Cloud:** on [your account page](https://my.parachute.computer/console), press **End key** beside
-  the key. It stops working at once.
+- **On Parachute Cloud:** coming soon, with **Make a key**: **End key** beside the key on your account page.
 - **On a server of your own:** `parachute keys revoke instinct-work`.
 
 Every route, filter and refusal: [Scripts and the REST API](/docs/build/scripts/). What each level can do:

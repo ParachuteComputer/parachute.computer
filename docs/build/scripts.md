@@ -17,7 +17,7 @@ Send the key on every request as a header:
 Authorization: Bearer <key>
 ```
 
-(`X-API-Key: <key>` works too. Never put a key in the URL: addresses land in logs, and Parachute Cloud refuses `?key=`.) Make a key scoped to one vault at `read` or `write` on [your account page](https://my.parachute.computer/console) or with `parachute keys new` ([Keys and what they reach](/docs/build/keys-and-scopes/)). **Never** use a person's sign-in link or account password: that opens their whole account.
+(`X-API-Key: <key>` works too. Never put a key in the URL: addresses land in logs, and Parachute Cloud refuses `?key=`.) Make a key scoped to one vault at `read` or `write` with `parachute keys new` ([Keys and what they reach](/docs/build/keys-and-scopes/)); on Parachute Cloud, **Make a key** on [your account page](https://my.parachute.computer/console) is coming soon. **Never** use a person's sign-in link or account password: that opens their whole account.
 
 Building a browser website where each visitor signs in to their own vault? Use OAuth PKCE instead of a personal key: [Build a website](/docs/build/a-website/). Setting up an AI assistant without a custom MCP connector? See [Connect an AI without MCP](/docs/use/connect-without-mcp/).
 
