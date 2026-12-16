@@ -3,7 +3,7 @@ title: "Scripts and the REST API"
 summary: "Everything the MCP tools do is also plain HTTP: for a script, a cron job, or an AI without a custom MCP connector."
 door: build
 order: 8
-checked: "parachute-core next (854ab8b1): packages/vault/docs/HTTP_API.md, core/src/rest/api-brief.ts (GET /vault/<v>/api markdown & ?format=json), core/src/rest/records.ts, core/src/rest/params.ts (X-Parachute-Warnings on unknown GET query params, 400 unknown_parameter on unknown write JSON body keys), core/src/rest-records.ts; parachute-cloud door/0.9 workers/identity/src/llms-txt.ts and console-portal.ts (/console single-vault keys)"
+checked: "parachute-core next (854ab8b1): packages/vault/docs/HTTP_API.md, core/src/rest/api-brief.ts (GET /vault/<v>/api markdown & ?format=json), core/src/rest/records.ts, core/src/rest/params.ts (X-Parachute-Warnings on unknown GET query params, 400 unknown_parameter on unknown write JSON body keys), core/src/rest-records.ts; parachute-cloud door/0.9 workers/identity/src/llms-txt.ts and console-portal.ts (/console single-vault keys; not on rc.285 214c915, live 2026-12-16, so coming soon)"
 ---
 
 Every Parachute vault answers plain HTTP JSON under one base URL, authenticated with a single-vault API key:

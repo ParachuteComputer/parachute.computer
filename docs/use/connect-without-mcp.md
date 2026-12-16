@@ -16,7 +16,8 @@ pick, and you end it with one press.
 ## 1. Make a key for one vault
 
 - **On Parachute Cloud:** coming soon. **Make a key** on [your account page](https://my.parachute.computer/console)
-  isn't there yet; until it is, connect your AI [with MCP](/docs/use/connect-your-ai/) if it can.
+  isn't there yet, so for now an AI without MCP can't reach a Cloud vault. An AI that takes a connector can:
+  [Connect your AI](/docs/use/connect-your-ai/).
 - **On a server of your own:** `parachute keys new instinct-work --vault work --can write` (or `--can read`).
 
 Save the key in your assistant's secret store, not in a chat, a repository or a note.
