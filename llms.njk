@@ -10,6 +10,7 @@ eleventyExcludeFromCollections: true
 Parachute is three things that work as one: a **vault** (your records: notes, typed records, files, links; on Parachute Cloud or a server of your own), the **MCP connection** any AI uses to read and write it, and the **Parachute app** (Android, Mac, and Linux from the app's next release; [download]({{ site.origin }}/download/)), a thin app that shows whatever your vault says: the applets (small screens, each one record), the home, and the pins on the bar. You and your AI write all of it as records.
 
 - **Helping a person start:** they sign up at [my.parachute.computer](https://my.parachute.computer/) (press Sign in and type an email; the link makes the account). [{{ site.origin }}/docs/use/start.md]({{ site.origin }}/docs/use/start.md) walks it through: an account and a vault on Parachute Cloud, then their AI connected, in five minutes. [Connect your AI]({{ site.origin }}/docs/use/connect-your-ai.md) is one flow for any AI app that takes an MCP connector, with notes for Claude, ChatGPT, Gemini and local-model apps that say how far each is tested.
+- **No MCP connector, only HTTP (Instinct, say, or an agent with a shell):** ask the person for a key to one vault, `read` or `write`, made on [my.parachute.computer/console](https://my.parachute.computer/console) (`parachute keys new` on a server of their own) and saved in your secret store. [Connect an AI without MCP]({{ site.origin }}/docs/use/connect-without-mcp.md), then [Scripts and the REST API]({{ site.origin }}/docs/build/scripts.md). **Never** ask for their sign-in link, code or password.
 - **Refused or stuck:** a refusal's `error_type` has its fix in [{{ site.origin }}/docs/fix/refusals.md]({{ site.origin }}/docs/fix/refusals.md).
 
 Every page below is plain markdown. If you are an AI working in someone's vault over the Parachute MCP, a server that lists the `docs` tool returns the same pages: `docs {}` for this list, `docs { topic: "build/make-an-applet" }` for one. Read the page before you build something new.
@@ -27,7 +28,7 @@ Every page below is plain markdown. If you are an AI working in someone's vault 
 Paths are relative to the hub's address (the one a person signs in at); on Parachute Cloud it is `https://my.parachute.computer`.
 
 - MCP: `<hub>/mcp`, one address for every vault the person gives the AI on its approval page (each vault tool takes a `vault`; `list-vaults` names them; `create-vault` when allowed). One vault only: `<hub>/vault/<vault>/mcp`. OAuth on the first connection; the `/mcp` suffix is required. On Parachute Cloud today each vault keeps its own address, and `<hub>/mcp` asks for one vault.
-- REST: `<hub>/vault/<vault>/api/records` (0.9 and Parachute Cloud; `/api/notes` on 0.8), `Authorization: Bearer <key>`.
+- REST: `<hub>/vault/<vault>/api/records` (0.9 and Parachute Cloud; `/api/notes` on 0.8), `/api/types`, `/api/vault`, with `Authorization: Bearer <key>`. From the next release, `GET <hub>/vault/<vault>/api` describes the vault's API (markdown; `?format=json`). All of it: [{{ site.origin }}/docs/build/scripts.md]({{ site.origin }}/docs/build/scripts.md).
 - Health: `<hub>/health`; a vault's, `<hub>/vault/<vault>/api/health` with a key (without one, 401 means it is up and refusing strangers).
 
 ## More

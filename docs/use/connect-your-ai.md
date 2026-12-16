@@ -44,6 +44,8 @@ That is Parachute Cloud's, the same for every account.
 - **Claude Code, Codex, Cursor and others.** The same address, as an MCP server over HTTP. In Claude Code,
   `claude mcp add --transport http parachute https://my.parachute.computer/mcp`, then `/mcp` to sign in. Claude Code
   and Codex work.
+- **An AI that can't add a connector** (Instinct, say) but can make web requests. It uses a key for one vault over
+  plain HTTP, never your sign-in: [Connect an AI without MCP](/docs/use/connect-without-mcp/).
 - **More than one AI.** Each gets the same records. We haven't yet recorded a run of one AI writing while another
   reads.
 
@@ -112,4 +114,4 @@ Your AI starts each conversation knowing your vault's name and the kinds of thin
   add it again.
 - **It can't make an applet run:** you allow each one in the app ([What Allow means](/docs/use/allowing-applets/)).
 
-Stuck? [Your AI won't connect](/docs/fix/connect/) has the fixes we know.
+No custom MCP? [Connect over HTTP](/docs/use/connect-without-mcp/). Stuck? [Fixes for connecting](/docs/fix/connect/).

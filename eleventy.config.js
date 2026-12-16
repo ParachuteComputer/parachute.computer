@@ -192,8 +192,8 @@ module.exports = function (eleventyConfig) {
 
   // Ignore non-content files
   eleventyConfig.ignores.add("CLAUDE.md");
-  // A worker's run files at the root (a brief, its progress and report, a walkthrough) are never pages
-  for (const f of ["BRIEF*.md", "PROGRESS.md", "CONVERSATION.md", "WALKTHROUGH.md", "walkthrough/**"]) eleventyConfig.ignores.add(f);
+  // A worker's run files at the root (a brief, its progress and report, a walkthrough, handoff drafts) are never pages
+  for (const f of ["BRIEF*.md", "PROGRESS.md", "CONVERSATION.md", "WALKTHROUGH.md", "*-HANDOFF.md", "walkthrough/**"]) eleventyConfig.ignores.add(f);
   eleventyConfig.ignores.add("DEPLOY-subscribe.md");
   eleventyConfig.ignores.add("blog/drafts/**");
   eleventyConfig.ignores.add("node_modules/**");
