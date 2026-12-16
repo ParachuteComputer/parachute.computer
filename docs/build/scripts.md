@@ -3,7 +3,7 @@ title: "Scripts and the REST API"
 summary: "Everything the MCP tools do is also plain HTTP: for a script, a cron job, or an AI without a custom MCP connector."
 door: build
 order: 8
-checked: "parachute-core next (854ab8b1): packages/vault/docs/HTTP_API.md, core/src/rest/api-brief.ts (GET /vault/<v>/api markdown & ?format=json), core/src/rest/records.ts, core/src/rest/params.ts (X-Parachute-Warnings on unknown GET query params, 400 unknown_parameter on unknown write JSON body keys), core/src/rest-records.ts; parachute-cloud door/0.9 workers/identity/src/llms-txt.ts and console-portal.ts (/console single-vault keys)"
+checked: "parachute-core next (854ab8b1): packages/vault/docs/HTTP_API.md, core/src/rest/api-brief.ts (GET /vault/<v>/api markdown & ?format=json), core/src/rest/records.ts, core/src/rest/params.ts (X-Parachute-Warnings on unknown GET query params, 400 unknown_parameter on unknown write JSON body keys), core/src/rest-records.ts; parachute-cloud door/0.9 workers/identity/src/llms-txt.ts and console-portal.ts (/console single-vault keys; not on rc.285 214c915, live 2026-12-16, so coming soon)"
 ---
 
 Every Parachute vault answers plain HTTP JSON under one base URL, authenticated with a single-vault API key:
@@ -17,7 +17,7 @@ Send the key on every request as a header:
 Authorization: Bearer <key>
 ```
 
-(`X-API-Key: <key>` works too. Never put a key in the URL: addresses land in logs, and Parachute Cloud refuses `?key=`.) Make a key scoped to one vault at `read` or `write` on [your account page](https://my.parachute.computer/console) or with `parachute keys new` ([Keys and what they reach](/docs/build/keys-and-scopes/)). **Never** use a person's sign-in link or account password: that opens their whole account.
+(`X-API-Key: <key>` works too. Never put a key in the URL: addresses land in logs, and Parachute Cloud refuses `?key=`.) Make a key scoped to one vault at `read` or `write` with `parachute keys new` ([Keys and what they reach](/docs/build/keys-and-scopes/)); on Parachute Cloud, **Make a key** on [your account page](https://my.parachute.computer/console) is coming soon. **Never** use a person's sign-in link or account password: that opens their whole account.
 
 Building a browser website where each visitor signs in to their own vault? Use OAuth PKCE instead of a personal key: [Build a website](/docs/build/a-website/). Setting up an AI assistant without a custom MCP connector? See [Connect an AI without MCP](/docs/use/connect-without-mcp/).
 
