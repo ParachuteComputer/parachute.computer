@@ -38,7 +38,7 @@ The refusal an AI sees for an inline file that's too big is `inline_too_large`, 
 Small files go in the call (`add-attachment`, up to 80 KiB). Bigger ones go through the upload address, so from
 claude.ai, only if the sandbox can reach `my.parachute.computer`.
 
-- `storage_cap_exceeded`: the account's files are at the open beta's 8 GiB (or notes at 500 MiB). Delete what you
+- `storage_cap_exceeded`: the vault's files are at the open beta's 8 GiB (or its notes at 500 MiB); each vault has its own. Delete what you
   don't need, or write to hello@parachute.computer.
 - `attachments_not_included`: the account's plan has no files. In the open beta every account has them.
 
@@ -48,7 +48,7 @@ claude.ai, only if the sandbox can reach `my.parachute.computer`.
 |---|---|---|
 | One file in an MCP call (`add-attachment`) | 80 KiB | 80 KiB |
 | One file uploaded | 100 MB | 100 MB |
-| All files in your account | your disk | 8 GiB in the open beta |
+| All files in one vault | your disk | 8 GiB in the open beta |
 | Importing a vault | no cap of its own | 50 MiB |
 
 - `file_too_large`: over 100 MB, or bigger than the size the upload address was made for. Make it smaller, or keep it elsewhere and link to it.

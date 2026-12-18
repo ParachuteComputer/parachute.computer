@@ -10,7 +10,7 @@ checked: "parachute-cloud door/0.9 74955ad (what production runs, 2026-11-29: wo
 
 Parachute Cloud is Parachute run for you. Sign up at [my.parachute.computer](https://my.parachute.computer) with your email (a link or a 6-digit code, no password), name your first vault, and connect your AI: [Start on Parachute Cloud](/docs/use/start/). The same address is the Parachute app in your browser: your notes, and the applets your AI makes. Your account page lists your vaults, each with its connector address and **Copy**.
 
-- **Open beta:** free, no card; up to 5 vaults, 500 MiB of notes and 8 GiB of files. Before any paid plan you'll hear about it well ahead.
+- **Open beta:** free, no card; up to 5 vaults, each with 500 MiB of notes and 8 GiB of files. Before any paid plan you'll hear about it well ahead.
 
 - **Your vaults** live at `https://my.parachute.computer/vault/<name>/`. The connector address for an AI is that plus `mcp`. See [Connect your AI](/docs/use/connect-your-ai/).
 - **Sign in** in the Parachute app with **Sign in with Parachute Cloud**: your email, then the code it mails you. No key needed.
