@@ -3,7 +3,7 @@ title: "Share a vault with someone"
 summary: "Invite a person by email: they type a code we mail them and they're in your vault. End it, or they leave, any time."
 door: use
 order: 3.8
-checked: "parachute (the app) releases and next read 2026-12-10 (the installed app: Android, Mac, Linux from the next release); parachute-cloud door/0.9 14d3605 workers/identity/src/vault-members.ts (T-476 sharing by email); rc.285 214c915, live 2026-12-16, account-mcp.ts sharedTarget and readOnlyRefusal (your AI on a shared vault, read until you allow writing at /account/shared-vault); parachute 63d4784 applets/vault.tsx Sharing, src/views/AcceptInvite.tsx, src/views/Settings.tsx (Shared with you), docs/design/SHARING.md"
+checked: "parachute (the app) releases read 2026-12-28 (the installed app: Android, Mac, Linux in beta); parachute-cloud door/0.9 14d3605 workers/identity/src/vault-members.ts (T-476 sharing by email); rc.285 214c915, live 2026-12-16, account-mcp.ts sharedTarget and readOnlyRefusal (your AI on a shared vault, read until you allow writing at /account/shared-vault); parachute 63d4784 applets/vault.tsx Sharing, src/views/AcceptInvite.tsx, src/views/Settings.tsx (Shared with you), docs/design/SHARING.md"
 ---
 
 On Parachute Cloud you can let someone into one of your vaults by their email. They need no password, no app and no key, and it's free for them.
