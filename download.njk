@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: "Download"
-description: "Get the Parachute app: Android, Apple Silicon Macs, Linux from the app's next release, iPhone and iPad through the web app, or any browser."
+description: "Get the Parachute app: Android, Apple Silicon Macs, Linux (in beta), iPhone and iPad through the web app, or any browser."
 permalink: /download/
 ---
 {# The app's own builds are on the app's GitHub releases. Link to /releases/latest and name no version here: a
@@ -36,32 +36,34 @@ permalink: /download/
     <section class="section" id="linux">
         <h2>Linux</h2>
         <p>64-bit Intel and AMD computers (<code>x86_64</code>) with a desktop. No ARM build yet.</p>
-        {# No Linux file is on a release yet. At the release that carries one: add a "Download for Linux" button to
-           /releases/latest as Android and Mac have, drop the "From the app's next release" line, and open the fold. #}
-        <p class="muted">From the app's next release: no release has a Linux file yet. To try a build before then, <a href="https://github.com/ParachuteComputer/parachute/blob/next/docs/INSTALL-LINUX.md#try-a-build-of-next-now">the Linux guide</a> says how (it needs a GitHub account).</p>
+        {# Only the betas carry Linux files so far. At the first regular release that has them: point the button at
+           /releases/latest as Android and Mac do, and drop "Linux is in beta", the Pre-release step and --prerelease. #}
+        <p><strong>Linux is in beta:</strong> the release marked <strong>Latest</strong> has no Linux files yet. Take the newest one marked <strong>Pre-release</strong>.</p>
+        <p><a class="btn btn-primary" href="https://github.com/ParachuteComputer/parachute/releases">Download for Linux</a></p>
+        <p>On the releases page, open <strong>Assets</strong> under that release and download the file for your system. Delete any older download of it first.</p>
 
-        <details>
-        <summary>How to install it, once it's out</summary>
-
-        <h3>Any Linux: the AppImage, which updates itself</h3>
-        <p>The <a href="https://github.com/ParachuteComputer/parachute/blob/next/scripts/install-linux.sh">install script</a> checks the download against the release's <code>SHA256SUMS</code>, installs it for you alone (no root), and adds Parachute to your launcher:</p>
-        <pre><code>curl -fLO https://raw.githubusercontent.com/ParachuteComputer/parachute/next/scripts/install-linux.sh
-bash install-linux.sh</code></pre>
-        <p><code>--prerelease</code> follows betas too; <code>--uninstall</code> takes it off (your key and data stay).</p>
-
-        <h3>Omarchy and Arch</h3>
-        <p>Each release carries its own <code>PKGBUILD</code>. Beside it, <code>makepkg -si</code> installs <code>parachute-bin</code>:</p>
-        <pre><code>mkdir -p ~/parachute-pkg &amp;&amp; cd ~/parachute-pkg
-curl -fLO https://github.com/ParachuteComputer/parachute/releases/latest/download/PKGBUILD
+        <h3 id="arch">Arch and Omarchy: <code>PKGBUILD</code></h3>
+        <p>Put it in an empty folder and run <code>makepkg -si</code> there. It downloads the app, checks it and installs it:</p>
+        <pre><code>mkdir -p ~/parachute-pkg &amp;&amp; cd ~/parachute-pkg &amp;&amp;
+mv ~/Downloads/PKGBUILD . &amp;&amp;
 makepkg -si</code></pre>
-        <p>Start <strong>Parachute</strong> from your launcher (Omarchy: <strong>Super + Space</strong>). For a newer release, run the same three lines.</p>
+        <p>Start <strong>Parachute</strong> from your launcher (Omarchy: <strong>Super + Space</strong>). To update, do the same with the newer release's <code>PKGBUILD</code>.</p>
 
-        <h3>Ubuntu and Debian</h3>
-        <p>Ubuntu 22.04 or later, Debian 12 or later. On the <a href="https://github.com/ParachuteComputer/parachute/releases/latest">release page</a>, under <strong>Assets</strong>, download the file ending in <code>_amd64.deb</code>, then:</p>
+        <h3 id="deb">Ubuntu and Debian: <code>_amd64.deb</code></h3>
+        <p>Ubuntu 22.04 or later, Debian 12 or later. In the folder you downloaded it to:</p>
         <pre><code>sudo apt install ./Parachute_*_amd64.deb</code></pre>
 
-        <p class="muted">A blank or flickering window (mostly NVIDIA): start it with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 parachute-app</code>. Keyrings, FUSE and the rest: <a href="https://github.com/ParachuteComputer/parachute/blob/next/docs/INSTALL-LINUX.md">the Linux guide</a>.</p>
-        </details>
+        <h3 id="appimage">Any other Linux: <code>_amd64.AppImage</code></h3>
+        <p>Make it executable and run it. It updates itself.</p>
+        <pre><code>chmod +x Parachute_*_amd64.AppImage
+./Parachute_*_amd64.AppImage</code></pre>
+        {# Reproduced 2026-12-28 on current Arch: the AppImage carries an old libwayland-client that newer Mesa can't use.
+           WEBKIT_DISABLE_DMABUF_RENDERER=1 does not fix this one; the system's own library does. Drop this paragraph
+           once the AppImage is built with @tauri-apps/cli 2.12 or later (tauri-apps/tauri#16062). #}
+        <p id="egl"><strong>A blank window, and <code>Could not create default EGL display: EGL_BAD_PARAMETER</code> in the terminal?</strong> On Arch, Omarchy, Ubuntu or Debian, use the package above: it doesn't have this problem. Elsewhere, start the AppImage with your system's own Wayland library (this is Fedora's path):</p>
+        <pre><code>LD_PRELOAD=/usr/lib64/libwayland-client.so.0 ./Parachute_*_amd64.AppImage</code></pre>
+
+        <p class="muted">A blank or flickering window without that message (mostly NVIDIA): put <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code> before the command instead. Adding the AppImage to your launcher, keyrings, FUSE and the rest: <a href="https://github.com/ParachuteComputer/parachute/blob/next/docs/INSTALL-LINUX.md">the Linux guide</a>.</p>
     </section>
 
     <section class="section" id="iphone">
@@ -73,6 +75,16 @@ makepkg -si</code></pre>
     <section class="section" id="web">
         <h2>Any browser</h2>
         <p>Nothing to install: <a href="https://my.parachute.computer">my.parachute.computer</a>, on a phone, a computer, anywhere.</p>
+    </section>
+
+    <section class="section" id="beta">
+        <h2>Try the beta</h2>
+        <p>Betas come out before each release, and may have rough edges. They are on the <a href="https://github.com/ParachuteComputer/parachute/releases">releases page</a>, marked <strong>Pre-release</strong>. Take the newest, under <strong>Assets</strong>:</p>
+        <ul>
+            <li><strong>Android:</strong> in Obtainium, open Parachute's settings and turn on <strong>Include prereleases</strong>. Or download the file ending in <code>_arm64.apk</code> and open it.</li>
+            <li><strong>Mac:</strong> download the file ending in <code>.dmg</code>, open it, and drag Parachute to Applications.</li>
+            <li><strong>Linux:</strong> <a href="#arch">PKGBUILD</a> for Arch and Omarchy, <a href="#deb">.deb</a> for Ubuntu and Debian, <a href="#appimage">AppImage</a> for the rest.</li>
+        </ul>
     </section>
 
     <section class="section" id="more">
